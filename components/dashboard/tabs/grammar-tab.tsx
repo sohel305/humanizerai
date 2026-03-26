@@ -1,0 +1,162 @@
+'use client'
+
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
+import { Card } from '@/components/ui/card'
+import { Copy, Download, Loader2 } from 'lucide-react'
+import { getTextStats } from '@/lib/utils/word-counter'
+import { checkGrammar } from '@/app/actions/ai-actions'
+import { useToast } from '@/hooks/use-toast'
+
+export default function GrammarTab({ userId }: { userId: string }) {
+  const [input, setInput] = useState('')
+  const [output, setOutput] = useState('')
+  const [corrections, setCorrections] = useState<any[]>([])
+  const [isLoading, setIsLoading] = useState(false)
+  const { toast } = useToast()
+
+  const inputStats = getTextStats(input)
+  const outputStats = getTextStats(output)
+
+  const handleCheckGrammar = async () => {
+    if (!input.trim()) {
+      toast({
+        title: 'Error',
+        description: 'Please enter some text to check.',
+        variant: 'destructive',
+      })
+      return
+    }
+
+    setIsLoading(true)
+    try {
+      const result = await checkGrammar(userId, input)
+      if (result.success) {
+        setOutput(result.output)
+        setCorrections(result.corrections || [])
+        toast({
+          title: 'Success',
+          description: `Found and fixed grammar issues.`,
+        })
+      } else {
+        toast({
+          title: 'Error',
+          description: result.error || 'Failed to check grammar.',
+          variant: 'destructive',
+        })
+      }
+    } catch (error) {
+      console.error('Error checking grammar:', error)
+      toast({
+        title: 'Error',
+        description: 'An error occurred while checking grammar.',
+        variant: 'destructive',
+      })
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(output)
+    toast({
+      title: 'Copied!',
+      description: 'Output copied to clipboard.',
+    })
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="space-y-3">
+          <div className="flex justify-between items-center">
+            <label className="text-sm font-semibold text-foreground">
+              Input Text
+            </label>
+            <span className="text-xs text-muted-foreground">
+              {inputStats.words} words
+            </span>
+          </div>
+          <Textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Paste text to check for grammar errors..."
+            className="min-h-96 resize-none"
+          />
+        </div>
+
+        <div className="space-y-3">
+          <div className="flex justify-between items-center">
+            <label className="text-sm font-semibold text-foreground">
+              Corrected Output
+            </label>
+            <span className="text-xs text-muted-foreground">
+              {outputStats.words} words
+            </span>
+          </div>
+          <Textarea
+            value={output}
+            readOnly
+            placeholder="Corrected text will appear here..."
+            className="min-h-96 resize-none bg-muted/50"
+          />
+          {output && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleCopy}
+              className="w-full"
+            >
+              <Copy className="w-4 h-4 mr-2" />
+              Copy Corrected Text
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <div className="flex justify-center">
+        <Button
+          size="lg"
+          onClick={handleCheckGrammar}
+          disabled={isLoading || !input.trim()}
+        >
+          {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+          {isLoading ? 'Checking...' : 'Check Grammar'}
+        </Button>
+      </div>
+
+      {corrections.length > 0 && (
+        <Card className="p-4 space-y-4">
+          <h4 className="font-semibold text-foreground">Issues Found:</h4>
+          <div className="space-y-2">
+            {corrections.map((correction, idx) => (
+              <div
+                key={idx}
+                className="p-3 bg-amber-50 border border-amber-200 rounded-lg"
+              >
+                <p className="text-sm text-amber-900">
+                  <span className="font-semibold">Issue:</span> {correction.issue}
+                </p>
+                <p className="text-sm text-amber-800 mt-1">
+                  <span className="font-semibold">Suggestion:</span> {correction.suggestion}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      <Card className="p-4 bg-blue-50 border-blue-200">
+        <h4 className="font-semibold text-sm text-blue-900 mb-2">
+          ✓ Checks for:
+        </h4>
+        <ul className="text-sm text-blue-800 space-y-1 list-disc list-inside">
+          <li>Spelling and punctuation errors</li>
+          <li>Grammar and sentence structure</li>
+          <li>Clarity and readability issues</li>
+        </ul>
+      </Card>
+    </div>
+  )
+}
