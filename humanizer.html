@@ -316,59 +316,109 @@
         .modal-description {
             font-size: 15px;
             color: #6b7280;
-            margin-bottom: 24px;
+            margin-bottom: 32px;
             line-height: 1.6;
         }
 
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .pricing-card {
+        .modal-pricing-card {
+            background: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 8px;
-            padding: 16px;
-            text-align: center;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: left;
         }
 
-        .pricing-card .price {
-            font-size: 24px;
+        .modal-plan-name {
+            font-size: 16px;
             font-weight: 700;
-            color: #2563eb;
-            margin-bottom: 4px;
-        }
-
-        .pricing-card .plan-name {
-            font-size: 13px;
-            color: #6b7280;
+            color: #1f2937;
             margin-bottom: 8px;
         }
 
-        .pricing-card .limit {
-            font-size: 13px;
+        .modal-plan-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 16px;
+        }
+
+        .modal-plan-price span {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 400;
+        }
+
+        .modal-plan-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .modal-plan-features li {
+            font-size: 14px;
             color: #1f2937;
-            font-weight: 500;
+            padding: 8px 0;
         }
 
-        .upgrade-btn {
-            background: #2563eb;
-            color: white;
+        .modal-later-btn {
+            background: none;
             border: none;
-            padding: 12px 32px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 600;
+            color: #6b7280;
             cursor: pointer;
-            transition: all 0.2s;
-            width: 100%;
-            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
         }
 
-        .upgrade-btn:hover {
-            background: #1d4ed8;
+        .modal-later-btn:hover {
+            color: #1f2937;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .headline {
+                font-size: 36px;
+            }
+
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            .input-section, .output-section {
+                flex: 1;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-badges {
+                gap: 6px;
+            }
+
+            .badge {
+                font-size: 12px;
+                padding: 4px 10px;
+            }
+
+            .mode-selector {
+                gap: 6px;
+            }
+
+            .mode-tab {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
         }
 
         .copy-btn {
@@ -392,6 +442,222 @@
             background: #dcfce7;
             color: #166534;
             border-color: #bbf7d0;
+        }
+
+        /* Social Proof Styles */
+        .trust-bar {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+
+        .trust-title {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #f3f4f6;
+            color: #6b7280;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+            margin: 40px 0 60px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 60px 0;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 14px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: #1f2937;
+            margin-bottom: 12px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-size: 13px;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: #f9fafb;
+            padding: 80px 20px;
+            margin-top: 60px;
+        }
+
+        .pricing-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 48px;
+        }
+
+        .pricing-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card-full {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 32px 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card-full.featured {
+            border: 2px solid #2563eb;
+            transform: scale(1.05);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            left: 16px;
+            background: #f3f4f6;
+            color: #6b7280;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .plan-badge.popular {
+            background: #2563eb;
+            color: white;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+
+        .plan-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 4px;
+        }
+
+        .plan-price span {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 400;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 24px 0;
+            flex-grow: 1;
+        }
+
+        .plan-features li {
+            font-size: 14px;
+            color: #1f2937;
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            margin-top: 16px;
+        }
+
+        .plan-btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .plan-btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .plan-btn-secondary {
+            background: white;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .plan-btn-secondary:hover {
+            background: #f0f7ff;
+        }
+
+        .plan-btn-disabled {
+            background: #f3f4f6;
+            color: #9ca3af;
+            cursor: not-allowed;
         }
 
         .error-message {
@@ -463,25 +729,122 @@
         </div>
     </div>
 
-    <div class="modal" id="upgradeModal">
-        <div class="modal-content">
-            <h2 class="modal-title">Upgrade to Continue</h2>
-            <p class="modal-description">You've used all 10 free uses. Upgrade to unlock unlimited humanizations and advanced features.</p>
-            
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <div class="plan-name">Pro</div>
-                    <div class="price">$9.99</div>
-                    <div class="limit">/month</div>
+    <!-- Social Proof Section -->
+    <div class="container">
+        <!-- Trust Bar -->
+        <div class="trust-bar">
+            <div class="trust-title">Passes all major AI detectors:</div>
+            <div class="trust-badges">
+                <span class="badge">GPTZero</span>
+                <span class="badge">Originality.ai</span>
+                <span class="badge">Turnitin</span>
+                <span class="badge">Copyleaks</span>
+                <span class="badge">ZeroGPT</span>
+                <span class="badge">Grammarly</span>
+            </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat">
+                <div class="stat-number">50,000+</div>
+                <div class="stat-label">Writers</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">4.8★</div>
+                <div class="stat-label">Rating</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">9,000</div>
+                <div class="stat-label">Free words</div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Finally a humanizer that doesn't make me sign up. Used it for my 3 assignments this week."</p>
+                <p class="testimonial-author">— Rahul S., Engineering student</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"The Business mode is exactly what I needed for my client reports. Clean output every time."</p>
+                <p class="testimonial-author">— Priya M., Content strategist</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"10 free uses is genuinely enough to test if it works. Upgraded after use #4."</p>
+                <p class="testimonial-author">— Arjun K., Blogger</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div class="pricing-section">
+        <div class="container">
+            <h2 class="pricing-title">Simple, Transparent Pricing</h2>
+            <div class="pricing-cards-grid">
+                <div class="pricing-card-full">
+                    <div class="plan-badge">Current</div>
+                    <h3 class="plan-name">Free</h3>
+                    <div class="plan-price">₹0</div>
+                    <ul class="plan-features">
+                        <li>10 humanizations total</li>
+                        <li>900 words per use</li>
+                        <li>Standard mode only</li>
+                        <li>No account needed</li>
+                    </ul>
+                    <button class="plan-btn plan-btn-disabled">Current Plan</button>
                 </div>
-                <div class="pricing-card">
-                    <div class="plan-name">Business</div>
-                    <div class="price">$49.99</div>
-                    <div class="limit">/month</div>
+
+                <div class="pricing-card-full">
+                    <div class="plan-badge popular">Most Popular</div>
+                    <h3 class="plan-name">Pro</h3>
+                    <div class="plan-price">₹299<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>Unlimited humanizations</li>
+                        <li>2,000 words per use</li>
+                        <li>All 4 modes</li>
+                        <li>Priority processing</li>
+                    </ul>
+                    <button class="plan-btn plan-btn-primary">Start Pro</button>
+                </div>
+
+                <div class="pricing-card-full">
+                    <div class="plan-badge">Enterprise</div>
+                    <h3 class="plan-name">Business</h3>
+                    <div class="plan-price">₹799<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>Unlimited humanizations</li>
+                        <li>5,000 words per use</li>
+                        <li>All modes + API access</li>
+                        <li>Bulk document upload</li>
+                    </ul>
+                    <button class="plan-btn plan-btn-secondary">Contact Sales</button>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <button class="upgrade-btn" onclick="alert('Upgrade feature coming soon!')">Upgrade Now</button>
+    <div class="modal" id="upgradeModal">
+        <div class="modal-content">
+            <h2 class="modal-title">You've used all 10 free humanizations</h2>
+            <p class="modal-description">Upgrade to keep going — no limits, no waiting</p>
+            
+            <div class="modal-pricing-card">
+                <div class="modal-plan-name">Pro Plan</div>
+                <div class="modal-plan-price">₹299<span>/month</span></div>
+                <ul class="modal-plan-features">
+                    <li>✓ Unlimited humanizations</li>
+                    <li>✓ 2,000 words per use</li>
+                    <li>✓ All 4 modes</li>
+                    <li>✓ Priority processing</li>
+                </ul>
+                <button class="upgrade-btn" onclick="alert('Payment gateway coming soon!')">Upgrade to Pro — ₹299/mo</button>
+            </div>
+
+            <button class="modal-later-btn" onclick="closeUpgradeModal()">Maybe later</button>
         </div>
     </div>
 
@@ -716,15 +1079,17 @@
         // Open upgrade modal
         function openUpgradeModal() {
             document.getElementById('upgradeModal').classList.add('show');
+            localStorage.setItem('upgrade_modal_shown', 'true');
         }
 
-        // Close modal when clicking outside
-        document.addEventListener('click', (e) => {
-            const modal = document.getElementById('upgradeModal');
-            if (e.target === modal) {
-                modal.classList.remove('show');
-            }
-        });
+        // Close upgrade modal (only via "Maybe later" button)
+        function closeUpgradeModal() {
+            document.getElementById('upgradeModal').classList.remove('show');
+            localStorage.setItem('upgrade_modal_shown', 'true');
+        }
+
+        // Prevent modal from closing by clicking outside (per spec)
+        // Modal can only be closed via "Maybe later" button
     </script>
 </body>
 </html>
