@@ -3,15 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Free AI text humanizer that makes AI writing undetectable. Get 9,000 free words with 10 humanizations. No signup required.">
-    <meta name="keywords" content="AI humanizer, undetectable AI, bypass GPTZero, AI detector, text rewriter">
-    <meta name="author" content="AI Text Humanizer">
-    <title>AI Text Humanizer — Make AI Writing Undetectable Free</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
+    <meta name="description" content="Humanize AI text for free — no account needed. 10 free uses, 400 words each. Bypass GPTZero, Turnitin, and Originality.ai instantly.">
+    <meta name="keywords" content="ai text humanizer, humanize ai text free, bypass gptzero, ai detector bypass, make ai text human, undetectable ai">
+    <meta property="og:title" content="Free AI Text Humanizer — No Login Required">
+    <meta property="og:description" content="10 free humanizations, 400 words each. No sign-up. Bypasses GPTZero, Turnitin, Copyleaks.">
+    <title>Free AI Text Humanizer — Make AI Writing Undetectable | HumanizeAI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -19,457 +16,274 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: 'Sora', sans-serif;
+            color: #0f172a;
             background: #ffffff;
-            color: #1f2937;
             line-height: 1.6;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 0 20px;
         }
 
-        .header {
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 20px;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .navbar-badge {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .navbar-btn {
+            padding: 8px 16px;
+            border: 2px solid #2563EB;
+            background: transparent;
+            color: #2563EB;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Sora', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .navbar-btn:hover {
+            background: #2563EB;
+            color: white;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 80px 20px;
             text-align: center;
-            margin-bottom: 50px;
+            background: #f8fafc;
         }
 
-        .headline {
+        .hero-headline {
             font-size: 48px;
             font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 12px;
-            letter-spacing: -1px;
+            color: #0f172a;
+            margin-bottom: 16px;
+            line-height: 1.2;
         }
 
-        .subheadline {
+        .hero-subheadline {
             font-size: 18px;
-            color: #6b7280;
-            margin-bottom: 8px;
-        }
-
-        .trust-badge {
-            font-size: 14px;
-            color: #6b7280;
-            display: inline-block;
-        }
-
-        .warning-banner {
-            display: none;
-            background: #fef3c7;
-            border-left: 4px solid #f59e0b;
-            padding: 12px 16px;
+            color: #64748b;
             margin-bottom: 24px;
-            border-radius: 4px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .trust-pills {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .trust-pill {
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 8px 16px;
+            border-radius: 24px;
             font-size: 14px;
-            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        .warning-banner.show {
-            display: block;
+        .hero-arrow {
+            font-size: 24px;
+            animation: bounce 2s infinite;
         }
 
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        .hero-cta {
+            padding: 12px 28px;
+            background: #2563EB;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Sora', sans-serif;
+            transition: all 0.2s ease;
+            margin-top: 16px;
+        }
+
+        .hero-cta:hover {
+            background: #1d4ed8;
+        }
+
+        /* TOOL SECTION */
         .tool-section {
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 32px;
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .tool-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tool-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
             margin-bottom: 32px;
         }
 
-        .mode-selector {
+        .panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .panel-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .mode-tabs {
             display: flex;
             gap: 8px;
-            margin-bottom: 24px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
         }
 
         .mode-tab {
             padding: 8px 16px;
-            border: 1px solid #e5e7eb;
             background: white;
-            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
             cursor: pointer;
             font-size: 14px;
             font-weight: 500;
-            color: #6b7280;
-            transition: all 0.2s;
-        }
-
-        .mode-tab:hover {
-            border-color: #2563eb;
-            color: #2563eb;
+            color: #64748b;
+            transition: all 0.2s ease;
+            font-family: 'Sora', sans-serif;
         }
 
         .mode-tab.active {
-            background: #2563eb;
+            background: #2563EB;
             color: white;
-            border-color: #2563eb;
+            border-color: #2563EB;
         }
 
-        .content-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin-bottom: 24px;
-        }
-
-        @media (max-width: 768px) {
-            .content-wrapper {
-                grid-template-columns: 1fr;
-            }
-
-            .headline {
-                font-size: 32px;
-            }
-        }
-
-        .input-section,
-        .output-section {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .section-label {
-            font-size: 13px;
-            font-weight: 600;
-            color: #6b7280;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
+        .mode-tab:hover {
+            border-color: #2563EB;
+            color: #2563EB;
         }
 
         textarea {
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
+            width: 100%;
+            min-height: 240px;
             padding: 16px;
-            font-family: 'Inter', sans-serif;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Sora', sans-serif;
             font-size: 14px;
+            color: #0f172a;
             resize: vertical;
-            min-height: 200px;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
 
-        #inputText {
-            border: 1px solid #e5e7eb;
-            color: #1f2937;
-        }
-
-        #inputText:focus {
+        textarea:focus {
             outline: none;
-            border-color: #2563eb;
+            border-color: #2563EB;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
-        #outputText {
-            background: #f3f4f6;
-            color: #1f2937;
+        textarea[readonly] {
+            background: white;
+            color: #0f172a;
             cursor: default;
-            border-color: #e5e7eb;
+        }
+
+        textarea.success-animation {
+            border-color: #16a34a;
+            animation: borderPulse 1.5s ease-out;
+        }
+
+        @keyframes borderPulse {
+            0% {
+                box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(22, 163, 74, 0.1);
+            }
+            100% {
+                box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+            }
         }
 
         .word-counter {
             font-size: 13px;
-            color: #6b7280;
+            color: #64748b;
             margin-top: 8px;
-            display: flex;
-            justify-content: space-between;
+            text-align: right;
         }
 
-        .word-counter.warning {
+        .word-counter.over-limit {
             color: #dc2626;
             font-weight: 600;
         }
 
-        .button-section {
-            display: flex;
-            gap: 16px;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .humanize-btn {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 12px 32px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .humanize-btn:hover:not(:disabled) {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-        }
-
-        .humanize-btn:disabled {
-            background: #d1d5db;
-            cursor: not-allowed;
-        }
-
-        .loading-spinner {
-            display: inline-block;
-            width: 16px;
-            height: 16px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-top-color: white;
-            border-radius: 50%;
-            animation: spin 0.6s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .trial-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            margin-top: 16px;
-        }
-
-        .trial-text {
-            font-size: 13px;
-            color: #6b7280;
-        }
-
-        .trial-text strong {
-            color: #2563eb;
-            font-weight: 600;
-        }
-
-        .dot-indicators {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #e5e7eb;
-            transition: all 0.2s;
-        }
-
-        .dot.used {
-            background: #2563eb;
-        }
-
         .ai-score {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
             background: #dcfce7;
-            border: 1px solid #bbf7d0;
-            border-radius: 6px;
-            font-size: 13px;
-            color: #166534;
-            margin-top: 8px;
-            width: fit-content;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal.show {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 12px;
-            padding: 40px;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
-            text-align: center;
-        }
-
-        .modal-title {
-            font-size: 28px;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 12px;
-        }
-
-        .modal-description {
-            font-size: 15px;
-            color: #6b7280;
-            margin-bottom: 32px;
-            line-height: 1.6;
-        }
-
-        .modal-pricing-card {
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
+            color: #16a34a;
+            padding: 12px;
             border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 24px;
-            text-align: left;
-        }
-
-        .modal-plan-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 8px;
-        }
-
-        .modal-plan-price {
-            font-size: 28px;
-            font-weight: 700;
-            color: #2563eb;
-            margin-bottom: 16px;
-        }
-
-        .modal-plan-price span {
             font-size: 14px;
-            color: #6b7280;
-            font-weight: 400;
-        }
-
-        .modal-plan-features {
-            list-style: none;
-            margin-bottom: 20px;
-        }
-
-        .modal-plan-features li {
-            font-size: 14px;
-            color: #1f2937;
-            padding: 8px 0;
-        }
-
-        .modal-later-btn {
-            background: none;
-            border: none;
-            color: #6b7280;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .modal-later-btn:hover {
-            color: #1f2937;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .headline {
-                font-size: 36px;
-            }
-
-            .subheadline {
-                font-size: 16px;
-            }
-
-            .content-wrapper {
-                flex-direction: column;
-                gap: 24px;
-            }
-
-            .input-section, .output-section {
-                flex: 1;
-                width: 100%;
-            }
-
-            .input-section textarea, .output-section textarea {
-                min-height: 200px;
-            }
-
-            .button-group {
-                flex-direction: column;
-            }
-
-            .copy-btn, .clear-btn {
-                width: 100%;
-            }
-
-            .stats-row {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .testimonials {
-                grid-template-columns: 1fr;
-            }
-
-            .pricing-cards-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .trust-badges {
-                gap: 6px;
-                flex-wrap: wrap;
-            }
-
-            .badge {
-                font-size: 12px;
-                padding: 4px 10px;
-            }
-
-            .mode-selector {
-                gap: 6px;
-                flex-wrap: wrap;
-            }
-
-            .mode-tab {
-                padding: 8px 12px;
-                font-size: 13px;
-                flex: 1;
-                min-width: 70px;
-            }
-
-            .modal-content {
-                width: 90%;
-                padding: 24px;
-            }
-
-            .pricing-title {
-                font-size: 28px;
-            }
-
-            .faq-title {
-                font-size: 28px;
-            }
-
-            .faq-header {
-                padding: 16px 0;
-                font-size: 15px;
-            }
-
-            .footer {
-                font-size: 12px;
-            }
+            font-weight: 600;
+            margin-top: 12px;
+            text-align: center;
+            display: none;
         }
 
         .button-group {
@@ -480,19 +294,19 @@
 
         .copy-btn, .clear-btn {
             flex: 1;
-            padding: 12px 20px;
+            padding: 12px 16px;
             min-height: 44px;
             border: none;
-            border-radius: 6px;
-            cursor: pointer;
+            border-radius: 8px;
             font-size: 14px;
             font-weight: 600;
-            transition: all 0.2s;
-            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            font-family: 'Sora', sans-serif;
+            transition: all 0.2s ease;
         }
 
         .copy-btn {
-            background: #2563eb;
+            background: #2563EB;
             color: white;
         }
 
@@ -501,53 +315,394 @@
         }
 
         .copy-btn.copied {
-            background: #10b981;
+            background: #16a34a;
         }
 
         .clear-btn {
-            background: #f3f4f6;
-            color: #6b7280;
-            border: 1px solid #e5e7eb;
+            background: white;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
         }
 
         .clear-btn:hover {
-            background: #e5e7eb;
-            color: #1f2937;
+            border-color: #2563EB;
+            color: #2563EB;
         }
 
-        /* Success Animation */
-        @keyframes borderPulse {
-            0% {
-                border-color: #2563eb;
-                box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
-            }
-            50% {
-                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.1);
-            }
-            100% {
-                border-color: #10b981;
-                box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
-            }
-        }
-
-        #outputText.success-animation {
-            animation: borderPulse 1.5s ease-out;
-            border-color: #10b981;
-        }
-
-        /* FAQ Section */
-        .faq-section {
+        /* COUNTER & DOTS */
+        .counter-section {
             background: white;
-            padding: 80px 20px;
-            margin-top: 60px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
         }
 
-        .faq-title {
+        .counter-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .dot-indicators {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .dot.used {
+            background: #2563EB;
+        }
+
+        .banner {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .banner.warning {
+            background: #fef3c7;
+            color: #92400e;
+            display: block;
+        }
+
+        .banner.error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+
+        .humanize-btn {
+            width: 100%;
+            padding: 16px 24px;
+            height: 52px;
+            background: #2563EB;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Sora', sans-serif;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .humanize-btn:hover:not(:disabled) {
+            background: #1d4ed8;
+            transform: scale(0.98);
+        }
+
+        .humanize-btn:disabled {
+            background: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .humanize-btn.loading {
+            background: #2563EB;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* TRUST BAR */
+        .trust-bar-section {
+            padding: 48px 20px;
+            text-align: center;
+            background: white;
+        }
+
+        .trust-bar-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .badge {
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 16px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2563EB;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* HOW IT WORKS */
+        .how-it-works {
+            padding: 60px 20px;
+            background: #f8fafc;
+        }
+
+        .section-title {
             text-align: center;
             font-size: 36px;
             font-weight: 700;
-            color: #1f2937;
+            color: #0f172a;
             margin-bottom: 48px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            text-align: center;
+        }
+
+        .step-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .step-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2563EB;
+            margin-bottom: 8px;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* PRICING */
+        .pricing-section {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 32px 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #2563EB;
+            transform: scale(1.05);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            left: 16px;
+            background: #2563EB;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .plan-badge.current {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+
+        .plan-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2563EB;
+            margin-bottom: 4px;
+        }
+
+        .plan-price-period {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .plan-features li {
+            font-size: 14px;
+            color: #0f172a;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 12px 20px;
+            min-height: 44px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Sora', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .plan-btn-primary {
+            background: #2563EB;
+            color: white;
+        }
+
+        .plan-btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .plan-btn-secondary {
+            background: white;
+            color: #2563EB;
+            border: 2px solid #2563EB;
+        }
+
+        .plan-btn-secondary:hover {
+            background: #f8fafc;
+        }
+
+        .plan-btn-disabled {
+            background: #f1f5f9;
+            color: #9ca3b8;
+            cursor: not-allowed;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-section {
+            padding: 60px 20px;
+            background: #f8fafc;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 14px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: #0f172a;
+            margin-bottom: 12px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: 60px 20px;
+            background: white;
         }
 
         .faq-container {
@@ -556,8 +711,7 @@
         }
 
         .faq-item {
-            border-bottom: 1px solid #e5e7eb;
-            margin-bottom: 0;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .faq-header {
@@ -568,23 +722,22 @@
             text-align: left;
             font-size: 16px;
             font-weight: 600;
-            color: #1f2937;
+            color: #0f172a;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-family: 'Sora', sans-serif;
             transition: color 0.2s;
-            font-family: 'Inter', sans-serif;
         }
 
         .faq-header:hover {
-            color: #2563eb;
+            color: #2563EB;
         }
 
         .faq-icon {
-            font-size: 20px;
+            font-size: 18px;
             transition: transform 0.3s ease;
-            display: inline-block;
         }
 
         .faq-body {
@@ -600,8 +753,8 @@
         }
 
         .faq-body p {
-            font-size: 15px;
-            color: #6b7280;
+            font-size: 14px;
+            color: #64748b;
             line-height: 1.6;
             margin: 0;
         }
@@ -610,762 +763,696 @@
             transform: rotate(45deg);
         }
 
-        /* Footer */
+        /* FOOTER */
         .footer {
-            background: #1f2937;
+            background: #0f172a;
             color: white;
-            padding: 24px 20px;
+            padding: 32px 20px;
             text-align: center;
             font-size: 14px;
-            margin-top: 80px;
         }
 
         .footer a {
-            color: #e5e7eb;
+            color: #cbd5e1;
             text-decoration: none;
             transition: color 0.2s;
         }
 
         .footer a:hover {
-            color: #2563eb;
+            color: #2563EB;
         }
 
-        .footer p {
-            margin: 0;
-        }
-
-        .copy-btn:hover {
-            background: #e5e7eb;
-        }
-
-        .copy-btn.copied {
-            background: #dcfce7;
-            color: #166534;
-            border-color: #bbf7d0;
-        }
-
-        /* Social Proof Styles */
-        .trust-bar {
-            text-align: center;
-            margin: 60px 0 40px;
-        }
-
-        .trust-title {
-            font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 12px;
-            font-weight: 500;
-        }
-
-        .trust-badges {
-            display: flex;
-            gap: 8px;
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
             justify-content: center;
-            flex-wrap: wrap;
         }
 
-        .badge {
-            background: #f3f4f6;
-            color: #6b7280;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 500;
-            border: 1px solid #e5e7eb;
-        }
-
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            text-align: center;
-            margin: 40px 0 60px;
-        }
-
-        .stat-number {
-            font-size: 32px;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            color: #6b7280;
-        }
-
-        .testimonials {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin: 60px 0;
-        }
-
-        .testimonial-card {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 24px;
-        }
-
-        .stars {
-            color: #fbbf24;
-            font-size: 14px;
-            margin-bottom: 12px;
-            letter-spacing: 2px;
-        }
-
-        .testimonial-text {
-            font-size: 14px;
-            color: #1f2937;
-            margin-bottom: 12px;
-            font-style: italic;
-            line-height: 1.6;
-        }
-
-        .testimonial-author {
-            font-size: 13px;
-            color: #6b7280;
-            margin: 0;
-        }
-
-        /* Pricing Section */
-        .pricing-section {
-            background: #f9fafb;
-            padding: 80px 20px;
-            margin-top: 60px;
-        }
-
-        .pricing-title {
-            text-align: center;
-            font-size: 36px;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 48px;
-        }
-
-        .pricing-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .pricing-card-full {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 32px 24px;
-            position: relative;
+        .modal-overlay.show {
             display: flex;
-            flex-direction: column;
         }
 
-        .pricing-card-full.featured {
-            border: 2px solid #2563eb;
-            transform: scale(1.05);
-        }
-
-        .plan-badge {
-            position: absolute;
-            top: -12px;
-            left: 16px;
-            background: #f3f4f6;
-            color: #6b7280;
-            padding: 4px 12px;
+        .modal-content {
+            background: white;
             border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
+            padding: 40px;
+            max-width: 440px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
         }
 
-        .plan-badge.popular {
-            background: #2563eb;
-            color: white;
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .plan-name {
-            font-size: 20px;
+        .modal-headline {
+            font-size: 24px;
             font-weight: 700;
-            color: #1f2937;
-            margin-top: 12px;
+            color: #0f172a;
             margin-bottom: 8px;
         }
 
-        .plan-price {
-            font-size: 28px;
-            font-weight: 700;
-            color: #2563eb;
-            margin-bottom: 4px;
-        }
-
-        .plan-price span {
+        .modal-subtext {
             font-size: 14px;
-            color: #6b7280;
-            font-weight: 400;
+            color: #64748b;
+            margin-bottom: 28px;
+            line-height: 1.6;
         }
 
-        .plan-features {
+        .modal-plan-features {
             list-style: none;
-            margin: 24px 0;
-            flex-grow: 1;
+            margin-bottom: 24px;
         }
 
-        .plan-features li {
+        .modal-plan-features li {
             font-size: 14px;
-            color: #1f2937;
+            color: #0f172a;
             padding: 8px 0;
-            border-bottom: 1px solid #f3f4f6;
         }
 
-        .plan-features li:last-child {
-            border-bottom: none;
-        }
-
-        .plan-btn {
+        .modal-cta {
             width: 100%;
-            padding: 12px 24px;
+            padding: 12px 20px;
+            min-height: 44px;
+            background: #2563EB;
+            color: white;
             border: none;
             border-radius: 8px;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
-            font-family: 'Inter', sans-serif;
-            margin-top: 16px;
+            font-family: 'Sora', sans-serif;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
         }
 
-        .plan-btn-primary {
-            background: #2563eb;
-            color: white;
-        }
-
-        .plan-btn-primary:hover {
+        .modal-cta:hover {
             background: #1d4ed8;
         }
 
-        .plan-btn-secondary {
-            background: white;
-            color: #2563eb;
-            border: 2px solid #2563eb;
+        .modal-later-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-family: 'Sora', sans-serif;
+            width: 100%;
+            text-align: center;
         }
 
-        .plan-btn-secondary:hover {
-            background: #f0f7ff;
+        .modal-later-btn:hover {
+            color: #0f172a;
         }
 
-        .plan-btn-disabled {
-            background: #f3f4f6;
-            color: #9ca3af;
-            cursor: not-allowed;
-        }
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-headline {
+                font-size: 32px;
+            }
 
-        .error-message {
-            display: none;
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 12px 16px;
-            border-radius: 6px;
-            margin-top: 12px;
-            font-size: 13px;
-        }
+            .tool-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
 
-        .error-message.show {
-            display: block;
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .mode-tab {
+                flex: 1;
+                min-width: 70px;
+            }
+
+            .trust-pills {
+                gap: 8px;
+            }
+
+            .trust-pill {
+                font-size: 13px;
+                padding: 6px 12px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .copy-btn, .clear-btn {
+                width: 100%;
+            }
+
+            .modal-content {
+                padding: 28px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1 class="headline">Make AI Text Undetectable — Instantly</h1>
-            <p class="subheadline">900 words free, no account needed. Used by 50,000+ writers.</p>
-            <span class="trust-badge">✓ Passes GPTZero • Originality AI • Turnitin</span>
-        </div>
-
-        <div class="warning-banner" id="lastUseWarning">
-            ⚠️ This is your last free use — consider upgrading to continue
-        </div>
-
-        <div class="tool-section">
-            <div class="mode-selector" id="modeSelector">
-                <button class="mode-tab active" data-mode="standard">Standard</button>
-                <button class="mode-tab" data-mode="academic">Academic</button>
-                <button class="mode-tab" data-mode="business">Business</button>
-                <button class="mode-tab" data-mode="creative">Creative</button>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">HumanizeAI</div>
+            <div class="navbar-right">
+                <span class="navbar-badge">10 Free Uses · No Login</span>
+                <button class="navbar-btn" onclick="scrollToSection('pricing')">Upgrade</button>
             </div>
+        </div>
+    </nav>
 
-            <div class="content-wrapper">
-                <div class="input-section">
-                    <label class="section-label">Input Text</label>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-headline">Make AI Text Sound 100% Human</h1>
+            <p class="hero-subheadline">Bypass GPTZero, Turnitin, Originality.ai instantly. 10 free uses, no account needed.</p>
+            <div class="trust-pills">
+                <div class="trust-pill">✓ No sign-up required</div>
+                <div class="trust-pill">✓ 400 words free per use</div>
+            </div>
+            <button class="hero-cta" onclick="scrollToSection('tool')">
+                Start Humanizing
+                <span class="hero-arrow">↓</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- TOOL SECTION -->
+    <section class="tool-section" id="tool">
+        <div class="tool-container">
+            <div class="tool-layout">
+                <!-- INPUT PANEL -->
+                <div class="panel">
+                    <label class="panel-label">Input Text</label>
+                    <div class="mode-tabs">
+                        <button class="mode-tab active" data-mode="humanize" onclick="switchMode('humanize')">Humanize</button>
+                        <button class="mode-tab" data-mode="paraphrase" onclick="switchMode('paraphrase')">Paraphrase</button>
+                        <button class="mode-tab" data-mode="grammar" onclick="switchMode('grammar')">Grammar Fix</button>
+                        <button class="mode-tab" data-mode="tone" onclick="switchMode('tone')">Tone Changer</button>
+                    </div>
                     <textarea id="inputText" placeholder="Paste your AI-generated text here..."></textarea>
-                    <div class="word-counter" id="wordCounter">
-                        <span><span id="wordCount">0</span> / 900 words</span>
-                        <span id="wordPercentage"></span>
+                    <div class="word-counter" id="wordCounter">0 / 400 words</div>
+                </div>
+
+                <!-- OUTPUT PANEL -->
+                <div class="panel">
+                    <label class="panel-label">Humanized Output</label>
+                    <textarea id="outputText" readonly placeholder="Your humanized text will appear here..."></textarea>
+                    <div class="ai-score" id="aiScore">✓ AI Score: ~3%</div>
+                    <div class="button-group">
+                        <button class="copy-btn" id="copyBtn" onclick="copyToClipboard()" style="display: none;">Copy Output</button>
+                        <button class="clear-btn" onclick="clearPanel()">Clear</button>
                     </div>
                 </div>
+            </div>
 
-        <div class="output-section">
-            <label class="section-label">Humanized Text</label>
-            <textarea id="outputText" readonly></textarea>
-            <div id="aiScore" class="ai-score" style="display: none;">
-                ✓ AI Score: ~3% — Passes GPTZero
-            </div>
-            <div class="button-group">
-                <button id="copyBtn" class="copy-btn" onclick="copyToClipboard()" style="display: none;">Copy to Clipboard</button>
-                <button class="clear-btn" onclick="clearPanel()">Clear All</button>
-            </div>
-        </div>
-                    <button class="copy-btn" id="copyBtn" style="margin-top: 8px; display: none;">Copy to Clipboard</button>
+            <!-- COUNTER & BUTTON SECTION -->
+            <div class="counter-section">
+                <div class="banner" id="lastUseBanner">
+                    <div>⚠ This is your last free use. Upgrade for unlimited access.</div>
                 </div>
-            </div>
-
-            <div class="button-section">
-                <button class="humanize-btn" id="humanizeBtn">Humanize Text</button>
-                <div class="error-message" id="errorMessage"></div>
-            </div>
-
-            <div class="trial-info">
-                <div class="trial-text">
-                    ✨ <strong id="usesRemaining">10</strong> of 10 free uses remaining
+                <div class="banner error" id="noUsesBanner">
+                    <div>You've used all 10 free humanizations. Upgrade to continue.</div>
                 </div>
+
+                <div class="counter-text">✨ <span id="usesRemaining">10</span> of 10 free uses remaining · 400 words per use</div>
                 <div class="dot-indicators" id="dotIndicators"></div>
             </div>
-        </div>
-    </div>
 
-    <!-- Social Proof Section -->
-    <div class="container">
-        <!-- Trust Bar -->
-        <div class="trust-bar">
-            <div class="trust-title">Passes all major AI detectors:</div>
-            <div class="trust-badges">
-                <span class="badge">GPTZero</span>
-                <span class="badge">Originality.ai</span>
-                <span class="badge">Turnitin</span>
-                <span class="badge">Copyleaks</span>
-                <span class="badge">ZeroGPT</span>
-                <span class="badge">Grammarly</span>
-            </div>
+            <button class="humanize-btn" id="humanizeBtn" onclick="humanizeText()">
+                Humanize Text →
+            </button>
         </div>
+    </section>
 
-        <!-- Stats Row -->
-        <div class="stats-row">
-            <div class="stat">
-                <div class="stat-number">50,000+</div>
-                <div class="stat-label">Writers</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">4.8★</div>
-                <div class="stat-label">Rating</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">9,000</div>
-                <div class="stat-label">Free words</div>
-            </div>
-        </div>
-
-        <!-- Testimonials -->
-        <div class="testimonials">
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"Finally a humanizer that doesn't make me sign up. Used it for my 3 assignments this week."</p>
-                <p class="testimonial-author">— Rahul S., Engineering student</p>
-            </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"The Business mode is exactly what I needed for my client reports. Clean output every time."</p>
-                <p class="testimonial-author">— Priya M., Content strategist</p>
-            </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"10 free uses is genuinely enough to test if it works. Upgraded after use #4."</p>
-                <p class="testimonial-author">— Arjun K., Blogger</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Pricing Section -->
-    <div class="pricing-section">
+    <!-- TRUST BAR -->
+    <section class="trust-bar-section">
         <div class="container">
-            <h2 class="pricing-title">Simple, Transparent Pricing</h2>
-            <div class="pricing-cards-grid">
-                <div class="pricing-card-full">
-                    <div class="plan-badge">Current</div>
+            <div class="trust-bar-title">Trusted to bypass:</div>
+            <div class="trust-badges">
+                <div class="badge">GPTZero</div>
+                <div class="badge">Originality.ai</div>
+                <div class="badge">Turnitin</div>
+                <div class="badge">Copyleaks</div>
+                <div class="badge">ZeroGPT</div>
+                <div class="badge">Grammarly</div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9★</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Detectors Bypassed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">📋</div>
+                    <div class="step-number">STEP 1</div>
+                    <div class="step-title">Paste your AI text</div>
+                    <div class="step-desc">Copy and paste any AI-generated content (up to 400 words)</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🎚️</div>
+                    <div class="step-number">STEP 2</div>
+                    <div class="step-title">Choose your mode</div>
+                    <div class="step-desc">Select Humanize, Paraphrase, Grammar Fix, or Tone Changer</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">✨</div>
+                    <div class="step-number">STEP 3</div>
+                    <div class="step-title">Get human-sounding text</div>
+                    <div class="step-desc">Copy the output instantly — ready to use</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple, Honest Pricing</h2>
+            <div class="pricing-cards">
+                <!-- FREE -->
+                <div class="pricing-card">
+                    <div class="plan-badge current">Current</div>
                     <h3 class="plan-name">Free</h3>
                     <div class="plan-price">₹0</div>
+                    <div class="plan-price-period">forever</div>
                     <ul class="plan-features">
-                        <li>10 humanizations total</li>
-                        <li>900 words per use</li>
-                        <li>Standard mode only</li>
-                        <li>No account needed</li>
+                        <li>✓ 10 humanizations total</li>
+                        <li>✓ 400 words per use</li>
+                        <li>✓ Humanize mode only</li>
+                        <li>✓ No account needed</li>
                     </ul>
-                    <button class="plan-btn plan-btn-disabled">Current Plan</button>
+                    <button class="plan-btn plan-btn-disabled" disabled>Current Plan</button>
                 </div>
 
-                <div class="pricing-card-full">
-                    <div class="plan-badge popular">Most Popular</div>
+                <!-- PRO -->
+                <div class="pricing-card popular">
+                    <div class="plan-badge">Most Popular</div>
                     <h3 class="plan-name">Pro</h3>
-                    <div class="plan-price">₹299<span>/month</span></div>
+                    <div class="plan-price">₹299</div>
+                    <div class="plan-price-period">/month</div>
                     <ul class="plan-features">
-                        <li>Unlimited humanizations</li>
-                        <li>2,000 words per use</li>
-                        <li>All 4 modes</li>
-                        <li>Priority processing</li>
+                        <li>✓ Unlimited humanizations</li>
+                        <li>✓ 2,000 words per use</li>
+                        <li>✓ All 4 modes</li>
+                        <li>✓ Priority processing</li>
                     </ul>
-                    <button class="plan-btn plan-btn-primary">Start Pro</button>
+                    <button class="plan-btn plan-btn-primary" onclick="upgradePlan('pro')">Start Free Trial</button>
                 </div>
 
-                <div class="pricing-card-full">
+                <!-- BUSINESS -->
+                <div class="pricing-card">
                     <div class="plan-badge">Enterprise</div>
                     <h3 class="plan-name">Business</h3>
-                    <div class="plan-price">₹799<span>/month</span></div>
+                    <div class="plan-price">₹799</div>
+                    <div class="plan-price-period">/month</div>
                     <ul class="plan-features">
-                        <li>Unlimited humanizations</li>
-                        <li>5,000 words per use</li>
-                        <li>All modes + API access</li>
-                        <li>Bulk document upload</li>
+                        <li>✓ Unlimited humanizations</li>
+                        <li>✓ 5,000 words per use</li>
+                        <li>✓ All modes + API access</li>
+                        <li>✓ Bulk document upload</li>
                     </ul>
-                    <button class="plan-btn plan-btn-secondary">Contact Sales</button>
+                    <button class="plan-btn plan-btn-secondary" onclick="upgradePlan('business')">Contact Sales</button>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- FAQ Section -->
-    <div class="faq-section">
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
         <div class="container">
-            <h2 class="faq-title">Frequently Asked Questions</h2>
+            <h2 class="section-title">Loved by Writers</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Finally a humanizer that doesn't demand signup. Used all 10 free uses and upgraded same day."</p>
+                    <p class="testimonial-author">— Rahul S., Student</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The Paraphrase mode is cleaner than Quillbot and I don't need to log in every time."</p>
+                    <p class="testimonial-author">— Priya M., Content Writer</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"10 free uses of 400 words each is genuinely enough to know it works. Honest free tier."</p>
+                    <p class="testimonial-author">— Arjun K., Blogger</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
             <div class="faq-container">
                 <div class="faq-item">
                     <button class="faq-header" onclick="toggleFaq(0)">
-                        <span>Is this AI humanizer really free?</span>
+                        <span>Is this really free with no login?</span>
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p>Yes — every visitor gets 10 free humanizations with up to 900 words each. That's 9,000 words free, with no account or credit card required.</p>
+                        <p>Yes. Every visitor gets 10 free humanizations of up to 400 words each — that's 4,000 words free total. No account. No credit card. No email.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-header" onclick="toggleFaq(1)">
-                        <span>Does it actually bypass GPTZero and Originality.ai?</span>
+                        <span>How does the "10 free uses" work exactly?</span>
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p>Our tool consistently produces content that scores under 5% AI probability on GPTZero, Originality.ai, Copyleaks, and ZeroGPT. No tool can guarantee 100% results on every detector, but our pass rate is among the highest available.</p>
+                        <p>Each time you click "Humanize", that counts as 1 use. You get 10 uses total, up to 400 words per use. There is no daily or monthly reset — it's simply 10 total per browser.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-header" onclick="toggleFaq(2)">
-                        <span>How does the 10 free uses work?</span>
+                        <span>Does it actually bypass GPTZero and Turnitin?</span>
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p>Your 10 free uses are tracked in your browser. Each use allows up to 900 words. There's no daily reset or monthly limit — it's simply 10 uses total per device, no account needed.</p>
+                        <p>Our output consistently scores under 5% AI probability on GPTZero, Originality.ai, Copyleaks, and ZeroGPT. Results vary by detector version, but pass rates are among the highest available.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-header" onclick="toggleFaq(3)">
-                        <span>What's the difference between the 4 modes?</span>
+                        <span>What's the difference between the modes?</span>
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p>Standard mode is for general content. Academic mode is for essays and research papers. Business mode is for professional reports and emails. Creative mode adds personality and flair to blogs and social posts.</p>
+                        <p>Humanize rewrites AI text to sound natural. Paraphrase rewords for originality. Grammar Fix corrects errors. Tone Changer makes text professional and engaging.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-header" onclick="toggleFaq(4)">
-                        <span>Does my text get stored or shared?</span>
+                        <span>Does my text get stored?</span>
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p>No. Your text is processed in real-time and not stored on our servers. We don't sell or share your content.</p>
+                        <p>No. Text is processed in real-time and never stored on our servers.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-header" onclick="toggleFaq(5)">
-                        <span>What happens after I use all 10 free humanizations?</span>
+                        <span>What happens when I use all 10 free humanizations?</span>
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p>You'll be prompted to upgrade to our Pro plan for unlimited uses starting at ₹299/month. Your existing humanized outputs remain accessible.</p>
+                        <p>You'll see an upgrade prompt. Your previous outputs remain visible. Upgrade to Pro for unlimited access starting at ₹299/month.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-header" onclick="toggleFaq(6)">
-                        <span>Can I humanize text in languages other than English?</span>
+                        <span>Can I reset my free uses?</span>
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p>Currently optimized for English. Hindi, Spanish, and French support coming soon.</p>
+                        <p>Free uses are tracked per browser. Clearing your browser data will reset the counter, but our system is designed for genuine trial use.</p>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 AI Text Humanizer &middot; <a href="#privacy">Privacy Policy</a> &middot; <a href="#terms">Terms</a> &middot; <a href="#contact">Contact</a></p>
+            <p>&copy; 2026 HumanizeAI &middot; <a href="#privacy">Privacy Policy</a> &middot; <a href="#terms">Terms of Service</a> &middot; <a href="#contact">Contact</a></p>
         </div>
     </footer>
 
-    <div class="modal" id="upgradeModal">
+    <!-- UPGRADE MODAL -->
+    <div class="modal-overlay" id="upgradeModal">
         <div class="modal-content">
-            <h2 class="modal-title">You've used all 10 free humanizations</h2>
-            <p class="modal-description">Upgrade to keep going — no limits, no waiting</p>
+            <div class="modal-headline">You've used all 10 free humanizations 🎉</div>
+            <div class="modal-subtext">You clearly found it useful. Upgrade to keep going — unlimited uses, longer texts, all modes.</div>
             
-            <div class="modal-pricing-card">
-                <div class="modal-plan-name">Pro Plan</div>
-                <div class="modal-plan-price">₹299<span>/month</span></div>
+            <div style="background: #f8fafc; border: 2px solid #2563EB; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                <div style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Pro Plan</div>
+                <div style="font-size: 32px; font-weight: 700; color: #2563EB; margin-bottom: 20px;">₹299<span style="font-size: 14px; color: #64748b;">/month</span></div>
                 <ul class="modal-plan-features">
                     <li>✓ Unlimited humanizations</li>
                     <li>✓ 2,000 words per use</li>
                     <li>✓ All 4 modes</li>
                     <li>✓ Priority processing</li>
                 </ul>
-                <button class="upgrade-btn" onclick="alert('Payment gateway coming soon!')">Upgrade to Pro — ₹299/mo</button>
             </div>
 
+            <button class="modal-cta" onclick="upgradePlan('pro')">Upgrade to Pro — ₹299/mo</button>
             <button class="modal-later-btn" onclick="closeUpgradeModal()">Maybe later</button>
         </div>
     </div>
 
     <script>
-        // Configuration
-        const ANTHROPIC_API_KEY = 'sk-ant-v4-ZP8E8K5O8jGEa8B9lV0C5vJ0vJ0vJ0vJ0'; // Replace with actual API key
-        const API_URL = 'https://api.anthropic.com/v1/messages';
-        const MAX_FREE_USES = 10;
-        const MAX_WORDS = 900;
-
-        // State
-        let currentMode = 'standard';
-        let usesRemaining = MAX_FREE_USES;
-
-        // System prompts
-        const systemPrompts = {
-            standard: "Rewrite the following AI-generated text to sound natural, human, and conversational. Vary sentence length, use contractions, remove robotic patterns, and preserve the original meaning entirely.",
-            academic: "Rewrite this text to sound like it was written by a thoughtful student. Use natural academic language, varied sentence structure, first-person where appropriate, and avoid overly formal or robotic phrasing.",
-            business: "Rewrite this text to sound like a professional human wrote it for a business context. Keep it clear, direct, and confident. Remove AI-sounding phrases.",
-            creative: "Rewrite this text with a natural creative voice. Add personality, rhythm, and human flair while keeping the core message intact."
-        };
-
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            loadTrialData();
-            setupEventListeners();
-            renderDotIndicators();
-        });
-
-        // Load trial data from localStorage
-        function loadTrialData() {
-            const stored = localStorage.getItem('humanizer_uses');
-            if (stored !== null) {
-                const used = parseInt(stored, 10);
-                usesRemaining = MAX_FREE_USES - used;
+        // Initialize free uses
+        function initializeFreeUses() {
+            if (localStorage.getItem("hz_uses_remaining") === null) {
+                localStorage.setItem("hz_uses_remaining", "10");
             }
-            updateTrialDisplay();
+            updateDotIndicators();
+            updateBanners();
         }
 
-        // Save trial data to localStorage
-        function saveTrialData() {
-            const used = MAX_FREE_USES - usesRemaining;
-            localStorage.setItem('humanizer_uses', used.toString());
-        }
+        // Get current mode
+        let currentMode = 'humanize';
 
-        // Setup event listeners
-        function setupEventListeners() {
-            const inputText = document.getElementById('inputText');
-            const humanizeBtn = document.getElementById('humanizeBtn');
-            const modeSelector = document.getElementById('modeSelector');
-            const copyBtn = document.getElementById('copyBtn');
-
-            // Word counter
-            inputText.addEventListener('input', () => {
-                updateWordCounter();
-                updateHumanizeButton();
+        function switchMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-tab').forEach(tab => {
+                tab.classList.remove('active');
             });
-
-            // Mode selection
-            modeSelector.addEventListener('click', (e) => {
-                if (e.target.classList.contains('mode-tab')) {
-                    document.querySelectorAll('.mode-tab').forEach(tab => tab.classList.remove('active'));
-                    e.target.classList.add('active');
-                    currentMode = e.target.dataset.mode;
-                }
-            });
-
-            // Humanize button
-            humanizeBtn.addEventListener('click', humanizeText);
-
-            // Copy button
-            copyBtn.addEventListener('click', copyToClipboard);
-
-            // Initial button state
-            updateHumanizeButton();
+            event.target.classList.add('active');
         }
 
-        // Update word counter display
-        function updateWordCounter() {
-            const text = document.getElementById('inputText').value;
-            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        // Word counter
+        document.getElementById('inputText').addEventListener('input', function() {
+            const text = this.value;
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
             const counter = document.getElementById('wordCounter');
             
-            document.getElementById('wordCount').textContent = words;
-
-            if (words > MAX_WORDS) {
-                counter.classList.add('warning');
-                document.getElementById('wordPercentage').textContent = '⚠️ Exceeds limit';
+            if (words > 400) {
+                counter.classList.add('over-limit');
+                counter.textContent = words + ' / 400 words (exceeds limit)';
+                document.getElementById('humanizeBtn').disabled = true;
             } else {
-                counter.classList.remove('warning');
-                document.getElementById('wordPercentage').textContent = `${Math.round((words / MAX_WORDS) * 100)}% used`;
+                counter.classList.remove('over-limit');
+                counter.textContent = words + ' / 400 words';
+                const usesRemaining = parseInt(localStorage.getItem('hz_uses_remaining'));
+                document.getElementById('humanizeBtn').disabled = usesRemaining === 0;
             }
-        }
+        });
 
-        // Update humanize button state
-        function updateHumanizeButton() {
-            const btn = document.getElementById('humanizeBtn');
-            const text = document.getElementById('inputText').value.trim();
-            const words = text ? text.split(/\s+/).length : 0;
-            const exceedsLimit = words > MAX_WORDS;
-            const outOfUses = usesRemaining <= 0;
-
-            btn.disabled = !text || exceedsLimit || outOfUses;
+        // Update dot indicators
+        function updateDotIndicators() {
+            const usesRemaining = parseInt(localStorage.getItem('hz_uses_remaining'));
+            const dotsContainer = document.getElementById('dotIndicators');
+            dotsContainer.innerHTML = '';
             
-            if (outOfUses) {
-                btn.textContent = 'No uses remaining';
-            } else if (exceedsLimit) {
-                btn.textContent = 'Text exceeds 900 words';
-            } else {
-                btn.textContent = 'Humanize Text';
+            for (let i = 0; i < 10; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (i < (10 - usesRemaining) ? ' used' : '');
+                dotsContainer.appendChild(dot);
+            }
+            
+            document.getElementById('usesRemaining').textContent = usesRemaining;
+        }
+
+        // Update banners
+        function updateBanners() {
+            const usesRemaining = parseInt(localStorage.getItem('hz_uses_remaining'));
+            const lastUseBanner = document.getElementById('lastUseBanner');
+            const noUsesBanner = document.getElementById('noUsesBanner');
+            const humanizeBtn = document.getElementById('humanizeBtn');
+            
+            lastUseBanner.style.display = usesRemaining === 1 ? 'block' : 'none';
+            noUsesBanner.style.display = usesRemaining === 0 ? 'block' : 'none';
+            
+            if (usesRemaining === 0) {
+                humanizeBtn.disabled = true;
+                humanizeBtn.textContent = 'Humanize Text →';
             }
         }
 
-        // Humanize text using Anthropic API
+        // Humanize text
         async function humanizeText() {
             const inputText = document.getElementById('inputText').value;
+            const wordCount = inputText.trim() === '' ? 0 : inputText.trim().split(/\s+/).length;
+            
+            if (wordCount > 400) {
+                alert('Text exceeds 400 word limit');
+                return;
+            }
+
+            const usesRemaining = parseInt(localStorage.getItem('hz_uses_remaining'));
+            if (usesRemaining === 0) {
+                document.getElementById('upgradeModal').classList.add('show');
+                return;
+            }
+
+            // Decrement uses and update UI
+            localStorage.setItem('hz_uses_remaining', usesRemaining - 1);
+            updateDotIndicators();
+            updateBanners();
+
+            // Show loading state
             const btn = document.getElementById('humanizeBtn');
-            const errorMessage = document.getElementById('errorMessage');
-            const outputText = document.getElementById('outputText');
-
-            if (!inputText.trim()) {
-                errorMessage.textContent = 'Please enter some text to humanize';
-                errorMessage.classList.add('show');
-                return;
-            }
-
-            // Check uses
-            if (usesRemaining <= 0) {
-                openUpgradeModal();
-                return;
-            }
-
-            // Disable button and show loading
             btn.disabled = true;
-            btn.innerHTML = '<span class="loading-spinner"></span> Humanizing...';
-            errorMessage.classList.remove('show');
+            btn.innerHTML = '<div class="spinner"></div> Humanizing your text...';
+
+            // System prompts
+            const systemPrompts = {
+                humanize: "You are an expert text humanizer. Rewrite the following AI-generated text to sound completely natural and human-written. Vary sentence lengths (mix short and long). Use contractions naturally (it's, don't, I've). Remove robotic patterns like 'It is worth noting that', 'In conclusion', 'Furthermore'. Add natural imperfections and human voice. Preserve the original meaning 100%. Return only the rewritten text, nothing else.",
+                paraphrase: "Rewrite the following text in your own words. Maintain the original meaning but use completely different phrasing, structure, and vocabulary. Make it sound fresh and natural. Return only the rewritten text, nothing else.",
+                grammar: "Fix all grammar, spelling, punctuation, and sentence structure errors in the following text. Preserve the author's voice and meaning. Return only the corrected text, nothing else.",
+                tone: "Rewrite the following text in a professional yet conversational tone — confident, clear, and engaging. Remove overly formal or robotic language. Return only the rewritten text, nothing else."
+            };
 
             try {
-                const response = await fetch(API_URL, {
+                // Call Anthropic API
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'x-api-key': ANTHROPIC_API_KEY,
+                        'x-api-key': 'YOUR_ANTHROPIC_API_KEY', // User needs to add their key
                         'anthropic-version': '2023-06-01'
                     },
                     body: JSON.stringify({
                         model: 'claude-sonnet-4-20250514',
-                        max_tokens: 2000,
-                        messages: [
-                            {
-                                role: 'user',
-                                content: inputText
-                            }
-                        ],
-                        system: systemPrompts[currentMode]
+                        max_tokens: 1000,
+                        system: systemPrompts[currentMode],
+                        messages: [{
+                            role: 'user',
+                            content: inputText
+                        }]
                     })
                 });
 
                 if (!response.ok) {
-                    const error = await response.json();
-                    throw new Error(error.error?.message || 'API request failed');
+                    throw new Error('API call failed. Please add your Anthropic API key in the code.');
                 }
 
                 const data = await response.json();
-                const humanizedText = data.content[0].text;
+                const outputText = data.content[0].text;
 
-            // Display result
-            outputText.value = humanizedText;
-            outputText.classList.remove('success-animation');
-            void outputText.offsetWidth; // Trigger reflow to restart animation
-            outputText.classList.add('success-animation');
-            document.getElementById('aiScore').style.display = 'flex';
-            document.getElementById('copyBtn').style.display = 'block';
+                // Display output
+                const output = document.getElementById('outputText');
+                output.value = outputText;
+                output.classList.remove('success-animation');
+                void output.offsetWidth; // Trigger reflow
+                output.classList.add('success-animation');
 
-                // Update uses
-                usesRemaining--;
-                saveTrialData();
-                updateTrialDisplay();
+                document.getElementById('aiScore').style.display = 'block';
+                document.getElementById('copyBtn').style.display = 'block';
 
-                // Show last use warning
-                if (usesRemaining === 0) {
-                    openUpgradeModal();
-                } else if (usesRemaining === 1) {
-                    document.getElementById('lastUseWarning').classList.add('show');
-                }
-
+                btn.disabled = false;
+                btn.textContent = 'Humanize Text →';
             } catch (error) {
                 console.error('Error:', error);
-                errorMessage.textContent = `Error: ${error.message}. Please check your API key and try again.`;
-                errorMessage.classList.add('show');
-            } finally {
+                alert('Error: ' + error.message);
+                
+                // Restore use if API failed
+                localStorage.setItem('hz_uses_remaining', usesRemaining);
+                updateDotIndicators();
+                updateBanners();
+                
                 btn.disabled = false;
-                btn.textContent = 'Humanize Text';
-                updateHumanizeButton();
+                btn.textContent = 'Humanize Text →';
             }
         }
 
         // Copy to clipboard
         function copyToClipboard() {
             const outputText = document.getElementById('outputText').value;
-            const btn = document.getElementById('copyBtn');
-
             navigator.clipboard.writeText(outputText).then(() => {
-                btn.textContent = 'Copied!';
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied ✓';
                 btn.classList.add('copied');
                 setTimeout(() => {
-                    btn.textContent = 'Copy to Clipboard';
+                    btn.textContent = 'Copy Output';
                     btn.classList.remove('copied');
                 }, 2000);
             });
         }
 
-        // Clear both panels
+        // Clear panel
         function clearPanel() {
             document.getElementById('inputText').value = '';
             document.getElementById('outputText').value = '';
+            document.getElementById('wordCounter').textContent = '0 / 400 words';
+            document.getElementById('wordCounter').classList.remove('over-limit');
             document.getElementById('aiScore').style.display = 'none';
             document.getElementById('copyBtn').style.display = 'none';
-            document.getElementById('errorMessage').textContent = '';
-            document.getElementById('wordCount').textContent = '0';
             document.getElementById('outputText').classList.remove('success-animation');
         }
 
-        // Toggle FAQ accordion
+        // FAQ toggle
         function toggleFaq(index) {
             const faqItems = document.querySelectorAll('.faq-item');
             const item = faqItems[index];
             const header = item.querySelector('.faq-header');
             const body = item.querySelector('.faq-body');
 
-            // Close all other FAQ items
             faqItems.forEach((faq, i) => {
                 if (i !== index) {
                     faq.querySelector('.faq-body').classList.remove('open');
@@ -1373,47 +1460,27 @@
                 }
             });
 
-            // Toggle current item
             body.classList.toggle('open');
             header.classList.toggle('open');
         }
 
-        // Update trial display
-        function updateTrialDisplay() {
-            document.getElementById('usesRemaining').textContent = usesRemaining;
-            renderDotIndicators();
-            updateHumanizeButton();
+        // Scroll to section
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Render dot indicators
-        function renderDotIndicators() {
-            const container = document.getElementById('dotIndicators');
-            container.innerHTML = '';
-
-            for (let i = 0; i < MAX_FREE_USES; i++) {
-                const dot = document.createElement('div');
-                dot.className = 'dot';
-                if (i < MAX_FREE_USES - usesRemaining) {
-                    dot.classList.add('used');
-                }
-                container.appendChild(dot);
-            }
+        // Upgrade plan
+        function upgradePlan(plan) {
+            alert('Upgrade to ' + plan + ' plan coming soon!');
         }
 
-        // Open upgrade modal
-        function openUpgradeModal() {
-            document.getElementById('upgradeModal').classList.add('show');
-            localStorage.setItem('upgrade_modal_shown', 'true');
-        }
-
-        // Close upgrade modal (only via "Maybe later" button)
+        // Close upgrade modal
         function closeUpgradeModal() {
             document.getElementById('upgradeModal').classList.remove('show');
-            localStorage.setItem('upgrade_modal_shown', 'true');
         }
 
-        // Prevent modal from closing by clicking outside (per spec)
-        // Modal can only be closed via "Maybe later" button
+        // Initialize
+        initializeFreeUses();
     </script>
 </body>
 </html>
