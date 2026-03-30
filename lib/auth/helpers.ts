@@ -161,10 +161,4 @@ export async function getUserSubscriptionInfo(userId: string) {
   }
 }
 
-/**
- * Check if subscription is still valid
- */
-export function isSubscriptionActive(subscriptionEndDate: string | null): boolean {
-  if (!subscriptionEndDate) return false
-  return new Date(subscriptionEndDate) > new Date()
-}
+

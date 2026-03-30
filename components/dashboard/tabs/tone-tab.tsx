@@ -15,6 +15,7 @@ import { Copy, Download, Loader2 } from 'lucide-react'
 import { getTextStats } from '@/lib/utils/word-counter'
 import { changeTone } from '@/app/actions/ai-actions'
 import { useToast } from '@/hooks/use-toast'
+import { UpgradePrompt } from '../upgrade-prompt'
 
 const TONE_OPTIONS = [
   { value: 'professional', label: 'Professional' },
@@ -30,6 +31,7 @@ export default function ToneTab({ userId }: { userId: string }) {
   const [output, setOutput] = useState('')
   const [selectedTone, setSelectedTone] = useState('professional')
   const [isLoading, setIsLoading] = useState(false)
+  const [limitExceeded, setLimitExceeded] = useState(false)
   const { toast } = useToast()
 
   const inputStats = getTextStats(input)
@@ -46,20 +48,33 @@ export default function ToneTab({ userId }: { userId: string }) {
     }
 
     setIsLoading(true)
+    setLimitExceeded(false)
     try {
       const result = await changeTone(userId, input, selectedTone)
       if (result.success) {
         setOutput(result.output)
+        setLimitExceeded(false)
         toast({
           title: 'Success',
           description: `Adjusted text to ${selectedTone} tone.`,
         })
       } else {
-        toast({
-          title: 'Error',
-          description: result.error || 'Failed to change tone.',
-          variant: 'destructive',
-        })
+        const isLimitError = result.error?.includes('Insufficient word limit')
+        setLimitExceeded(isLimitError || false)
+        
+        if (isLimitError) {
+          toast({
+            title: 'Word Limit Exceeded',
+            description: result.error || 'You have reached your monthly word limit.',
+            variant: 'destructive',
+          })
+        } else {
+          toast({
+            title: 'Error',
+            description: result.error || 'Failed to change tone.',
+            variant: 'destructive',
+          })
+        }
       }
     } catch (error) {
       console.error('Error changing tone:', error)
@@ -167,6 +182,8 @@ export default function ToneTab({ userId }: { userId: string }) {
           ))}
         </div>
       </Card>
+
+      {limitExceeded && <UpgradePrompt />}
     </div>
   )
 }

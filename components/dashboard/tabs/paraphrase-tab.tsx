@@ -8,11 +8,13 @@ import { Copy, Download, Loader2 } from 'lucide-react'
 import { getTextStats } from '@/lib/utils/word-counter'
 import { paraphraseText } from '@/app/actions/ai-actions'
 import { useToast } from '@/hooks/use-toast'
+import { UpgradePrompt } from '../upgrade-prompt'
 
 export default function ParaphraseTab({ userId }: { userId: string }) {
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [limitExceeded, setLimitExceeded] = useState(false)
   const { toast } = useToast()
 
   const inputStats = getTextStats(input)
@@ -29,20 +31,33 @@ export default function ParaphraseTab({ userId }: { userId: string }) {
     }
 
     setIsLoading(true)
+    setLimitExceeded(false)
     try {
       const result = await paraphraseText(userId, input)
       if (result.success) {
         setOutput(result.output)
+        setLimitExceeded(false)
         toast({
           title: 'Success',
           description: `Paraphrased ${result.wordsConsumed} words.`,
         })
       } else {
-        toast({
-          title: 'Error',
-          description: result.error || 'Failed to paraphrase text.',
-          variant: 'destructive',
-        })
+        const isLimitError = result.error?.includes('Insufficient word limit')
+        setLimitExceeded(isLimitError || false)
+        
+        if (isLimitError) {
+          toast({
+            title: 'Word Limit Exceeded',
+            description: result.error || 'You have reached your monthly word limit.',
+            variant: 'destructive',
+          })
+        } else {
+          toast({
+            title: 'Error',
+            description: result.error || 'Failed to paraphrase text.',
+            variant: 'destructive',
+          })
+        }
       }
     } catch (error) {
       console.error('Error paraphrasing text:', error)
@@ -158,6 +173,8 @@ export default function ParaphraseTab({ userId }: { userId: string }) {
           <li>Creating alternative versions</li>
         </ul>
       </Card>
+
+      {limitExceeded && <UpgradePrompt />}
     </div>
   )
 }

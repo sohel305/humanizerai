@@ -8,12 +8,14 @@ import { Copy, Download, Loader2 } from 'lucide-react'
 import { getTextStats } from '@/lib/utils/word-counter'
 import { checkGrammar } from '@/app/actions/ai-actions'
 import { useToast } from '@/hooks/use-toast'
+import { UpgradePrompt } from '../upgrade-prompt'
 
 export default function GrammarTab({ userId }: { userId: string }) {
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
   const [corrections, setCorrections] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(false)
+  const [limitExceeded, setLimitExceeded] = useState(false)
   const { toast } = useToast()
 
   const inputStats = getTextStats(input)
@@ -30,21 +32,34 @@ export default function GrammarTab({ userId }: { userId: string }) {
     }
 
     setIsLoading(true)
+    setLimitExceeded(false)
     try {
       const result = await checkGrammar(userId, input)
       if (result.success) {
         setOutput(result.output)
         setCorrections(result.corrections || [])
+        setLimitExceeded(false)
         toast({
           title: 'Success',
           description: `Found and fixed grammar issues.`,
         })
       } else {
-        toast({
-          title: 'Error',
-          description: result.error || 'Failed to check grammar.',
-          variant: 'destructive',
-        })
+        const isLimitError = result.error?.includes('Insufficient word limit')
+        setLimitExceeded(isLimitError || false)
+        
+        if (isLimitError) {
+          toast({
+            title: 'Word Limit Exceeded',
+            description: result.error || 'You have reached your monthly word limit.',
+            variant: 'destructive',
+          })
+        } else {
+          toast({
+            title: 'Error',
+            description: result.error || 'Failed to check grammar.',
+            variant: 'destructive',
+          })
+        }
       }
     } catch (error) {
       console.error('Error checking grammar:', error)
@@ -157,6 +172,8 @@ export default function GrammarTab({ userId }: { userId: string }) {
           <li>Clarity and readability issues</li>
         </ul>
       </Card>
+
+      {limitExceeded && <UpgradePrompt />}
     </div>
   )
 }

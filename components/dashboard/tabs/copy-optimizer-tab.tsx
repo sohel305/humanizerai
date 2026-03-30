@@ -8,11 +8,13 @@ import { Copy, Download, Loader2 } from 'lucide-react'
 import { getTextStats } from '@/lib/utils/word-counter'
 import { optimizeCopy } from '@/app/actions/ai-actions'
 import { useToast } from '@/hooks/use-toast'
+import { UpgradePrompt } from '../upgrade-prompt'
 
 export default function CopyOptimizerTab({ userId }: { userId: string }) {
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [limitExceeded, setLimitExceeded] = useState(false)
   const { toast } = useToast()
 
   const inputStats = getTextStats(input)
@@ -29,20 +31,33 @@ export default function CopyOptimizerTab({ userId }: { userId: string }) {
     }
 
     setIsLoading(true)
+    setLimitExceeded(false)
     try {
       const result = await optimizeCopy(userId, input)
       if (result.success) {
         setOutput(result.output)
+        setLimitExceeded(false)
         toast({
           title: 'Success',
           description: `Optimized ${result.wordsConsumed} words.`,
         })
       } else {
-        toast({
-          title: 'Error',
-          description: result.error || 'Failed to optimize copy.',
-          variant: 'destructive',
-        })
+        const isLimitError = result.error?.includes('Insufficient word limit')
+        setLimitExceeded(isLimitError || false)
+        
+        if (isLimitError) {
+          toast({
+            title: 'Word Limit Exceeded',
+            description: result.error || 'You have reached your monthly word limit.',
+            variant: 'destructive',
+          })
+        } else {
+          toast({
+            title: 'Error',
+            description: result.error || 'Failed to optimize copy.',
+            variant: 'destructive',
+          })
+        }
       }
     } catch (error) {
       console.error('Error optimizing copy:', error)
@@ -159,6 +174,8 @@ export default function CopyOptimizerTab({ userId }: { userId: string }) {
           <li>Reader engagement</li>
         </ul>
       </Card>
+
+      {limitExceeded && <UpgradePrompt />}
     </div>
   )
 }

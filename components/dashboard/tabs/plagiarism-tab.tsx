@@ -8,11 +8,13 @@ import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react'
 import { getTextStats } from '@/lib/utils/word-counter'
 import { checkPlagiarism } from '@/app/actions/ai-actions'
 import { useToast } from '@/hooks/use-toast'
+import { UpgradePrompt } from '../upgrade-prompt'
 
 export default function PlagiarismTab({ userId }: { userId: string }) {
   const [input, setInput] = useState('')
   const [report, setReport] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [limitExceeded, setLimitExceeded] = useState(false)
   const { toast } = useToast()
 
   const inputStats = getTextStats(input)
@@ -28,20 +30,33 @@ export default function PlagiarismTab({ userId }: { userId: string }) {
     }
 
     setIsLoading(true)
+    setLimitExceeded(false)
     try {
       const result = await checkPlagiarism(userId, input)
       if (result.success) {
         setReport(result.report)
+        setLimitExceeded(false)
         toast({
           title: 'Success',
           description: 'Plagiarism check complete.',
         })
       } else {
-        toast({
-          title: 'Error',
-          description: result.error || 'Failed to check plagiarism.',
-          variant: 'destructive',
-        })
+        const isLimitError = result.error?.includes('Insufficient word limit')
+        setLimitExceeded(isLimitError || false)
+        
+        if (isLimitError) {
+          toast({
+            title: 'Word Limit Exceeded',
+            description: result.error || 'You have reached your monthly word limit.',
+            variant: 'destructive',
+          })
+        } else {
+          toast({
+            title: 'Error',
+            description: result.error || 'Failed to check plagiarism.',
+            variant: 'destructive',
+          })
+        }
       }
     } catch (error) {
       console.error('Error checking plagiarism:', error)
@@ -182,6 +197,8 @@ export default function PlagiarismTab({ userId }: { userId: string }) {
           <li>Score of 0-20% indicates original content</li>
         </ul>
       </Card>
+
+      {limitExceeded && <UpgradePrompt />}
     </div>
   )
 }
