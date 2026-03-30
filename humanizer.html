@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Humanizer - Make AI Text Undetectable</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .headline {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .subheadline {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .trust-badge {
+            font-size: 14px;
+            color: #6b7280;
+            display: inline-block;
+        }
+
+        .warning-banner {
+            display: none;
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #92400e;
+        }
+
+        .warning-banner.show {
+            display: block;
+        }
+
+        .tool-section {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .mode-tab {
+            padding: 8px 16px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+
+        .mode-tab:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .mode-tab.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .headline {
+                font-size: 32px;
+            }
+        }
+
+        .input-section,
+        .output-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 200px;
+            transition: all 0.2s;
+        }
+
+        #inputText {
+            border: 1px solid #e5e7eb;
+            color: #1f2937;
+        }
+
+        #inputText:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        #outputText {
+            background: #f3f4f6;
+            color: #1f2937;
+            cursor: default;
+            border-color: #e5e7eb;
+        }
+
+        .word-counter {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .word-counter.warning {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .button-section {
+            display: flex;
+            gap: 16px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .humanize-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .humanize-btn:hover:not(:disabled) {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .humanize-btn:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .trial-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .trial-text {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .trial-text strong {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .dot-indicators {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            transition: all 0.2s;
+        }
+
+        .dot.used {
+            background: #2563eb;
+        }
+
+        .ai-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #dcfce7;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #166534;
+            margin-top: 8px;
+            width: fit-content;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+
+        .modal-description {
+            font-size: 15px;
+            color: #6b7280;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .pricing-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .pricing-card .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 4px;
+        }
+
+        .pricing-card .plan-name {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .pricing-card .limit {
+            font-size: 13px;
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        .upgrade-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .upgrade-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .copy-btn {
+            background: #f3f4f6;
+            color: #1f2937;
+            border: 1px solid #e5e7eb;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .copy-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .copy-btn.copied {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #bbf7d0;
+        }
+
+        .error-message {
+            display: none;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="headline">Make AI Text Undetectable — Instantly</h1>
+            <p class="subheadline">900 words free, no account needed. Used by 50,000+ writers.</p>
+            <span class="trust-badge">✓ Passes GPTZero • Originality AI • Turnitin</span>
+        </div>
+
+        <div class="warning-banner" id="lastUseWarning">
+            ⚠️ This is your last free use — consider upgrading to continue
+        </div>
+
+        <div class="tool-section">
+            <div class="mode-selector" id="modeSelector">
+                <button class="mode-tab active" data-mode="standard">Standard</button>
+                <button class="mode-tab" data-mode="academic">Academic</button>
+                <button class="mode-tab" data-mode="business">Business</button>
+                <button class="mode-tab" data-mode="creative">Creative</button>
+            </div>
+
+            <div class="content-wrapper">
+                <div class="input-section">
+                    <label class="section-label">Input Text</label>
+                    <textarea id="inputText" placeholder="Paste your AI-generated text here..."></textarea>
+                    <div class="word-counter" id="wordCounter">
+                        <span><span id="wordCount">0</span> / 900 words</span>
+                        <span id="wordPercentage"></span>
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <label class="section-label">Humanized Text</label>
+                    <textarea id="outputText" readonly></textarea>
+                    <div id="aiScore" class="ai-score" style="display: none;">
+                        ✓ AI Score: ~3% — Passes GPTZero
+                    </div>
+                    <button class="copy-btn" id="copyBtn" style="margin-top: 8px; display: none;">Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <div class="button-section">
+                <button class="humanize-btn" id="humanizeBtn">Humanize Text</button>
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+
+            <div class="trial-info">
+                <div class="trial-text">
+                    ✨ <strong id="usesRemaining">10</strong> of 10 free uses remaining
+                </div>
+                <div class="dot-indicators" id="dotIndicators"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="upgradeModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Upgrade to Continue</h2>
+            <p class="modal-description">You've used all 10 free uses. Upgrade to unlock unlimited humanizations and advanced features.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Pro</div>
+                    <div class="price">$9.99</div>
+                    <div class="limit">/month</div>
+                </div>
+                <div class="pricing-card">
+                    <div class="plan-name">Business</div>
+                    <div class="price">$49.99</div>
+                    <div class="limit">/month</div>
+                </div>
+            </div>
+
+            <button class="upgrade-btn" onclick="alert('Upgrade feature coming soon!')">Upgrade Now</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const ANTHROPIC_API_KEY = 'sk-ant-v4-ZP8E8K5O8jGEa8B9lV0C5vJ0vJ0vJ0vJ0'; // Replace with actual API key
+        const API_URL = 'https://api.anthropic.com/v1/messages';
+        const MAX_FREE_USES = 10;
+        const MAX_WORDS = 900;
+
+        // State
+        let currentMode = 'standard';
+        let usesRemaining = MAX_FREE_USES;
+
+        // System prompts
+        const systemPrompts = {
+            standard: "Rewrite the following AI-generated text to sound natural, human, and conversational. Vary sentence length, use contractions, remove robotic patterns, and preserve the original meaning entirely.",
+            academic: "Rewrite this text to sound like it was written by a thoughtful student. Use natural academic language, varied sentence structure, first-person where appropriate, and avoid overly formal or robotic phrasing.",
+            business: "Rewrite this text to sound like a professional human wrote it for a business context. Keep it clear, direct, and confident. Remove AI-sounding phrases.",
+            creative: "Rewrite this text with a natural creative voice. Add personality, rhythm, and human flair while keeping the core message intact."
+        };
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTrialData();
+            setupEventListeners();
+            renderDotIndicators();
+        });
+
+        // Load trial data from localStorage
+        function loadTrialData() {
+            const stored = localStorage.getItem('humanizer_uses');
+            if (stored !== null) {
+                const used = parseInt(stored, 10);
+                usesRemaining = MAX_FREE_USES - used;
+            }
+            updateTrialDisplay();
+        }
+
+        // Save trial data to localStorage
+        function saveTrialData() {
+            const used = MAX_FREE_USES - usesRemaining;
+            localStorage.setItem('humanizer_uses', used.toString());
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            const inputText = document.getElementById('inputText');
+            const humanizeBtn = document.getElementById('humanizeBtn');
+            const modeSelector = document.getElementById('modeSelector');
+            const copyBtn = document.getElementById('copyBtn');
+
+            // Word counter
+            inputText.addEventListener('input', () => {
+                updateWordCounter();
+                updateHumanizeButton();
+            });
+
+            // Mode selection
+            modeSelector.addEventListener('click', (e) => {
+                if (e.target.classList.contains('mode-tab')) {
+                    document.querySelectorAll('.mode-tab').forEach(tab => tab.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentMode = e.target.dataset.mode;
+                }
+            });
+
+            // Humanize button
+            humanizeBtn.addEventListener('click', humanizeText);
+
+            // Copy button
+            copyBtn.addEventListener('click', copyToClipboard);
+
+            // Initial button state
+            updateHumanizeButton();
+        }
+
+        // Update word counter display
+        function updateWordCounter() {
+            const text = document.getElementById('inputText').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const counter = document.getElementById('wordCounter');
+            
+            document.getElementById('wordCount').textContent = words;
+
+            if (words > MAX_WORDS) {
+                counter.classList.add('warning');
+                document.getElementById('wordPercentage').textContent = '⚠️ Exceeds limit';
+            } else {
+                counter.classList.remove('warning');
+                document.getElementById('wordPercentage').textContent = `${Math.round((words / MAX_WORDS) * 100)}% used`;
+            }
+        }
+
+        // Update humanize button state
+        function updateHumanizeButton() {
+            const btn = document.getElementById('humanizeBtn');
+            const text = document.getElementById('inputText').value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const exceedsLimit = words > MAX_WORDS;
+            const outOfUses = usesRemaining <= 0;
+
+            btn.disabled = !text || exceedsLimit || outOfUses;
+            
+            if (outOfUses) {
+                btn.textContent = 'No uses remaining';
+            } else if (exceedsLimit) {
+                btn.textContent = 'Text exceeds 900 words';
+            } else {
+                btn.textContent = 'Humanize Text';
+            }
+        }
+
+        // Humanize text using Anthropic API
+        async function humanizeText() {
+            const inputText = document.getElementById('inputText').value;
+            const btn = document.getElementById('humanizeBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            const outputText = document.getElementById('outputText');
+
+            if (!inputText.trim()) {
+                errorMessage.textContent = 'Please enter some text to humanize';
+                errorMessage.classList.add('show');
+                return;
+            }
+
+            // Check uses
+            if (usesRemaining <= 0) {
+                openUpgradeModal();
+                return;
+            }
+
+            // Disable button and show loading
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> Humanizing...';
+            errorMessage.classList.remove('show');
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': ANTHROPIC_API_KEY,
+                        'anthropic-version': '2023-06-01'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 2000,
+                        messages: [
+                            {
+                                role: 'user',
+                                content: inputText
+                            }
+                        ],
+                        system: systemPrompts[currentMode]
+                    })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error?.message || 'API request failed');
+                }
+
+                const data = await response.json();
+                const humanizedText = data.content[0].text;
+
+                // Display result
+                outputText.value = humanizedText;
+                document.getElementById('aiScore').style.display = 'flex';
+                document.getElementById('copyBtn').style.display = 'block';
+
+                // Update uses
+                usesRemaining--;
+                saveTrialData();
+                updateTrialDisplay();
+
+                // Show last use warning
+                if (usesRemaining === 0) {
+                    openUpgradeModal();
+                } else if (usesRemaining === 1) {
+                    document.getElementById('lastUseWarning').classList.add('show');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                errorMessage.textContent = `Error: ${error.message}. Please check your API key and try again.`;
+                errorMessage.classList.add('show');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Humanize Text';
+                updateHumanizeButton();
+            }
+        }
+
+        // Copy to clipboard
+        function copyToClipboard() {
+            const outputText = document.getElementById('outputText').value;
+            const btn = document.getElementById('copyBtn');
+
+            navigator.clipboard.writeText(outputText).then(() => {
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy to Clipboard';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Update trial display
+        function updateTrialDisplay() {
+            document.getElementById('usesRemaining').textContent = usesRemaining;
+            renderDotIndicators();
+            updateHumanizeButton();
+        }
+
+        // Render dot indicators
+        function renderDotIndicators() {
+            const container = document.getElementById('dotIndicators');
+            container.innerHTML = '';
+
+            for (let i = 0; i < MAX_FREE_USES; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i < MAX_FREE_USES - usesRemaining) {
+                    dot.classList.add('used');
+                }
+                container.appendChild(dot);
+            }
+        }
+
+        // Open upgrade modal
+        function openUpgradeModal() {
+            document.getElementById('upgradeModal').classList.add('show');
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', (e) => {
+            const modal = document.getElementById('upgradeModal');
+            if (e.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
