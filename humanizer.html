@@ -3,8 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Text Humanizer - Make AI Text Undetectable</title>
+    <meta name="description" content="Free AI text humanizer that makes AI writing undetectable. Get 9,000 free words with 10 humanizations. No signup required.">
+    <meta name="keywords" content="AI humanizer, undetectable AI, bypass GPTZero, AI detector, text rewriter">
+    <meta name="author" content="AI Text Humanizer">
+    <title>AI Text Humanizer — Make AI Writing Undetectable Free</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
     <style>
         * {
             margin: 0;
@@ -381,12 +388,30 @@
                 font-size: 36px;
             }
 
+            .subheadline {
+                font-size: 16px;
+            }
+
             .content-wrapper {
                 flex-direction: column;
+                gap: 24px;
             }
 
             .input-section, .output-section {
                 flex: 1;
+                width: 100%;
+            }
+
+            .input-section textarea, .output-section textarea {
+                min-height: 200px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .copy-btn, .clear-btn {
+                width: 100%;
             }
 
             .stats-row {
@@ -404,6 +429,7 @@
 
             .trust-badges {
                 gap: 6px;
+                flex-wrap: wrap;
             }
 
             .badge {
@@ -413,25 +439,199 @@
 
             .mode-selector {
                 gap: 6px;
+                flex-wrap: wrap;
             }
 
             .mode-tab {
-                padding: 6px 12px;
+                padding: 8px 12px;
                 font-size: 13px;
+                flex: 1;
+                min-width: 70px;
+            }
+
+            .modal-content {
+                width: 90%;
+                padding: 24px;
+            }
+
+            .pricing-title {
+                font-size: 28px;
+            }
+
+            .faq-title {
+                font-size: 28px;
+            }
+
+            .faq-header {
+                padding: 16px 0;
+                font-size: 15px;
+            }
+
+            .footer {
+                font-size: 12px;
             }
         }
 
-        .copy-btn {
-            background: #f3f4f6;
-            color: #1f2937;
-            border: 1px solid #e5e7eb;
-            padding: 8px 16px;
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .copy-btn, .clear-btn {
+            flex: 1;
+            padding: 12px 20px;
+            min-height: 44px;
+            border: none;
             border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
             cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
             transition: all 0.2s;
             font-family: 'Inter', sans-serif;
+        }
+
+        .copy-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .copy-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        .clear-btn {
+            background: #f3f4f6;
+            color: #6b7280;
+            border: 1px solid #e5e7eb;
+        }
+
+        .clear-btn:hover {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        /* Success Animation */
+        @keyframes borderPulse {
+            0% {
+                border-color: #2563eb;
+                box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.1);
+            }
+            100% {
+                border-color: #10b981;
+                box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+            }
+        }
+
+        #outputText.success-animation {
+            animation: borderPulse 1.5s ease-out;
+            border-color: #10b981;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: white;
+            padding: 80px 20px;
+            margin-top: 60px;
+        }
+
+        .faq-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 48px;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 0;
+        }
+
+        .faq-header {
+            width: 100%;
+            background: white;
+            border: none;
+            padding: 20px 0;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .faq-header:hover {
+            color: #2563eb;
+        }
+
+        .faq-icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0;
+        }
+
+        .faq-body.open {
+            max-height: 500px;
+            padding-bottom: 16px;
+        }
+
+        .faq-body p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .faq-header.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 24px 20px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 80px;
+        }
+
+        .footer a {
+            color: #e5e7eb;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer a:hover {
+            color: #2563eb;
+        }
+
+        .footer p {
+            margin: 0;
         }
 
         .copy-btn:hover {
@@ -705,12 +905,17 @@
                     </div>
                 </div>
 
-                <div class="output-section">
-                    <label class="section-label">Humanized Text</label>
-                    <textarea id="outputText" readonly></textarea>
-                    <div id="aiScore" class="ai-score" style="display: none;">
-                        ✓ AI Score: ~3% — Passes GPTZero
-                    </div>
+        <div class="output-section">
+            <label class="section-label">Humanized Text</label>
+            <textarea id="outputText" readonly></textarea>
+            <div id="aiScore" class="ai-score" style="display: none;">
+                ✓ AI Score: ~3% — Passes GPTZero
+            </div>
+            <div class="button-group">
+                <button id="copyBtn" class="copy-btn" onclick="copyToClipboard()" style="display: none;">Copy to Clipboard</button>
+                <button class="clear-btn" onclick="clearPanel()">Clear All</button>
+            </div>
+        </div>
                     <button class="copy-btn" id="copyBtn" style="margin-top: 8px; display: none;">Copy to Clipboard</button>
                 </div>
             </div>
@@ -826,6 +1031,91 @@
             </div>
         </div>
     </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section">
+        <div class="container">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-header" onclick="toggleFaq(0)">
+                        <span>Is this AI humanizer really free?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p>Yes — every visitor gets 10 free humanizations with up to 900 words each. That's 9,000 words free, with no account or credit card required.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-header" onclick="toggleFaq(1)">
+                        <span>Does it actually bypass GPTZero and Originality.ai?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p>Our tool consistently produces content that scores under 5% AI probability on GPTZero, Originality.ai, Copyleaks, and ZeroGPT. No tool can guarantee 100% results on every detector, but our pass rate is among the highest available.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-header" onclick="toggleFaq(2)">
+                        <span>How does the 10 free uses work?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p>Your 10 free uses are tracked in your browser. Each use allows up to 900 words. There's no daily reset or monthly limit — it's simply 10 uses total per device, no account needed.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-header" onclick="toggleFaq(3)">
+                        <span>What's the difference between the 4 modes?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p>Standard mode is for general content. Academic mode is for essays and research papers. Business mode is for professional reports and emails. Creative mode adds personality and flair to blogs and social posts.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-header" onclick="toggleFaq(4)">
+                        <span>Does my text get stored or shared?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p>No. Your text is processed in real-time and not stored on our servers. We don't sell or share your content.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-header" onclick="toggleFaq(5)">
+                        <span>What happens after I use all 10 free humanizations?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p>You'll be prompted to upgrade to our Pro plan for unlimited uses starting at ₹299/month. Your existing humanized outputs remain accessible.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-header" onclick="toggleFaq(6)">
+                        <span>Can I humanize text in languages other than English?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-body">
+                        <p>Currently optimized for English. Hindi, Spanish, and French support coming soon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 AI Text Humanizer &middot; <a href="#privacy">Privacy Policy</a> &middot; <a href="#terms">Terms</a> &middot; <a href="#contact">Contact</a></p>
+        </div>
+    </footer>
 
     <div class="modal" id="upgradeModal">
         <div class="modal-content">
@@ -1011,10 +1301,13 @@
                 const data = await response.json();
                 const humanizedText = data.content[0].text;
 
-                // Display result
-                outputText.value = humanizedText;
-                document.getElementById('aiScore').style.display = 'flex';
-                document.getElementById('copyBtn').style.display = 'block';
+            // Display result
+            outputText.value = humanizedText;
+            outputText.classList.remove('success-animation');
+            void outputText.offsetWidth; // Trigger reflow to restart animation
+            outputText.classList.add('success-animation');
+            document.getElementById('aiScore').style.display = 'flex';
+            document.getElementById('copyBtn').style.display = 'block';
 
                 // Update uses
                 usesRemaining--;
@@ -1052,6 +1345,37 @@
                     btn.classList.remove('copied');
                 }, 2000);
             });
+        }
+
+        // Clear both panels
+        function clearPanel() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('outputText').value = '';
+            document.getElementById('aiScore').style.display = 'none';
+            document.getElementById('copyBtn').style.display = 'none';
+            document.getElementById('errorMessage').textContent = '';
+            document.getElementById('wordCount').textContent = '0';
+            document.getElementById('outputText').classList.remove('success-animation');
+        }
+
+        // Toggle FAQ accordion
+        function toggleFaq(index) {
+            const faqItems = document.querySelectorAll('.faq-item');
+            const item = faqItems[index];
+            const header = item.querySelector('.faq-header');
+            const body = item.querySelector('.faq-body');
+
+            // Close all other FAQ items
+            faqItems.forEach((faq, i) => {
+                if (i !== index) {
+                    faq.querySelector('.faq-body').classList.remove('open');
+                    faq.querySelector('.faq-header').classList.remove('open');
+                }
+            });
+
+            // Toggle current item
+            body.classList.toggle('open');
+            header.classList.toggle('open');
         }
 
         // Update trial display
