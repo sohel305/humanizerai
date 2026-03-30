@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { CheckCircle2, Zap, Lock, TrendingUp } from 'lucide-react'
+import { DemoButton } from '@/components/demo-button'
 
 export default function Home() {
   const features = [
@@ -80,7 +81,8 @@ export default function Home() {
       <nav className="border-b border-border/50 sticky top-0 z-50 bg-background/95 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div className="text-2xl font-bold text-foreground">TextHumanizer</div>
-          <div className="flex gap-4">
+          <div className="flex gap-3 items-center">
+            <DemoButton />
             <Link href="/auth/login">
               <Button variant="ghost">Login</Button>
             </Link>
@@ -103,13 +105,14 @@ export default function Home() {
           Transform AI-generated content into authentic, engaging writing. Humanize, paraphrase, perfect grammar, and optimize for any audience with TextHumanizer.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <DemoButton size="lg" />
           <Link href="/auth/sign-up">
-            <Button size="lg" className="px-8 py-6 text-lg">
-              Start Free (900 words/month)
+            <Button size="lg" variant="outline" className="px-8 py-6 text-lg">
+              Sign Up Free
             </Button>
           </Link>
           <Link href="#pricing">
-            <Button size="lg" variant="outline" className="px-8 py-6 text-lg">
+            <Button size="lg" variant="ghost" className="px-8 py-6 text-lg">
               View Pricing
             </Button>
           </Link>

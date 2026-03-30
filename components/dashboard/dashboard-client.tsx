@@ -26,16 +26,25 @@ export default function DashboardClient({
   userId,
   email,
   subscriptionInfo,
+  isDemoUser = false,
 }: {
   userId: string
-  email: string | undefined
-  subscriptionInfo: SubscriptionInfo | null
+  email?: string
+  subscriptionInfo: SubscriptionInfo | any
+  isDemoUser?: boolean
 }) {
   const [activeTab, setActiveTab] = useState('humanize')
   const supabase = createClient()
 
   const handleLogout = async () => {
-    await supabase.auth.signOut()
+    if (isDemoUser) {
+      // For demo users, just clear the demo session and redirect
+      const { logoutDemoSession } = await import('@/app/actions/demo-auth')
+      await logoutDemoSession()
+    } else {
+      // For real users, sign out via Supabase
+      await supabase.auth.signOut()
+    }
     window.location.href = '/'
   }
 
@@ -50,12 +59,21 @@ export default function DashboardClient({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <h1 className="text-2xl font-bold text-foreground">TextHumanizer</h1>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-muted-foreground">{email}</span>
-            <Link href="/dashboard/settings">
-              <Button variant="ghost" size="sm">
-                <Settings className="w-4 h-4" />
-              </Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-muted-foreground">{email}</span>
+              {isDemoUser && (
+                <span className="px-2 py-1 text-xs font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-400 rounded-full border border-blue-200 dark:border-blue-900">
+                  Demo
+                </span>
+              )}
+            </div>
+            {!isDemoUser && (
+              <Link href="/dashboard/settings">
+                <Button variant="ghost" size="sm">
+                  <Settings className="w-4 h-4" />
+                </Button>
+              </Link>
+            )}
             <Button variant="ghost" size="sm" onClick={handleLogout}>
               <LogOut className="w-4 h-4" />
             </Button>

@@ -5,6 +5,40 @@ import { openai } from '@ai-sdk/openai'
 import { countWords } from '@/lib/utils/word-counter'
 import { logUsage, getUserSubscriptionInfo } from '@/lib/auth/helpers'
 import { hasExceededLimit } from '@/lib/utils/word-counter'
+import { cookies } from 'next/headers'
+
+/**
+ * Check if user is a demo user
+ */
+async function isDemoUser(userId: string): Promise<boolean> {
+  return userId === 'demo-user-free-tier'
+}
+
+/**
+ * Get subscription info - handles both demo and real users
+ */
+async function getSubscriptionInfoForUser(userId: string) {
+  if (await isDemoUser(userId)) {
+    return {
+      tier: 'free',
+      wordsUsed: 0,
+      wordsLimit: 900,
+      remainingWords: 900,
+    }
+  }
+  return await getUserSubscriptionInfo(userId)
+}
+
+/**
+ * Log usage - skips database logging for demo users
+ */
+async function logUsageForUser(userId: string, feature: string, inputWords: number, outputWords: number) {
+  if (await isDemoUser(userId)) {
+    // For demo users, just calculate and return the words consumed without database logging
+    return inputWords + outputWords
+  }
+  return await logUsage(userId, feature, inputWords, outputWords)
+}
 
 /**
  * Humanize AI-generated text
@@ -12,7 +46,8 @@ import { hasExceededLimit } from '@/lib/utils/word-counter'
 export async function humanizeText(userId: string, input: string) {
   try {
     const inputWords = countWords(input)
-    const subscriptionInfo = await getUserSubscriptionInfo(userId)
+    const subscriptionInfo = await getSubscriptionInfoForUser(userId)
+    const isDemo = await isDemoUser(userId)
 
     if (!subscriptionInfo) {
       return {
@@ -43,7 +78,7 @@ export async function humanizeText(userId: string, input: string) {
     })
 
     const outputWords = countWords(text)
-    const wordsConsumed = await logUsage(userId, 'humanize', inputWords, outputWords)
+    const wordsConsumed = await logUsageForUser(userId, 'humanize', inputWords, outputWords)
 
     return {
       success: true,
@@ -67,7 +102,7 @@ export async function humanizeText(userId: string, input: string) {
 export async function paraphraseText(userId: string, input: string) {
   try {
     const inputWords = countWords(input)
-    const subscriptionInfo = await getUserSubscriptionInfo(userId)
+    const subscriptionInfo = await getSubscriptionInfoForUser(userId)
 
     if (!subscriptionInfo) {
       return {
@@ -96,7 +131,7 @@ export async function paraphraseText(userId: string, input: string) {
     })
 
     const outputWords = countWords(text)
-    const wordsConsumed = await logUsage(userId, 'paraphrase', inputWords, outputWords)
+    const wordsConsumed = await logUsageForUser(userId, 'paraphrase', inputWords, outputWords)
 
     return {
       success: true,
@@ -120,7 +155,7 @@ export async function paraphraseText(userId: string, input: string) {
 export async function checkGrammar(userId: string, input: string) {
   try {
     const inputWords = countWords(input)
-    const subscriptionInfo = await getUserSubscriptionInfo(userId)
+    const subscriptionInfo = await getSubscriptionInfoForUser(userId)
 
     if (!subscriptionInfo) {
       return {
@@ -149,7 +184,7 @@ export async function checkGrammar(userId: string, input: string) {
     })
 
     const outputWords = countWords(text)
-    const wordsConsumed = await logUsage(userId, 'grammar', inputWords, outputWords)
+    const wordsConsumed = await logUsageForUser(userId, 'grammar', inputWords, outputWords)
 
     return {
       success: true,
@@ -178,7 +213,7 @@ export async function changeTone(
 ) {
   try {
     const inputWords = countWords(input)
-    const subscriptionInfo = await getUserSubscriptionInfo(userId)
+    const subscriptionInfo = await getSubscriptionInfoForUser(userId)
 
     if (!subscriptionInfo) {
       return {
@@ -207,7 +242,7 @@ export async function changeTone(
     })
 
     const outputWords = countWords(text)
-    const wordsConsumed = await logUsage(userId, 'tone', inputWords, outputWords)
+    const wordsConsumed = await logUsageForUser(userId, 'tone', inputWords, outputWords)
 
     return {
       success: true,
@@ -231,7 +266,7 @@ export async function changeTone(
 export async function optimizeCopy(userId: string, input: string) {
   try {
     const inputWords = countWords(input)
-    const subscriptionInfo = await getUserSubscriptionInfo(userId)
+    const subscriptionInfo = await getSubscriptionInfoForUser(userId)
 
     if (!subscriptionInfo) {
       return {
@@ -260,7 +295,7 @@ export async function optimizeCopy(userId: string, input: string) {
     })
 
     const outputWords = countWords(text)
-    const wordsConsumed = await logUsage(userId, 'copy_optimizer', inputWords, outputWords)
+    const wordsConsumed = await logUsageForUser(userId, 'copy_optimizer', inputWords, outputWords)
 
     return {
       success: true,
@@ -284,7 +319,7 @@ export async function optimizeCopy(userId: string, input: string) {
 export async function checkPlagiarism(userId: string, input: string) {
   try {
     const inputWords = countWords(input)
-    const subscriptionInfo = await getUserSubscriptionInfo(userId)
+    const subscriptionInfo = await getSubscriptionInfoForUser(userId)
 
     if (!subscriptionInfo) {
       return {
@@ -313,7 +348,7 @@ export async function checkPlagiarism(userId: string, input: string) {
       maxTokens: 1500,
     })
 
-    const wordsConsumed = await logUsage(userId, 'plagiarism', inputWords, 0)
+    const wordsConsumed = await logUsageForUser(userId, 'plagiarism', inputWords, 0)
 
     // Parse plagiarism report
     let report
