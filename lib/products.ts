@@ -3,7 +3,8 @@ export interface Product {
   name: string
   tier: 'free' | 'pro' | 'business'
   description: string
-  priceInCents: number
+  priceInINR: number
+  priceInUSD: number
   wordLimit: number
   features: string[]
 }
@@ -14,7 +15,8 @@ export const PRODUCTS: Product[] = [
     name: 'Pro',
     tier: 'pro',
     description: 'Unlimited features with 45,000 words per month',
-    priceInCents: 999, // $9.99
+    priceInINR: 44900, // ₹449
+    priceInUSD: 999, // $9.99
     wordLimit: 45000,
     features: [
       'All features unlocked',
@@ -29,7 +31,8 @@ export const PRODUCTS: Product[] = [
     name: 'Business',
     tier: 'business',
     description: 'Team collaboration with 450,000 words per month',
-    priceInCents: 4999, // $49.99
+    priceInINR: 109900, // ₹1099
+    priceInUSD: 2500, // $25.00
     wordLimit: 450000,
     features: [
       'Team collaboration (5 members)',

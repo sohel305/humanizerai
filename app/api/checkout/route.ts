@@ -1,15 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import Stripe from 'stripe'
+import * as Sentry from "@sentry/nextjs";
 import { getProductByTier } from '@/lib/products'
 import { createClient } from '@/lib/supabase/server'
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2025-02-24',
-})
+import { razorpay } from '@/lib/razorpay'
 
 export async function POST(request: NextRequest) {
   try {
-    const { tier, userId } = await request.json()
+    const { tier, userId, currency = 'USD' } = await request.json()
 
     // Validate inputs
     if (!tier || !['pro', 'business'].includes(tier)) {
@@ -48,40 +45,38 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Create Stripe checkout session
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
-      line_items: [
-        {
-          price_data: {
-            currency: 'usd',
-            product_data: {
-              name: product.name,
-              description: product.description,
-            },
-            unit_amount: product.priceInCents,
-            recurring: {
-              interval: 'month',
-            },
-          },
-          quantity: 1,
-        },
-      ],
-      mode: 'subscription',
-      success_url: `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/dashboard?status=success`,
-      cancel_url: `${process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'}/dashboard/upgrade?status=canceled`,
-      customer_email: user.email,
-      metadata: {
+    const amount = currency === 'INR' ? product.priceInINR : product.priceInUSD;
+
+    // Create Razorpay checkout order
+    const order = await razorpay.orders.create({
+      amount: amount,
+      currency: currency,
+      receipt: `receipt_${userId}_${Math.floor(Math.random() * 1000)}`,
+      notes: {
         userId,
         tier,
-      },
-    })
+      }
+    });
 
-    return NextResponse.json({ sessionId: session.id })
+    if (!order) {
+      throw new Error("Razorpay returned no order object.");
+    }
+
+    return NextResponse.json({ 
+      orderId: order.id,
+      amount: order.amount,
+      currency: order.currency
+    })
   } catch (error) {
     console.error('Checkout error:', error)
+    Sentry.captureException(error, {
+      tags: {
+        route: "api/payment",
+        action: "razorpay_order_creation",
+      },
+    });
     return NextResponse.json(
-      { error: 'Failed to create checkout session' },
+      { error: 'Failed to create Razorpay checkout order' },
       { status: 500 }
     )
   }

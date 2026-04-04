@@ -10,19 +10,21 @@
 
 ## Where to Add Your Google Gemini API Key
 
-### Location: `/vercel/share/v0-project/public/humanizer.html`
+### Location: `.env.local`
 
-**Find line 1375** (in the humanizer.html file):
+Create a `.env.local` file in the root directory (or use your deployment platform's environment variables).
 
-```javascript
-const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=YOUR_GEMINI_API_KEY', {
+**Add the following line:**
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 ```
 
 **Replace `YOUR_GEMINI_API_KEY` with your actual Google Gemini API key**
 
 Example:
-```javascript
-const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyD_1234567890_your_actual_key_here', {
+```env
+GEMINI_API_KEY=AIzaSyD_1234567890_your_actual_key_here
 ```
 
 ## How to Get Your Google Gemini API Key
@@ -31,7 +33,7 @@ const response = await fetch('https://generativelanguage.googleapis.com/v1beta/m
 2. Click "Create API Key"
 3. Select or create a Google Cloud project
 4. Copy your API key
-5. Paste it in the code at line 1375 as shown above
+5. Paste it into your `.env.local` file as shown above
 
 ## Pricing Logic
 
@@ -57,7 +59,7 @@ Country codes:
 
 ## API Response Format
 
-The Google Gemini API returns responses in this format:
+The Google Gemini API communicates with our backend route in this format:
 ```json
 {
   "candidates": [
@@ -74,4 +76,4 @@ The Google Gemini API returns responses in this format:
 }
 ```
 
-This has been correctly configured in the code at line 1407.
+This is automatically processed by the secure `/api/humanize` backend handler.

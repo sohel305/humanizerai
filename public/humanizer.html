@@ -1402,51 +1402,26 @@
             btn.disabled = true;
             btn.innerHTML = '<div class="spinner"></div> Humanizing your text...';
 
-            // System prompts
-            const systemPrompts = {
-                humanize: "You are an expert text humanizer. Rewrite the following AI-generated text to sound completely natural and human-written. Vary sentence lengths (mix short and long). Use contractions naturally (it's, don't, I've). Remove robotic patterns like 'It is worth noting that', 'In conclusion', 'Furthermore'. Add natural imperfections and human voice. Preserve the original meaning 100%. Return only the rewritten text, nothing else.",
-                paraphrase: "Rewrite the following text in your own words. Maintain the original meaning but use completely different phrasing, structure, and vocabulary. Make it sound fresh and natural. Return only the rewritten text, nothing else.",
-                grammar: "Fix all grammar, spelling, punctuation, and sentence structure errors in the following text. Preserve the author's voice and meaning. Return only the corrected text, nothing else.",
-                tone: "Rewrite the following text in a professional yet conversational tone — confident, clear, and engaging. Remove overly formal or robotic language. Return only the rewritten text, nothing else."
-            };
-
             try {
-                // Call Google Gemini API
-                const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyAgyjYUiGrrfyXux83K1sO-GXzSofiLEJ0', {
+                // Call internal backend API
+                const response = await fetch('/api/humanize', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        system_instruction: {
-                            parts: [
-                                {
-                                    text: getSystemPrompt(mode)
-                                }
-                            ]
-                        },
-                        contents: [
-                            {
-                                parts: [
-                                    {
-                                        text: inputText
-                                    }
-                                ]
-                            }
-                        ],
-                        generationConfig: {
-                            maxOutputTokens: 4096,
-                            temperature: 0.7
-                        }
+                        inputText: inputText,
+                        mode: currentMode
                     })
                 });
 
                 if (!response.ok) {
-                    throw new Error('API call failed. Please add your Google Gemini API key in the code at line 1375.');
+                    const errData = await response.json().catch(() => ({}));
+                    throw new Error(errData.error || 'Server API call failed.');
                 }
 
                 const data = await response.json();
-                const outputText = data.candidates[0].content.parts[0].text;
+                const outputText = data.output;
 
                 // Display output
                 const output = document.getElementById('outputText');
