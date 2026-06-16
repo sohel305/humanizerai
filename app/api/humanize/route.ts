@@ -9,6 +9,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Input text is required' }, { status: 400 });
     }
 
+    const words = inputText.trim() === '' ? 0 : inputText.trim().split(/\s+/).length;
+    if (words > 270) {
+      return NextResponse.json({ error: 'Word limit exceeded for free tier (270 words max)' }, { status: 403 });
+    }
+
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
       return NextResponse.json({ error: 'GEMINI_API_KEY is not configured in the environment variables' }, { status: 500 });

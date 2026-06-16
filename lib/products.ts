@@ -36,7 +36,6 @@ export const PRODUCTS: Product[] = [
     wordLimit: 450000,
     features: [
       'Team collaboration (5 members)',
-      'Advanced plagiarism detection',
       'Batch processing',
       'API access (5M words)',
       'Priority 24hr support',

@@ -14,6 +14,8 @@ export function UpgradePrompt() {
   const [userId, setUserId] = useState<string | null>(null)
 
   useEffect(() => {
+    (window as any).umami?.track('upgrade-modal-opened');
+
     // Get user
     const supabase = createClient()
     supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id || null))
@@ -29,9 +31,15 @@ export function UpgradePrompt() {
       .catch((err) => console.error('IP fetch failed:', err))
   }, [])
 
+  const [email, setEmail] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+
+  /* 
+  // RAZORPAY CODE COMMENTED OUT FOR NOW
   const handleUpgrade = async (tier: string) => {
     if (!userId) return;
     setIsLoading(true)
+    (window as any).umami?.track('checkout-started', { tier, currency });
 
     try {
       const response = await fetch('/api/checkout', {
@@ -65,9 +73,11 @@ export function UpgradePrompt() {
             })
             const verifyData = await verifyRes.json()
             if (verifyData.success) {
+              (window as any).umami?.track('payment-success', { tier, currency });
               alert('Payment verified! Your account is upgraded.')
               window.location.reload()
             } else {
+              (window as any).umami?.track('payment-failed', { tier, reason: 'verification_failed' });
               alert('Verification failed: ' + verifyData.error)
             }
           } catch (e) {
@@ -81,6 +91,7 @@ export function UpgradePrompt() {
 
       const rzp = new (window as any).Razorpay(options)
       rzp.on('payment.failed', function (response: any) {
+        (window as any).umami?.track('payment-failed', { tier, reason: response.error.description });
         alert(response.error.description)
       })
       rzp.open()
@@ -91,56 +102,67 @@ export function UpgradePrompt() {
       setIsLoading(false)
     }
   }
+  */
 
-  const activePlans = PLANS(currency).filter(p => p.tier !== 'free')
+  const handleWaitlist = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!email) return
+    setIsLoading(true)
+    try {
+      await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({ email })
+      })
+      setSubmitted(true)
+      ;(window as any).umami?.track('waitlist-joined');
+    } catch (error) {
+      console.error('Waitlist error', error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   return (
-    <Card className="p-6 bg-amber-50 border-amber-200 w-full mb-8">
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" />
+    <Card className="p-6 bg-amber-50 border-amber-200 w-full mt-4">
+      {/* <Script src="https://checkout.razorpay.com/v1/checkout.js" /> */}
       
-      <div className="flex items-start gap-3 mb-6">
+      <div className="flex items-start gap-3 mb-4">
         <AlertCircle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
         <div>
           <h4 className="font-bold text-lg text-amber-900 mb-1">
-            Monthly Word Limit Reached
+            Need more?
           </h4>
           <p className="text-sm text-amber-800">
-            You have used up your free tier word limit. Upgrade to Pro or Business below to instantly double your capacity and unlock all premium features.
+            Join the waitlist for unlimited Premium access.
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-        {activePlans.map((plan) => (
-          <Card key={plan.tier} className={`p-6 border-2 ${plan.highlighted ? 'border-blue-500 bg-white' : 'border-border bg-white/50'}`}>
-            <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
-            <div className="mb-4">
-              <span className="text-3xl font-bold">{plan.price}</span>
-              <span className="text-muted-foreground">{plan.period}</span>
-            </div>
-            <div className="text-sm font-semibold text-blue-600 mb-6">{plan.words}</div>
-            
-            <Button 
-              className="w-full mb-6" 
-              variant={plan.highlighted ? 'default' : 'outline'}
-              disabled={isLoading || !userId}
-              onClick={() => handleUpgrade(plan.tier)}
-            >
-              {isLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-              {plan.cta}
-            </Button>
-
-            <div className="space-y-3">
-              {plan.features.slice(0, 4).map((feature, idx) => (
-                <div key={idx} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
-                  <span className="text-xs text-foreground/80">{feature}</span>
-                </div>
-              ))}
-            </div>
-          </Card>
-        ))}
-      </div>
+      {submitted ? (
+        <div className="flex items-center gap-2 text-green-700 bg-green-100 p-4 rounded-md">
+          <CheckCircle2 className="w-5 h-5" />
+          <p className="font-medium">You're on the list — we'll email you when Premium launches!</p>
+        </div>
+      ) : (
+        <form onSubmit={handleWaitlist} className="flex gap-2">
+          <input 
+            type="email" 
+            placeholder="Enter your email" 
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="flex-1 px-3 py-2 rounded-md border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            required
+          />
+          <Button type="submit" disabled={isLoading}>
+            {isLoading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+            Join Waitlist
+          </Button>
+        </form>
+      )}
     </Card>
   )
 }

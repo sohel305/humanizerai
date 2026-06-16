@@ -11,8 +11,6 @@ import HumanizeTab from './tabs/humanize-tab'
 import ParaphraseTab from './tabs/paraphrase-tab'
 import GrammarTab from './tabs/grammar-tab'
 import ToneTab from './tabs/tone-tab'
-import CopyOptimizerTab from './tabs/copy-optimizer-tab'
-import PlagiarismTab from './tabs/plagiarism-tab'
 import UsageCard from './usage-card'
 
 interface SubscriptionInfo {
@@ -56,8 +54,11 @@ export default function DashboardClient({
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-border/50 sticky top-0 z-50 bg-background/95 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-foreground">TextHumanizer</h1>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center flex-wrap gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">HumanizeAI</h1>
+            <p className="text-xs text-muted-foreground mt-0.5">Transform AI text into natural human writing</p>
+          </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <span className="text-sm text-muted-foreground">{email}</span>
@@ -96,13 +97,11 @@ export default function DashboardClient({
         {/* Tools Section */}
         <Card className="p-6">
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="grid w-full grid-cols-6 mb-6">
+            <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-6 gap-2 h-auto p-2">
               <TabsTrigger value="humanize">Humanize</TabsTrigger>
               <TabsTrigger value="paraphrase">Paraphrase</TabsTrigger>
               <TabsTrigger value="grammar">Grammar</TabsTrigger>
               <TabsTrigger value="tone">Tone</TabsTrigger>
-              <TabsTrigger value="copy">Optimize</TabsTrigger>
-              <TabsTrigger value="plagiarism">Plagiarism</TabsTrigger>
             </TabsList>
 
             <TabsContent value="humanize">
@@ -120,27 +119,19 @@ export default function DashboardClient({
             <TabsContent value="tone">
               <ToneTab userId={userId} />
             </TabsContent>
-
-            <TabsContent value="copy">
-              <CopyOptimizerTab userId={userId} />
-            </TabsContent>
-
-            <TabsContent value="plagiarism">
-              <PlagiarismTab userId={userId} />
-            </TabsContent>
           </Tabs>
         </Card>
 
         {/* Upgrade CTA for Free Users */}
         {subscriptionInfo?.tier === 'free' && (
-          <div className="mt-8 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-lg p-8 text-white">
-            <h3 className="text-2xl font-bold mb-2">Ready for more?</h3>
+          <div className="mt-8 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-lg p-6 md:p-8 text-white">
+            <h3 className="text-2xl font-bold mb-2">Need more limits?</h3>
             <p className="mb-4 text-blue-100">
-              Upgrade to Pro or Business tier for higher limits and advanced features.
+              Join the waitlist to get early access and unlimited uses when we launch Premium!
             </p>
             <Link href="/dashboard/upgrade">
-              <Button variant="secondary" size="lg">
-                View Upgrade Options
+              <Button variant="secondary" size="lg" className="w-full sm:w-auto">
+                Join Waitlist
               </Button>
             </Link>
           </div>

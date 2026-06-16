@@ -43,12 +43,20 @@ export async function POST(request: NextRequest) {
     const { error: updateError } = await supabase
       .from('profiles')
       .update({
-        subscription_tier: tier,
-        words_used_this_month: 0,
-        monthly_reset_date: new Date().toISOString(),
-        subscription_end_date: endDate.toISOString()
+        plan: tier,
+        uses_remaining: tier === 'pro' ? 2000 : 5000,
       })
       .eq('id', userId);
+
+    // Record subscription
+    await supabase.from('subscriptions').insert({
+      user_id: userId,
+      plan: tier,
+      razorpay_payment_id: razorpay_payment_id,
+      amount: tier === 'pro' ? 29900 : 79900,
+      started_at: new Date().toISOString(),
+      expires_at: endDate.toISOString(),
+    });
 
     if (updateError) {
       console.error('Failed to update profile:', updateError);
@@ -60,13 +68,13 @@ export async function POST(request: NextRequest) {
     console.error('Payment verification error:', error)
     Sentry.captureException(error, {
       tags: {
-        route: "api/payment/verify",
+        route: "api/verify-payment",
         action: "razorpay_webhook",
         critical: "true",
       },
     });
     return NextResponse.json(
-      { error: error.message || 'Failed to verify payment' },
+      { error: "Verification failed." },
       { status: 500 }
     )
   }

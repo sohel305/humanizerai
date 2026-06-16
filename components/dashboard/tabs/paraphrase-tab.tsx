@@ -21,6 +21,17 @@ export default function ParaphraseTab({ userId }: { userId: string }) {
   const outputStats = getTextStats(output)
 
   const handleParaphrase = async () => {
+    if (inputStats.words > 270) {
+      toast({
+        title: 'Word Limit Exceeded',
+        description: `Free tier limit: 270 words. You're at ${inputStats.words} words.`,
+        variant: 'destructive',
+      })
+      return
+    }
+
+    (window as any).umami?.track('humanize-clicked', { mode: 'paraphrase' });
+
     if (!input.trim()) {
       toast({
         title: 'Error',
@@ -41,6 +52,7 @@ export default function ParaphraseTab({ userId }: { userId: string }) {
           title: 'Success',
           description: `Paraphrased ${result.wordsConsumed} words.`,
         })
+        (window as any).umami?.track('humanize-success', { mode: 'paraphrase', words: inputStats.words });
       } else {
         const isLimitError = result.error?.includes('Insufficient word limit')
         setLimitExceeded(isLimitError || false)
@@ -58,6 +70,7 @@ export default function ParaphraseTab({ userId }: { userId: string }) {
             variant: 'destructive',
           })
         }
+        (window as any).umami?.track('humanize-error', { mode: 'paraphrase', error: result.error, isLimitError });
       }
     } catch (error) {
       console.error('Error paraphrasing text:', error)
@@ -73,6 +86,7 @@ export default function ParaphraseTab({ userId }: { userId: string }) {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(output)
+    (window as any).umami?.track('copy-to-clipboard', { mode: 'paraphrase' });
     toast({
       title: 'Copied!',
       description: 'Output copied to clipboard.',
@@ -100,7 +114,7 @@ export default function ParaphraseTab({ userId }: { userId: string }) {
             <label className="text-sm font-semibold text-foreground">
               Input Text
             </label>
-            <span className="text-xs text-muted-foreground">
+            <span className={`text-xs ${inputStats.words > 270 ? 'text-red-500 font-bold' : 'text-muted-foreground'}`}>
               {inputStats.words} words • {inputStats.characters} characters
             </span>
           </div>
@@ -108,8 +122,13 @@ export default function ParaphraseTab({ userId }: { userId: string }) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Paste text you want to paraphrase..."
-            className="min-h-96 resize-none"
+            className={`min-h-96 resize-none ${inputStats.words > 270 ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
           />
+          {inputStats.words > 270 && (
+            <p className="text-sm font-semibold text-red-500 mt-1">
+              Free tier limit: 270 words. You're at {inputStats.words} words.
+            </p>
+          )}
         </div>
 
         <div className="space-y-3">
@@ -156,7 +175,7 @@ export default function ParaphraseTab({ userId }: { userId: string }) {
         <Button
           size="lg"
           onClick={handleParaphrase}
-          disabled={isLoading || !input.trim()}
+          disabled={isLoading || !input.trim() || inputStats.words > 270}
         >
           {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
           {isLoading ? 'Paraphrasing...' : 'Paraphrase Text'}

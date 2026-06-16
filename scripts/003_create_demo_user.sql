@@ -8,22 +8,19 @@
 -- The demo user will have:
 -- Email: demo@texthumanizer.app
 -- Subscription tier: free
--- Word limit: 900 words/month
+-- Word limit: 400 words/use
 
 -- This script is informational. The demo user should be created via:
 -- 1. Your Supabase auth dashboard, OR
 -- 2. A server action that creates a demo session
 
 -- Sample profile creation (after auth user is created):
--- INSERT INTO public.profiles (id, email, name, subscription_tier, words_limit_monthly, words_used_this_month, monthly_reset_date, created_at)
+-- INSERT INTO public.profiles (id, email, plan, uses_remaining, created_at)
 -- VALUES (
 --   'demo-user-id-from-auth',
 --   'demo@texthumanizer.app',
---   'Demo User',
 --   'free',
---   900,
---   0,
---   CURRENT_DATE,
+--   10,
 --   CURRENT_TIMESTAMP
 -- )
 -- ON CONFLICT (id) DO NOTHING;

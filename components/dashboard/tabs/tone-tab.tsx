@@ -38,6 +38,17 @@ export default function ToneTab({ userId }: { userId: string }) {
   const outputStats = getTextStats(output)
 
   const handleChangeTone = async () => {
+    if (inputStats.words > 270) {
+      toast({
+        title: 'Word Limit Exceeded',
+        description: `Free tier limit: 270 words. You're at ${inputStats.words} words.`,
+        variant: 'destructive',
+      })
+      return
+    }
+
+    (window as any).umami?.track('humanize-clicked', { mode: 'tone', selectedTone });
+
     if (!input.trim()) {
       toast({
         title: 'Error',
@@ -58,6 +69,7 @@ export default function ToneTab({ userId }: { userId: string }) {
           title: 'Success',
           description: `Adjusted text to ${selectedTone} tone.`,
         })
+        (window as any).umami?.track('humanize-success', { mode: 'tone', selectedTone, words: inputStats.words });
       } else {
         const isLimitError = result.error?.includes('Insufficient word limit')
         setLimitExceeded(isLimitError || false)
@@ -75,6 +87,7 @@ export default function ToneTab({ userId }: { userId: string }) {
             variant: 'destructive',
           })
         }
+        (window as any).umami?.track('humanize-error', { mode: 'tone', error: result.error, isLimitError });
       }
     } catch (error) {
       console.error('Error changing tone:', error)
@@ -90,6 +103,7 @@ export default function ToneTab({ userId }: { userId: string }) {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(output)
+    (window as any).umami?.track('copy-to-clipboard', { mode: 'tone' });
     toast({
       title: 'Copied!',
       description: 'Output copied to clipboard.',
@@ -104,7 +118,7 @@ export default function ToneTab({ userId }: { userId: string }) {
             <label className="text-sm font-semibold text-foreground">
               Input Text
             </label>
-            <span className="text-xs text-muted-foreground">
+            <span className={`text-xs ${inputStats.words > 270 ? 'text-red-500 font-bold' : 'text-muted-foreground'}`}>
               {inputStats.words} words
             </span>
           </div>
@@ -112,8 +126,13 @@ export default function ToneTab({ userId }: { userId: string }) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Paste text to adjust the tone..."
-            className="min-h-96 resize-none"
+            className={`min-h-96 resize-none ${inputStats.words > 270 ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
           />
+          {inputStats.words > 270 && (
+            <p className="text-sm font-semibold text-red-500 mt-1">
+              Free tier limit: 270 words. You're at {inputStats.words} words.
+            </p>
+          )}
         </div>
 
         <div className="space-y-3">
@@ -163,7 +182,7 @@ export default function ToneTab({ userId }: { userId: string }) {
         <Button
           size="lg"
           onClick={handleChangeTone}
-          disabled={isLoading || !input.trim()}
+          disabled={isLoading || !input.trim() || inputStats.words > 270}
         >
           {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
           {isLoading ? 'Adjusting...' : 'Adjust Tone'}

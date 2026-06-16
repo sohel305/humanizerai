@@ -71,12 +71,13 @@ export async function POST(request: NextRequest) {
     console.error('Checkout error:', error)
     Sentry.captureException(error, {
       tags: {
-        route: "api/payment",
+        route: "api/checkout",
         action: "razorpay_order_creation",
+        critical: "true",
       },
     });
     return NextResponse.json(
-      { error: 'Failed to create Razorpay checkout order' },
+      { error: "Payment init failed." },
       { status: 500 }
     )
   }

@@ -1,7 +1,23 @@
 import { updateSession } from '@/lib/supabase/proxy'
-import { type NextRequest } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
+
+import { jwtVerify } from 'jose'
 
 export async function middleware(request: NextRequest) {
+  // Check admin routes
+  if (request.nextUrl.pathname.startsWith('/admin/dashboard')) {
+    const adminSession = request.cookies.get('admin_session')?.value
+    if (!adminSession) {
+      return NextResponse.redirect(new URL('/admin/login', request.url))
+    }
+    try {
+      const secret = new TextEncoder().encode(process.env.JWT_SECRET || 'fallback_secret')
+      await jwtVerify(adminSession, secret)
+    } catch (e) {
+      return NextResponse.redirect(new URL('/admin/login', request.url))
+    }
+  }
+
   return await updateSession(request)
 }
 

@@ -13,10 +13,10 @@ export const PLANS = (currency: 'INR' | 'USD') => [
     name: 'Free',
     price: currency === 'INR' ? '₹0' : '$0',
     period: 'Forever free',
-    words: '900 words/month',
+    words: '10 uses (400 words/use)',
     features: [
       'Humanize & Paraphrase',
-      '5 requests/day',
+      '10 requests total',
       'Basic word count tool',
       'Ad-supported',
     ],
@@ -29,7 +29,7 @@ export const PLANS = (currency: 'INR' | 'USD') => [
     name: 'Pro',
     price: currency === 'INR' ? '₹449' : '$9.99',
     period: '/month',
-    words: '45,000 words/month',
+    words: 'Unlimited uses (2000 words/use)',
     features: [
       'All features unlocked',
       'Unlimited requests',
@@ -46,10 +46,9 @@ export const PLANS = (currency: 'INR' | 'USD') => [
     name: 'Business',
     price: currency === 'INR' ? '₹1099' : '$25.00',
     period: '/month',
-    words: '450,000 words/month',
+    words: 'Unlimited uses (5000 words/use)',
     features: [
       'Team collaboration (5 members)',
-      'Advanced plagiarism detection',
       'Batch processing',
       'API access (5M words)',
       'Priority 24hr support',
@@ -82,6 +81,11 @@ export default function UpgradeClient({
       .catch((err) => console.error('IP fetch failed:', err))
   }, [])
 
+  const [email, setEmail] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+
+  /* 
+  // RAZORPAY COMMENTED OUT
   const handleUpgrade = async (tier: string) => {
     if (tier === currentTier) return
     setIsLoading(true)
@@ -101,7 +105,7 @@ export default function UpgradeClient({
         amount: orderData.amount,
         currency: orderData.currency,
         name: 'AI Writing Tool',
-        description: `Upgrade to \${tier.toUpperCase()}`,
+        description: `Upgrade to ${tier.toUpperCase()}`,
         order_id: orderData.orderId,
         handler: async function (paymentResp: any) {
           try {
@@ -144,12 +148,35 @@ export default function UpgradeClient({
       setIsLoading(false)
     }
   }
+  */
+
+  const handleWaitlist = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!email) return
+    setIsLoading(true)
+    try {
+      await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({ email })
+      })
+      setSubmitted(true)
+      ;(window as any).umami?.track('waitlist-joined', { source: 'upgrade_page' });
+    } catch (error) {
+      console.error('Waitlist error', error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   const activePlans = PLANS(currency)
 
   return (
     <div className="min-h-screen bg-background">
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" />
+      {/* <Script src="https://checkout.razorpay.com/v1/checkout.js" /> */}
       
       <header className="border-b border-border/50 sticky top-0 z-50 bg-background/95 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center gap-4">
@@ -172,58 +199,36 @@ export default function UpgradeClient({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {activePlans.map((plan) => (
-            <Card
-              key={plan.tier}
-              className={`p-8 relative transition-all \${
-                plan.highlighted
-                  ? 'border-blue-600 border-2 shadow-2xl scale-105'
-                  : 'border-border'
-              }`}
-            >
-              {plan.highlighted && (
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                  <span className="bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
-                    Most Popular
-                  </span>
-                </div>
-              )}
+        <div className="max-w-xl mx-auto">
+          <Card className="p-8 text-center border-2 border-blue-200 bg-blue-50">
+            <h2 className="text-2xl font-bold text-blue-900 mb-4">Premium is Coming Soon</h2>
+            <p className="text-blue-800 mb-8">
+              We're currently putting the finishing touches on our premium plans. 
+              Join the waitlist to get early access and an exclusive discount when we launch!
+            </p>
 
-              <h3 className="text-2xl font-bold text-foreground mb-2">
-                {plan.name}
-              </h3>
-              <div className="mb-6">
-                <div className="text-4xl font-bold text-foreground">
-                  {plan.price}
-                  <span className="text-lg font-normal text-muted-foreground ml-2">
-                    {plan.period}
-                  </span>
-                </div>
-                <div className="text-sm text-blue-600 font-semibold mt-2">
-                  {plan.words}
-                </div>
+            {submitted ? (
+              <div className="flex items-center justify-center gap-2 text-green-700 bg-green-100 p-4 rounded-md">
+                <CheckCircle2 className="w-5 h-5" />
+                <p className="font-medium">You're on the list — we'll email you when Premium launches!</p>
               </div>
-
-              <Button
-                className="w-full mb-8"
-                variant={plan.highlighted ? 'default' : 'outline'}
-                disabled={plan.ctaDisabled || isLoading || (plan.tier === currentTier)}
-                onClick={() => handleUpgrade(plan.tier)}
-              >
-                {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : plan.tier === currentTier ? 'Current Plan' : plan.cta}
-              </Button>
-
-              <div className="space-y-4">
-                {plan.features.map((feature, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm text-foreground">{feature}</span>
-                  </div>
-                ))}
-              </div>
-            </Card>
-          ))}
+            ) : (
+              <form onSubmit={handleWaitlist} className="flex flex-col gap-4">
+                <input 
+                  type="email" 
+                  placeholder="Enter your email address" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full px-4 py-3 rounded-md border border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  required
+                />
+                <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
+                  {isLoading ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : null}
+                  Join the Waitlist
+                </Button>
+              </form>
+            )}
+          </Card>
         </div>
       </main>
     </div>

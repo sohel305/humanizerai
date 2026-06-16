@@ -56,8 +56,15 @@ export async function humanizeText(userId: string, input: string) {
       }
     }
 
-    // Check if user has exceeded their limit
-    if (hasExceededLimit(subscriptionInfo.wordsUsed, subscriptionInfo.wordsLimit, inputWords * 2)) {
+    if (inputWords > 270 && subscriptionInfo.tier === 'free') {
+      return {
+        success: false,
+        error: 'Word limit exceeded for free tier (270 words max).',
+      }
+    }
+
+    // Check if user has exceeded their use limit
+    if (subscriptionInfo.remainingWords <= 0 && subscriptionInfo.tier === 'free') {
       return {
         success: false,
         error: `Insufficient word limit. You need ${inputWords * 2} words but only have ${subscriptionInfo.remainingWords} remaining.`,
@@ -111,7 +118,14 @@ export async function paraphraseText(userId: string, input: string) {
       }
     }
 
-    if (hasExceededLimit(subscriptionInfo.wordsUsed, subscriptionInfo.wordsLimit, inputWords * 2)) {
+    if (inputWords > 270 && subscriptionInfo.tier === 'free') {
+      return {
+        success: false,
+        error: 'Word limit exceeded for free tier (270 words max).',
+      }
+    }
+
+    if (subscriptionInfo.remainingWords <= 0 && subscriptionInfo.tier === 'free') {
       return {
         success: false,
         error: `Insufficient word limit. You need ${inputWords * 2} words but only have ${subscriptionInfo.remainingWords} remaining.`,
@@ -164,7 +178,14 @@ export async function checkGrammar(userId: string, input: string) {
       }
     }
 
-    if (hasExceededLimit(subscriptionInfo.wordsUsed, subscriptionInfo.wordsLimit, inputWords * 2)) {
+    if (inputWords > 270 && subscriptionInfo.tier === 'free') {
+      return {
+        success: false,
+        error: 'Word limit exceeded for free tier (270 words max).',
+      }
+    }
+
+    if (subscriptionInfo.remainingWords <= 0 && subscriptionInfo.tier === 'free') {
       return {
         success: false,
         error: `Insufficient word limit. You need ${inputWords * 2} words but only have ${subscriptionInfo.remainingWords} remaining.`,
@@ -222,7 +243,14 @@ export async function changeTone(
       }
     }
 
-    if (hasExceededLimit(subscriptionInfo.wordsUsed, subscriptionInfo.wordsLimit, inputWords * 2)) {
+    if (inputWords > 270 && subscriptionInfo.tier === 'free') {
+      return {
+        success: false,
+        error: 'Word limit exceeded for free tier (270 words max).',
+      }
+    }
+
+    if (subscriptionInfo.remainingWords <= 0 && subscriptionInfo.tier === 'free') {
       return {
         success: false,
         error: `Insufficient word limit. You need ${inputWords * 2} words but only have ${subscriptionInfo.remainingWords} remaining.`,
@@ -260,119 +288,4 @@ export async function changeTone(
   }
 }
 
-/**
- * Optimize copy for conversion
- */
-export async function optimizeCopy(userId: string, input: string) {
-  try {
-    const inputWords = countWords(input)
-    const subscriptionInfo = await getSubscriptionInfoForUser(userId)
 
-    if (!subscriptionInfo) {
-      return {
-        success: false,
-        error: 'User subscription not found',
-      }
-    }
-
-    if (hasExceededLimit(subscriptionInfo.wordsUsed, subscriptionInfo.wordsLimit, inputWords * 2)) {
-      return {
-        success: false,
-        error: `Insufficient word limit. You need ${inputWords * 2} words but only have ${subscriptionInfo.remainingWords} remaining.`,
-      }
-    }
-
-    const { text } = await generateText({
-      model: openai('gpt-4-turbo'),
-      messages: [
-        {
-          role: 'user',
-          content: `Optimize this copy for maximum clarity, engagement, and conversion. Make it more persuasive and action-oriented while maintaining accuracy:\n\n${input}`,
-        },
-      ],
-      temperature: 0.7,
-      maxTokens: 2000,
-    })
-
-    const outputWords = countWords(text)
-    const wordsConsumed = await logUsageForUser(userId, 'copy_optimizer', inputWords, outputWords)
-
-    return {
-      success: true,
-      output: text,
-      wordsConsumed,
-      inputWords,
-      outputWords,
-    }
-  } catch (error) {
-    console.error('Error in optimizeCopy:', error)
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Failed to optimize copy',
-    }
-  }
-}
-
-/**
- * Check for plagiarism
- */
-export async function checkPlagiarism(userId: string, input: string) {
-  try {
-    const inputWords = countWords(input)
-    const subscriptionInfo = await getSubscriptionInfoForUser(userId)
-
-    if (!subscriptionInfo) {
-      return {
-        success: false,
-        error: 'User subscription not found',
-      }
-    }
-
-    if (hasExceededLimit(subscriptionInfo.wordsUsed, subscriptionInfo.wordsLimit, inputWords)) {
-      return {
-        success: false,
-        error: `Insufficient word limit. You need ${inputWords} words but only have ${subscriptionInfo.remainingWords} remaining.`,
-      }
-    }
-
-    // Simulate plagiarism check (in production, use API like Copyscape or Turnitin)
-    const { text } = await generateText({
-      model: openai('gpt-4-turbo'),
-      messages: [
-        {
-          role: 'user',
-          content: `Analyze this text for potential plagiarism issues and provide a report. Format your response as JSON with the following structure: { "overallScore": number (0-100, where 0 is no plagiarism), "findings": [{ "text": string, "concern": string }], "recommendations": string[] }:\n\n${input}`,
-        },
-      ],
-      temperature: 0.3,
-      maxTokens: 1500,
-    })
-
-    const wordsConsumed = await logUsageForUser(userId, 'plagiarism', inputWords, 0)
-
-    // Parse plagiarism report
-    let report
-    try {
-      report = JSON.parse(text)
-    } catch {
-      report = {
-        overallScore: 5,
-        findings: [],
-        recommendations: ['Text appears to be original'],
-      }
-    }
-
-    return {
-      success: true,
-      report,
-      wordsConsumed,
-      inputWords,
-    }
-  } catch (error) {
-    console.error('Error in checkPlagiarism:', error)
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Failed to check plagiarism',
-    }
-  }
-}
