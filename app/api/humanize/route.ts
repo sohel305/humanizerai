@@ -103,7 +103,7 @@ CRITICAL RULES:
 
     // Call NVIDIA GLM-5.1 API with streaming
     const stream = await client.chat.completions.create({
-      model: "meta/llama-3.1-70b-instruct",
+      model: "deepseek-ai/deepseek-v4-pro-terminus",
       messages: [
         {
           role: "system",
