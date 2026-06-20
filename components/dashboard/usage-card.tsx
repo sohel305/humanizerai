@@ -39,9 +39,9 @@ export default function UsageCard({
         <div className="flex items-center gap-3">
           <Zap className="w-6 h-6 text-blue-600" />
           <div>
-            <h3 className="text-lg font-semibold text-foreground">Monthly Usage</h3>
+            <h3 className="text-lg font-semibold text-foreground">Usage</h3>
             <p className="text-sm text-muted-foreground">
-              {wordsUsed.toLocaleString()} / {wordsLimit === Infinity ? 'Unlimited' : wordsLimit.toLocaleString()} words
+              {wordsUsed.toLocaleString()} / {wordsLimit === Infinity ? 'Unlimited' : wordsLimit.toLocaleString()} {tier === 'free' ? 'uses' : 'words'}
             </p>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function UsageCard({
       {usagePercentage >= 90 && (
         <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
           <p className="text-sm text-amber-800">
-            You&apos;re running low on words for this month. Consider upgrading to a higher plan.
+            You&apos;re running low on {tier === 'free' ? 'uses' : 'words'}. Consider joining the waitlist to upgrade.
           </p>
         </div>
       )}

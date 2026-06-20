@@ -79,6 +79,8 @@ export async function logUsage(
   return inputWords + outputWords
 }
 
+import { headers } from 'next/headers'
+
 /**
  * Get user's current subscription tier and remaining words
  */
@@ -96,10 +98,48 @@ export async function getUserSubscriptionInfo(userId: string) {
     return null
   }
 
+  let wordsUsed = 0;
+  let remainingWords = 4;
+
+  if (data.plan === 'free' || !data.plan) {
+    try {
+      const headersList = await headers()
+      const forwardedFor = headersList.get('x-forwarded-for')
+      const ip = forwardedFor ? forwardedFor.split(',')[0].trim() : 'unknown-ip'
+
+      if (ip !== 'unknown-ip') {
+        const { data: ipData, error } = await supabase
+          .from('ip_usages')
+          .select('uses_count, last_reset_time')
+          .eq('ip_address', ip)
+          .single()
+
+        if (error && error.code !== 'PGRST116') {
+          console.warn("ip_usages table doesn't exist or Supabase offline, using fallback 0 uses.")
+        } else if (ipData) {
+          const now = new Date()
+          const lastReset = new Date(ipData.last_reset_time)
+          const hoursSinceReset = (now.getTime() - lastReset.getTime()) / (1000 * 60 * 60)
+          
+          if (hoursSinceReset < 30) {
+            wordsUsed = ipData.uses_count || 0
+            remainingWords = Math.max(0, 4 - wordsUsed)
+          } else {
+            // 30 hours passed, resets to 0 used
+            wordsUsed = 0
+            remainingWords = 4
+          }
+        }
+      }
+    } catch (err) {
+      console.error('Error fetching IP usage:', err)
+    }
+  }
+
   return {
     tier: data.plan || 'free',
-    wordsUsed: data.plan === 'free' ? (10 - (data.uses_remaining || 0)) : 0,
-    wordsLimit: data.plan === 'free' ? 10 : 9999999, // use uses_remaining for limit logic in old components if needed
-    remainingWords: data.plan === 'free' ? data.uses_remaining : 9999999,
+    wordsUsed: data.plan === 'free' ? wordsUsed : 0,
+    wordsLimit: data.plan === 'free' ? 4 : 9999999, // limit of 4 free uses
+    remainingWords: data.plan === 'free' ? remainingWords : 9999999,
   }
 }

@@ -3,7 +3,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 import { jwtVerify } from 'jose'
 
-export async function middleware(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   // Check admin routes
   if (request.nextUrl.pathname.startsWith('/admin/dashboard')) {
     const adminSession = request.cookies.get('admin_session')?.value

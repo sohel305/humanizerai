@@ -13,10 +13,10 @@ export const PLANS = (currency: 'INR' | 'USD') => [
     name: 'Free',
     price: currency === 'INR' ? '₹0' : '$0',
     period: 'Forever free',
-    words: '10 uses (400 words/use)',
+    words: '4 uses (270 words/use)',
     features: [
       'Humanize & Paraphrase',
-      '10 requests total',
+      '4 requests total',
       'Basic word count tool',
       'Ad-supported',
     ],

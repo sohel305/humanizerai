@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Humanize AI text for free — no account needed. 10 free uses, 400 words each. Bypass GPTZero, Turnitin, and Originality.ai instantly.">
+        content="DEF BOT text for free — no account needed. 10 free uses, 400 words each. Bypass GPTZero, Turnitin, and Originality.ai instantly.">
     <meta name="keywords"
         content="ai text humanizer, humanize ai text free, bypass gptzero, ai detector bypass, make ai text human, undetectable ai">
     <meta property="og:title" content="Free AI Text Humanizer — No Login Required">
     <meta property="og:description"
         content="10 free humanizations, 400 words each. No sign-up. Bypasses GPTZero, Turnitin, Copyleaks.">
-    <title>Free AI Text Humanizer — Make AI Writing Undetectable | HumanizeAI</title>
+    <title>DEF BOT — Make AI Text Sound Human</title>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -24,12 +24,211 @@
             scroll-behavior: smooth;
         }
 
-        body {
-            font-family: 'Sora', sans-serif;
-            color: #0f172a;
-            background: #ffffff;
-            line-height: 1.6;
+        :root {
+            --bg-primary: #0B0F1A;
+            --bg-secondary: #11162A;
+            --bg-tertiary: #1D2440;
+            --border-default: #2C2C2A;
+            --border-accent: #534AB7;
+
+            --neon-purple: #7F77DD;
+            --neon-purple-light: #CECBF6;
+            --neon-blue: #378ADD;
+            --neon-blue-light: #85B7EB;
+
+            --text-primary: #F1EFE8;
+            --text-secondary: #888780;
+            --text-tertiary: #5F5E5A;
+
+            --success: #639922;
+            --warning: #BA7517;
+            --error: #E24B4A;
         }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', 'Sora', sans-serif;
+        }
+
+        /* TONE PILLS CSS */
+        .tone-pill {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #534AB7;
+            background: #11162A;
+            color: #888780;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .tone-pill:hover {
+            border-color: #7F77DD;
+            color: #CECBF6;
+        }
+        .tone-pill.active {
+            background: #7F77DD;
+            border-color: #7F77DD;
+            color: #0B0F1A;
+            font-weight: 500;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-purple); }
+
+        /* NAVBAR */
+        .navbar {
+            background: var(--bg-secondary);
+            border-bottom: 0.5px solid var(--border-default);
+        }
+        .logo {
+            color: var(--neon-purple-light);
+            font-weight: 600;
+            text-shadow: 0 0 12px rgba(127, 119, 221, 0.4);
+        }
+
+        /* HERO HEADLINE */
+        .hero { background: var(--bg-primary); }
+        .hero-headline {
+            color: var(--text-primary);
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subheadline { color: var(--text-secondary); }
+
+        /* INPUT / OUTPUT PANELS */
+        .tool-section { background: var(--bg-primary); }
+        .panel {
+            background: var(--bg-secondary);
+            border: 0.5px solid var(--border-default);
+        }
+        .panel-label { color: var(--text-primary); }
+        textarea {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-default);
+        }
+        textarea:focus { border-color: var(--neon-purple); box-shadow: none; }
+        textarea::placeholder { color: var(--text-tertiary); }
+        textarea[readonly] { background: var(--bg-secondary); color: var(--text-primary); }
+        #outputText { border: 0.5px solid var(--neon-blue); }
+
+        /* MODE TABS */
+        .mode-tab {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border: none;
+            border-radius: 20px;
+        }
+        .mode-tab.active {
+            background: var(--neon-purple);
+            color: var(--bg-primary);
+            font-weight: 500;
+            border: none;
+        }
+        .mode-tab:hover {
+            border-color: transparent;
+            color: var(--text-primary);
+        }
+
+        /* PROCEED BUTTON */
+        .humanize-btn {
+            background: var(--neon-blue);
+            color: var(--bg-primary);
+            border-radius: 8px;
+        }
+        .humanize-btn:hover:not(:disabled) {
+            background: var(--neon-purple);
+        }
+        .humanize-btn:disabled {
+            background: var(--bg-tertiary);
+            color: var(--text-tertiary);
+        }
+        .humanize-btn.loading { background: var(--neon-blue); }
+
+        /* USAGE COUNTER */
+        .counter-section {
+            background: var(--bg-secondary);
+            border: 0.5px solid var(--border-default);
+        }
+        .counter-text { color: var(--text-primary); }
+        
+        .usage-container {
+            background: var(--bg-tertiary) !important;
+            border: 0.5px solid var(--border-accent) !important;
+        }
+        .usage-text { color: var(--neon-blue-light) !important; }
+        .usage-dots-span { color: var(--neon-purple) !important; }
+
+        /* PRICING / WAITLIST CARDS */
+        .pricing-section { background: var(--bg-primary); }
+        .pricing-card {
+            background: var(--bg-secondary);
+            border: 0.5px solid var(--border-default);
+        }
+        .pricing-card.popular {
+            border: 1.5px solid var(--neon-purple);
+            box-shadow: 0 0 24px rgba(127, 119, 221, 0.15);
+        }
+        .plan-name { color: var(--text-primary); }
+        .plan-price { color: var(--neon-blue); }
+        .plan-features li {
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-default);
+        }
+
+        /* FAQ ACCORDION */
+        .faq-section { background: var(--bg-primary); }
+        .faq-header {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 0.5px solid var(--border-default);
+            padding: 20px;
+        }
+        .faq-header:hover { color: var(--neon-blue); }
+        .faq-header.open {
+            border-left: 2px solid var(--neon-blue);
+        }
+        .faq-item { border-bottom: none; margin-bottom: 10px; }
+        .faq-body { background: var(--bg-secondary); border: 0.5px solid var(--border-default); border-top: none; }
+
+        /* FOOTER */
+        .footer {
+            background: var(--bg-primary);
+            border-top: 0.5px solid var(--border-default);
+        }
+        .footer a { color: var(--text-secondary); }
+        .footer a:hover { color: var(--neon-blue-light); }
+        
+        /* Others */
+        .trust-bar-section { background: var(--bg-primary); }
+        .trust-bar-title { color: var(--text-primary); }
+        .how-it-works { background: var(--bg-primary); }
+        .section-title { color: var(--text-primary); }
+        .step-title { color: var(--text-primary); }
+        .step-desc { color: var(--text-secondary); }
+        .testimonials-section { background: var(--bg-primary); }
+        .testimonial-card {
+            background: var(--bg-secondary);
+            border: 0.5px solid var(--border-default);
+        }
+        .testimonial-text { color: var(--text-primary); }
+        .modal-content {
+            background: var(--bg-secondary);
+        }
+        .modal-headline { color: var(--text-primary); }
+        .modal-plan-features li { color: var(--text-secondary); }
+        .badge { background: var(--bg-tertiary); color: var(--text-secondary); }
+        .trust-pill { background: var(--bg-tertiary); color: var(--text-secondary); }
+        .clear-btn { background: var(--bg-tertiary); color: var(--text-secondary); border-color: var(--border-default); }
+        .clear-btn:hover { border-color: var(--neon-blue); color: var(--neon-blue); }
+        .plan-btn-secondary { background: var(--bg-tertiary); color: var(--neon-blue); border-color: var(--neon-blue); }
+        .plan-badge.current { background: var(--bg-tertiary); color: var(--text-secondary); }
+
 
         .container {
             max-width: 1200px;
@@ -968,13 +1167,14 @@
             }
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.38.0/dist/module.js"></script>
 </head>
 
 <body>
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="navbar-content">
-            <div class="logo">HumanizeAI</div>
+            <div class="logo">DEF BOT</div>
             <div class="navbar-right">
                 <span class="navbar-badge">10 Free Uses · No Login</span>
                 <button class="navbar-btn" onclick="scrollToSection('pricing')">Upgrade</button>
@@ -1015,8 +1215,16 @@
                             Fix</button>
                         <button class="mode-tab" data-mode="tone" onclick="switchMode('tone')">Tone Changer</button>
                     </div>
+                    <div id="toneSubOptions" style="display: none; gap: 8px; flex-wrap: wrap; margin: 10px 0;">
+                      <button class="tone-pill" data-tone="formal">Formal</button>
+                      <button class="tone-pill" data-tone="friendly">Friendly</button>
+                      <button class="tone-pill" data-tone="concise">Concise</button>
+                      <button class="tone-pill" data-tone="professional">Professional</button>
+                      <button class="tone-pill" data-tone="persuasive">Persuasive</button>
+                      <button class="tone-pill" data-tone="casual">Casual</button>
+                    </div>
                     <textarea id="inputText" placeholder="Paste your AI-generated text here..."></textarea>
-                    <div class="word-counter" id="wordCounter">0 / 400 words</div>
+                    <div class="word-counter" id="wordCounter">0 / 270 words</div>
                 </div>
 
                 <!-- OUTPUT PANEL -->
@@ -1041,13 +1249,18 @@
                     <div>You've used all 10 free humanizations. Upgrade to continue.</div>
                 </div>
 
-                <div class="counter-text">✨ <span id="usesRemaining">10</span> of 10 free uses remaining · 400 words per
-                    use</div>
-                <div class="dot-indicators" id="dotIndicators"></div>
+                <div class="usage-container" style="margin: 12px 0; padding: 12px; border-radius: 8px;">
+                  <div style="margin-bottom: 6px;">
+                    <strong>Free Tier: <span class="usage-text" id="usageCounter">4 of 4 uses remaining</span></strong>
+                  </div>
+                  <div style="font-size: 16px; letter-spacing: 4px; color: #2563EB;">
+                    <span class="usage-dots-span" id="usageDots">○ ○ ○ ○</span>
+                  </div>
+                </div>
             </div>
 
-            <button class="humanize-btn" id="humanizeBtn" onclick="humanizeText()">
-                Humanize Text →
+            <button class="humanize-btn" id="humanizeBtn">
+                Proceed →
             </button>
         </div>
     </section>
@@ -1276,7 +1489,7 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 HumanizeAI &middot; <a href="#privacy">Privacy Policy</a> &middot; <a href="#terms">Terms of
+            <p>&copy; 2026 DEF BOT &middot; <a href="#privacy">Privacy Policy</a> &middot; <a href="#terms">Terms of
                     Service</a> &middot; <a href="#contact">Contact</a></p>
         </div>
     </footer>
@@ -1309,15 +1522,26 @@
     <script>
         // Initialize free uses
         function initializeFreeUses() {
-            if (localStorage.getItem("hz_uses_remaining") === null) {
-                localStorage.setItem("hz_uses_remaining", "10");
-            }
-            updateDotIndicators();
-            updateBanners();
+            // Handled server-side
         }
 
         // Get current mode
         let currentMode = 'humanize';
+
+
+        const buttonLabels = {
+          humanize: "Proceed →",
+          paraphrase: "Proceed →",
+          grammar: "Proceed →",
+          tone: "Proceed →"
+        };
+
+        function updateButtonText(mode) {
+          const btn = document.getElementById('humanizeBtn');
+          btn.textContent = buttonLabels[mode] || "Proceed →";
+        }
+
+        let selectedTone = 'formal';
 
         function switchMode(mode) {
             currentMode = mode;
@@ -1325,7 +1549,30 @@
                 tab.classList.remove('active');
             });
             event.target.classList.add('active');
+            
+            const toneRow = document.getElementById('toneSubOptions');
+            if (toneRow) {
+                toneRow.style.display = mode === 'tone' ? 'flex' : 'none';
+            }
+            updateButtonText(mode);
         }
+
+        // Handle tone pill selection
+        document.querySelectorAll('.tone-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            document.querySelectorAll('.tone-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            selectedTone = pill.getAttribute('data-tone');
+          });
+        });
+
+        // Set 'formal' as active by default
+        const formalPill = document.querySelector('[data-tone="formal"]');
+        if(formalPill) formalPill.classList.add('active');
+        
+        // Initial button text
+        updateButtonText(currentMode);
+
 
         // Word counter
         document.getElementById('inputText').addEventListener('input', function () {
@@ -1333,121 +1580,115 @@
             const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
             const counter = document.getElementById('wordCounter');
 
-            if (words > 400) {
+            if (words > 270) {
                 counter.classList.add('over-limit');
-                counter.textContent = words + ' / 400 words (exceeds limit)';
+                counter.textContent = words + ' / 270 words (exceeds limit)';
                 document.getElementById('humanizeBtn').disabled = true;
             } else {
                 counter.classList.remove('over-limit');
-                counter.textContent = words + ' / 400 words';
-                const usesRemaining = parseInt(localStorage.getItem('hz_uses_remaining'));
-                document.getElementById('humanizeBtn').disabled = usesRemaining === 0;
+                counter.textContent = words + ' / 270 words';
+                document.getElementById('humanizeBtn').disabled = false;
             }
         });
 
-        // Update dot indicators
-        function updateDotIndicators() {
-            const usesRemaining = parseInt(localStorage.getItem('hz_uses_remaining'));
-            const dotsContainer = document.getElementById('dotIndicators');
-            dotsContainer.innerHTML = '';
-
-            for (let i = 0; i < 10; i++) {
-                const dot = document.createElement('div');
-                dot.className = 'dot' + (i < (10 - usesRemaining) ? ' used' : '');
-                dotsContainer.appendChild(dot);
-            }
-
-            document.getElementById('usesRemaining').textContent = usesRemaining;
-        }
-
-        // Update banners
-        function updateBanners() {
-            const usesRemaining = parseInt(localStorage.getItem('hz_uses_remaining'));
-            const lastUseBanner = document.getElementById('lastUseBanner');
-            const noUsesBanner = document.getElementById('noUsesBanner');
-            const humanizeBtn = document.getElementById('humanizeBtn');
-
-            lastUseBanner.style.display = usesRemaining === 1 ? 'block' : 'none';
-            noUsesBanner.style.display = usesRemaining === 0 ? 'block' : 'none';
-
-            if (usesRemaining === 0) {
-                humanizeBtn.disabled = true;
-                humanizeBtn.textContent = 'Humanize Text →';
-            }
-        }
-
-        // Humanize text
-        async function humanizeText() {
-            const inputText = document.getElementById('inputText').value;
-            const wordCount = inputText.trim() === '' ? 0 : inputText.trim().split(/\s+/).length;
-
-            if (wordCount > 400) {
-                alert('Text exceeds 400 word limit');
+        document.getElementById('humanizeBtn').addEventListener('click', async () => {
+          const inputText = document.getElementById('inputText').value;
+          const modeElement = document.querySelector('.mode-tab.active');
+          const mode = modeElement ? modeElement.getAttribute('data-mode') : 'humanize';
+          
+          // Validate word count
+          const wordCount = inputText.trim().split(/\s+/).length;
+          if (wordCount > 270) {
+            alert(`Text exceeds 270 word limit. You have ${wordCount} words.`);
+            return;
+          }
+          
+          // Disable button and show loading
+          const btn = document.getElementById('humanizeBtn');
+          btn.disabled = true;
+          btn.textContent = '⏳ Processing...';
+          document.getElementById('outputText').value = '';
+          
+          try {
+            const response = await fetch('/api/humanize', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text: inputText, mode: mode, tone: mode === 'tone' ? selectedTone : undefined }),
+            });
+            
+            if (!response.ok) {
+              const error = await response.json();
+              
+              // Handle rate limit (429)
+              if (response.status === 429) {
+                const resetTime = new Date(error.resetTime);
+                const hoursRemaining = Math.ceil(
+                  (resetTime - new Date()) / (60 * 60 * 1000)
+                );
+                document.getElementById('outputText').value = 
+                  `⏱ Rate limited: ${error.error}\n\nYou can use the tool again in approximately ${hoursRemaining} hour(s).`;
                 return;
+              }
+              
+              throw new Error(error.error || 'Failed to humanize text');
             }
-
-            const usesRemaining = parseInt(localStorage.getItem('hz_uses_remaining'));
-            if (usesRemaining === 0) {
-                document.getElementById('upgradeModal').classList.add('show');
-                return;
-            }
-
-            // Decrement uses and update UI
-            localStorage.setItem('hz_uses_remaining', usesRemaining - 1);
-            updateDotIndicators();
-            updateBanners();
-
-            // Show loading state
-            const btn = document.getElementById('humanizeBtn');
-            btn.disabled = true;
-            btn.innerHTML = '<div class="spinner"></div> Humanizing your text...';
-
-            try {
-                // Call internal backend API
-                const response = await fetch('/api/humanize', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        inputText: inputText,
-                        mode: currentMode
-                    })
-                });
-
-                if (!response.ok) {
-                    const errData = await response.json().catch(() => ({}));
-                    throw new Error(errData.error || 'Server API call failed.');
+            
+            // Stream response
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let output = '';
+            
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              
+              const chunk = decoder.decode(value);
+              const lines = chunk.split('\n');
+              
+              for (const line of lines) {
+                if (line.startsWith('data: ')) {
+                  try {
+                    const data = JSON.parse(line.slice(6));
+                    
+                    if (data.content) {
+                      output += data.content;
+                      document.getElementById('outputText').value = output;
+                    }
+                    
+                    if (data.done) {
+                      // Update usage counter
+                      const usageRemaining = data.usageRemaining;
+                      document.getElementById('usageCounter').textContent = 
+                        `${usageRemaining} of 4 uses remaining`;
+                      
+                      // Show visual indicator
+                      const dotsHTML = Array(4).fill('○')
+                        .map((dot, i) => i < (4 - usageRemaining) ? '●' : '○')
+                        .join(' ');
+                      document.getElementById('usageDots').textContent = dotsHTML;
+                      
+                      if (usageRemaining === 0) {
+                        const waitlistMsg = '\n\n📧 You\'ve used all 4 free uses. Join the waitlist for unlimited access!';
+                        document.getElementById('outputText').value += waitlistMsg;
+                      }
+                      
+                      document.getElementById('aiScore').style.display = 'block';
+                      document.getElementById('copyBtn').style.display = 'block';
+                    }
+                  } catch (e) {
+                    // Ignore parsing errors for non-JSON lines
+                  }
                 }
-
-                const data = await response.json();
-                const outputText = data.output;
-
-                // Display output
-                const output = document.getElementById('outputText');
-                output.value = outputText;
-                output.classList.remove('success-animation');
-                void output.offsetWidth; // Trigger reflow
-                output.classList.add('success-animation');
-
-                document.getElementById('aiScore').style.display = 'block';
-                document.getElementById('copyBtn').style.display = 'block';
-
-                btn.disabled = false;
-                btn.textContent = 'Humanize Text →';
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Error: ' + error.message);
-
-                // Restore use if API failed
-                localStorage.setItem('hz_uses_remaining', usesRemaining);
-                updateDotIndicators();
-                updateBanners();
-
-                btn.disabled = false;
-                btn.textContent = 'Humanize Text →';
+              }
             }
-        }
+          } catch (error) {
+            console.error('Error:', error);
+            document.getElementById('outputText').value = `Error: ${error.message}`;
+          } finally {
+            btn.disabled = false;
+            updateButtonText(currentMode);
+          }
+        });
 
         // Copy to clipboard
         function copyToClipboard() {
@@ -1467,7 +1708,7 @@
         function clearPanel() {
             document.getElementById('inputText').value = '';
             document.getElementById('outputText').value = '';
-            document.getElementById('wordCounter').textContent = '0 / 400 words';
+            document.getElementById('wordCounter').textContent = '0 / 270 words';
             document.getElementById('wordCounter').classList.remove('over-limit');
             document.getElementById('aiScore').style.display = 'none';
             document.getElementById('copyBtn').style.display = 'none';

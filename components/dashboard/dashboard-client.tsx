@@ -88,8 +88,8 @@ export default function DashboardClient({
           <UsageCard
             tier={subscriptionInfo?.tier || 'free'}
             wordsUsed={subscriptionInfo?.wordsUsed || 0}
-            wordsLimit={subscriptionInfo?.wordsLimit || 900}
-            remainingWords={subscriptionInfo?.remainingWords || 900}
+            wordsLimit={subscriptionInfo?.wordsLimit || 4}
+            remainingWords={subscriptionInfo?.remainingWords || 4}
             usagePercentage={usagePercentage}
           />
         </div>

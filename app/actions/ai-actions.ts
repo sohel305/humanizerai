@@ -5,7 +5,8 @@ import { openai } from '@ai-sdk/openai'
 import { countWords } from '@/lib/utils/word-counter'
 import { logUsage, getUserSubscriptionInfo } from '@/lib/auth/helpers'
 import { hasExceededLimit } from '@/lib/utils/word-counter'
-import { cookies } from 'next/headers'
+import { headers } from 'next/headers'
+import { createClient } from '@/lib/supabase/server'
 
 /**
  * Check if user is a demo user
@@ -22,8 +23,8 @@ async function getSubscriptionInfoForUser(userId: string) {
     return {
       tier: 'free',
       wordsUsed: 0,
-      wordsLimit: 900,
-      remainingWords: 900,
+      wordsLimit: 4, // 4 free uses
+      remainingWords: 4,
     }
   }
   return await getUserSubscriptionInfo(userId)
@@ -38,6 +39,88 @@ async function logUsageForUser(userId: string, feature: string, inputWords: numb
     return inputWords + outputWords
   }
   return await logUsage(userId, feature, inputWords, outputWords)
+}
+
+/**
+ * Handle IP Tracking and enforce limits for free users.
+ * Returns { allowed: boolean, error?: string }
+ */
+async function enforceIpLimit(tier: string) {
+  if (tier !== 'free') return { allowed: true }
+
+  const headersList = await headers()
+  const forwardedFor = headersList.get('x-forwarded-for')
+  const ip = forwardedFor ? forwardedFor.split(',')[0].trim() : 'unknown-ip'
+
+  if (ip === 'unknown-ip') return { allowed: true } // Fallback if IP cannot be determined
+
+  const supabase = await createClient()
+
+  const { data: ipData, error } = await supabase
+    .from('ip_usages')
+    .select('*')
+    .eq('ip_address', ip)
+    .single()
+
+  if (error && error.code !== 'PGRST116') { // PGRST116 is "No rows found"
+    console.error('Supabase error checking IP:', error)
+    // If it's a relation does not exist error, or invalid URL, fallback to let them use the app
+    // but inform the developer
+    if (error.code === '42P01' || error.message.includes('fetch failed')) {
+      console.warn("ip_usages table doesn't exist or Supabase is offline.")
+      return { allowed: true } // allow passthrough if DB not setup
+    }
+    // Return allowed: true so it doesn't hard-crash the app during local dev without DB
+    return { allowed: true } 
+  }
+
+  const now = new Date()
+
+  if (!ipData) {
+    // First time seeing this IP
+    const { error: insertError } = await supabase.from('ip_usages').insert({
+      ip_address: ip,
+      uses_count: 1,
+      last_reset_time: now.toISOString()
+    })
+    if (insertError) console.error('Failed to insert IP usage:', insertError)
+    return { allowed: true }
+  }
+
+  // Check if 30 hours have passed
+  const lastReset = new Date(ipData.last_reset_time)
+  const hoursSinceReset = (now.getTime() - lastReset.getTime()) / (1000 * 60 * 60)
+
+  if (hoursSinceReset >= 30) {
+    // Reset usages
+    await supabase
+      .from('ip_usages')
+      .update({
+        uses_count: 1,
+        last_reset_time: now.toISOString()
+      })
+      .eq('ip_address', ip)
+    return { allowed: true }
+  }
+
+  // If under 30 hours, check limit (4 free uses)
+  if (ipData.uses_count >= 4) {
+    const hoursLeft = Math.ceil(30 - hoursSinceReset)
+    return { 
+      allowed: false, 
+      error: `IP limit reached (4 free uses). Please upgrade to Premium or wait ${hoursLeft} hours.` 
+    }
+  }
+
+  // Increment usage
+  await supabase
+    .from('ip_usages')
+    .update({
+      uses_count: ipData.uses_count + 1
+    })
+    .eq('ip_address', ip)
+
+  return { allowed: true }
 }
 
 /**
@@ -63,11 +146,12 @@ export async function humanizeText(userId: string, input: string) {
       }
     }
 
-    // Check if user has exceeded their use limit
-    if (subscriptionInfo.remainingWords <= 0 && subscriptionInfo.tier === 'free') {
+    // IP Enforced Limit for Free Users (4 uses)
+    const ipCheck = await enforceIpLimit(subscriptionInfo.tier)
+    if (!ipCheck.allowed) {
       return {
         success: false,
-        error: `Insufficient word limit. You need ${inputWords * 2} words but only have ${subscriptionInfo.remainingWords} remaining.`,
+        error: ipCheck.error,
       }
     }
 
@@ -125,10 +209,11 @@ export async function paraphraseText(userId: string, input: string) {
       }
     }
 
-    if (subscriptionInfo.remainingWords <= 0 && subscriptionInfo.tier === 'free') {
+    const ipCheck = await enforceIpLimit(subscriptionInfo.tier)
+    if (!ipCheck.allowed) {
       return {
         success: false,
-        error: `Insufficient word limit. You need ${inputWords * 2} words but only have ${subscriptionInfo.remainingWords} remaining.`,
+        error: ipCheck.error,
       }
     }
 
@@ -185,10 +270,11 @@ export async function checkGrammar(userId: string, input: string) {
       }
     }
 
-    if (subscriptionInfo.remainingWords <= 0 && subscriptionInfo.tier === 'free') {
+    const ipCheck = await enforceIpLimit(subscriptionInfo.tier)
+    if (!ipCheck.allowed) {
       return {
         success: false,
-        error: `Insufficient word limit. You need ${inputWords * 2} words but only have ${subscriptionInfo.remainingWords} remaining.`,
+        error: ipCheck.error,
       }
     }
 
@@ -250,10 +336,11 @@ export async function changeTone(
       }
     }
 
-    if (subscriptionInfo.remainingWords <= 0 && subscriptionInfo.tier === 'free') {
+    const ipCheck = await enforceIpLimit(subscriptionInfo.tier)
+    if (!ipCheck.allowed) {
       return {
         success: false,
-        error: `Insufficient word limit. You need ${inputWords * 2} words but only have ${subscriptionInfo.remainingWords} remaining.`,
+        error: ipCheck.error,
       }
     }
 

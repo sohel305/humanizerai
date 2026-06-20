@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Card } from '@/components/ui/card'
-import { Copy, Download, Loader2 } from 'lucide-react'
+import { Copy, Download, Loader2, Sparkles } from 'lucide-react'
+import { ShinyButton } from '@/components/ui/shiny-button'
 import { getTextStats } from '@/lib/utils/word-counter'
 import { checkGrammar } from '@/app/actions/ai-actions'
 import { useToast } from '@/hooks/use-toast'
@@ -149,15 +150,24 @@ export default function GrammarTab({ userId }: { userId: string }) {
         </div>
       </div>
 
-      <div className="flex justify-center">
-        <Button
-          size="lg"
+      <div className="flex justify-center pt-2">
+        <ShinyButton
           onClick={handleCheckGrammar}
           disabled={isLoading || !input.trim() || inputStats.words > 270}
+          className="w-full sm:w-auto"
         >
-          {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-          {isLoading ? 'Checking...' : 'Check Grammar'}
-        </Button>
+          {isLoading ? (
+            <>
+              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              Checking...
+            </>
+          ) : (
+            <>
+              <Sparkles className="w-4 h-4 mr-2" />
+              Check Grammar
+            </>
+          )}
+        </ShinyButton>
       </div>
 
       {corrections.length > 0 && (

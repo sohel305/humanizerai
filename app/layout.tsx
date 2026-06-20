@@ -7,12 +7,12 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'TextHumanizer - AI Writing Assistant for Content Creators',
-  description: 'Humanize AI-generated content, paraphrase text, fix grammar, and optimize copy with our advanced AI writing tools. Free tier includes 900 words/month.',
+  title: 'DEF BOT - AI Writing Assistant for Content Creators',
+  description: 'DEF BOT-generated content, paraphrase text, fix grammar, and optimize copy with our advanced AI writing tools. Free tier includes 900 words/month.',
   keywords: 'AI writing assistant, humanize content, paraphrase tool, grammar checker, content optimization',
   generator: 'v0.app',
   openGraph: {
-    title: 'TextHumanizer - AI Writing Assistant',
+    title: 'DEF BOT - AI Writing Assistant',
     description: 'Transform your writing with advanced AI tools. Humanize content, improve clarity, and optimize for engagement.',
     type: 'website',
   },

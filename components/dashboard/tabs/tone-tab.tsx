@@ -11,7 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Copy, Download, Loader2 } from 'lucide-react'
+import { Copy, Download, Loader2, Sparkles } from 'lucide-react'
+import { ShinyButton } from '@/components/ui/shiny-button'
 import { getTextStats } from '@/lib/utils/word-counter'
 import { changeTone } from '@/app/actions/ai-actions'
 import { useToast } from '@/hooks/use-toast'
@@ -179,14 +180,23 @@ export default function ToneTab({ userId }: { userId: string }) {
             </SelectContent>
           </Select>
         </div>
-        <Button
-          size="lg"
+        <ShinyButton
           onClick={handleChangeTone}
           disabled={isLoading || !input.trim() || inputStats.words > 270}
+          className="w-full sm:w-auto"
         >
-          {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-          {isLoading ? 'Adjusting...' : 'Adjust Tone'}
-        </Button>
+          {isLoading ? (
+            <>
+              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              Adjusting...
+            </>
+          ) : (
+            <>
+              <Sparkles className="w-4 h-4 mr-2" />
+              Adjust Tone
+            </>
+          )}
+        </ShinyButton>
       </div>
 
       <Card className="p-4 bg-blue-50 border-blue-200">

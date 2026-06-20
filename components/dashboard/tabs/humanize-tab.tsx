@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Card } from '@/components/ui/card'
-import { Copy, Download, Loader2 } from 'lucide-react'
+import { Loader2, Copy, Sparkles, Download } from 'lucide-react'
+import { ShinyButton } from '@/components/ui/shiny-button'
 import { getTextStats } from '@/lib/utils/word-counter'
 import { humanizeText } from '@/app/actions/ai-actions'
 import { useToast } from '@/hooks/use-toast'
@@ -130,6 +131,26 @@ export default function HumanizeTab({ userId }: { userId: string }) {
               Free tier limit: 270 words. You're at {inputStats.words} words.
             </p>
           )}
+          
+          <div className="flex justify-center pt-2">
+            <ShinyButton
+              onClick={handleHumanize}
+              disabled={isLoading || !input.trim() || inputStats.words > 270}
+              className="w-full sm:w-auto"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Humanizing...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  Humanize Text
+                </>
+              )}
+            </ShinyButton>
+          </div>
         </div>
 
         {/* Output Section */}
@@ -171,18 +192,6 @@ export default function HumanizeTab({ userId }: { userId: string }) {
             </div>
           )}
         </div>
-      </div>
-
-      {/* Button */}
-      <div className="flex justify-center">
-        <Button
-          size="lg"
-          onClick={handleHumanize}
-          disabled={isLoading || !input.trim() || inputStats.words > 270}
-        >
-          {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-          {isLoading ? 'Humanizing...' : 'Humanize Text'}
-        </Button>
       </div>
 
       {/* Tips */}
