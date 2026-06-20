@@ -1,4 +1,5 @@
 import { OpenAI } from "openai";
+import * as Sentry from "@sentry/nextjs";
 import { checkAndUpdateIPUsage, getClientIP } from "@/lib/ip-usage";
 
 function countWords(text: string): number {
@@ -11,8 +12,15 @@ export async function POST(req: Request) {
     apiKey: process.env.NVIDIA_API_KEY,
   });
 
+  let text = "";
+  let mode = "humanize";
+  let tone = "";
+
   try {
-    const { text, mode, tone } = await req.json();
+    const body = await req.json();
+    text = body.text;
+    mode = body.mode;
+    tone = body.tone;
 
     // Validate inputs
     if (!text || typeof text !== "string") {
@@ -169,9 +177,33 @@ CRITICAL RULES:
       },
     });
   } catch (error) {
-    console.error("API error:", error);
+    // Log full error details to console (visible in Vercel function logs)
+    console.error("=== HUMANIZE API ERROR ===");
+    console.error("Error message:", error instanceof Error ? error.message : String(error));
+    console.error("Error stack:", error instanceof Error ? error.stack : "no stack");
+    console.error("Full error object:", JSON.stringify(error, Object.getOwnPropertyNames(error)));
+    
+    // Send to Sentry with full context
+    Sentry.captureException(error, {
+      tags: {
+        route: "api/humanize",
+        action: "nvidia_api_call",
+      },
+      extra: {
+        errorMessage: error instanceof Error ? error.message : String(error),
+        mode: mode || "unknown",
+        wordCount: text ? text.trim().split(/\s+/).length : 0,
+      },
+    });
+
     return Response.json(
-      { error: "Failed to process request" },
+      { 
+        error: "Failed to process request",
+        // Include detail in dev only, never expose internals to users in production
+        detail: process.env.NODE_ENV === "development" 
+          ? (error instanceof Error ? error.message : String(error))
+          : undefined
+      },
       { status: 500 }
     );
   }
