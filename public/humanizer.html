@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="DEF BOT text for free — no account needed. 10 free uses, 400 words each. Bypass GPTZero, Turnitin, and Originality.ai instantly.">
+        content="DEF BOT text for free — no account needed. 4 free uses every 30 hours, 270 words each. Bypass GPTZero, Turnitin, and Originality.ai instantly.">
     <meta name="keywords"
         content="ai text humanizer, humanize ai text free, bypass gptzero, ai detector bypass, make ai text human, undetectable ai">
     <meta property="og:title" content="Free AI Text Humanizer — No Login Required">
     <meta property="og:description"
-        content="10 free humanizations, 400 words each. No sign-up. Bypasses GPTZero, Turnitin, Copyleaks.">
+        content="4 free humanizations every 30 hours, 270 words each. No sign-up. Bypasses GPTZero, Turnitin, Copyleaks.">
     <title>DEF BOT — Make AI Text Sound Human</title>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -1243,7 +1243,7 @@ html, body {
     <section class="hero">
         <div class="container">
             <h1 class="hero-headline">Make AI Text Sound 100% Human</h1>
-            <p class="hero-subheadline">Bypass GPTZero, Turnitin, Originality.ai instantly. 10 free uses, no account
+            <p class="hero-subheadline">Bypass GPTZero, Turnitin, Originality.ai instantly. 4 free uses every 30 hours, no account
                 needed.</p>
             <div class="trust-pills">
                 <div class="trust-pill">✓ No sign-up required</div>
@@ -1443,8 +1443,8 @@ html, body {
             <div class="testimonials-grid">
                 <div class="testimonial-card">
                     <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"Finally a humanizer that doesn't demand signup. Used all 10 free uses
-                        and upgraded same day."</p>
+                    <p class="testimonial-text">"Finally a humanizer that doesn't demand signup. Used all my free uses
+                        and joined the waitlist same day."</p>
                     <p class="testimonial-author">— Rahul S., Student</p>
                 </div>
                 <div class="testimonial-card">
@@ -1455,8 +1455,7 @@ html, body {
                 </div>
                 <div class="testimonial-card">
                     <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"10 free uses of 400 words each is genuinely enough to know it works.
-                        Honest free tier."</p>
+                    <p class="testimonial-text">"4 free uses of 270 words each is genuinely enough to know it works. Honest free tier."</p>
                     <p class="testimonial-author">— Arjun K., Blogger</p>
                 </div>
             </div>
@@ -1474,19 +1473,17 @@ html, body {
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p>Yes. Every visitor gets 10 free humanizations of up to 400 words each — that's 4,000 words
-                            free total. No account. No credit card. No email.</p>
+                        <p>Yes. Every visitor gets 4 free humanizations every 30 hours, up to 270 words each — that's 1,080 words free per 30-hour window. No account. No credit card. No email.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-header" onclick="toggleFaq(1)">
-                        <span>How does the "10 free uses" work exactly?</span>
+                        <span>How does the free tier work exactly?</span>
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p>Each time you click "Humanize", that counts as 1 use. You get 10 uses total, up to 400 words
-                            per use. There is no daily or monthly reset — it's simply 10 total per browser.</p>
+                        <p>Each time you click "Proceed", that counts as 1 use. You get 4 uses every 30 hours, up to 270 words per use, tracked by your IP address — no account needed. After 30 hours from your first use, your 4 uses reset automatically.</p>
                     </div>
                 </div>
 
@@ -1525,12 +1522,11 @@ html, body {
 
                 <div class="faq-item">
                     <button class="faq-header" onclick="toggleFaq(5)">
-                        <span>What happens when I use all 10 free humanizations?</span>
+                        <span>What happens when I use all 4 free humanizations?</span>
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-body">
-                        <p id="faqPricingText">You'll see an upgrade prompt. Your previous outputs remain visible.
-                            Upgrade to Pro for unlimited access starting at ₹299/month.</p>
+                        <p id="faqPricingText">You'll see a prompt to join our waitlist for early access to unlimited Pro features. You can also try again once your 30-hour window resets. Pro will be available soon at ₹299/month.</p>
                     </div>
                 </div>
 
@@ -1563,7 +1559,7 @@ html, body {
     <!-- UPGRADE MODAL -->
     <div class="modal-overlay" id="upgradeModal">
         <div class="modal-content">
-            <div class="modal-headline">You've used all 10 free humanizations 🎉</div>
+            <div class="modal-headline">You've used all 4 free humanizations for now 🎉</div>
             <div class="modal-subtext">You clearly found it useful. Upgrade to keep going — unlimited uses, longer
                 texts, all modes.</div>
 
@@ -1580,7 +1576,7 @@ html, body {
                 </ul>
             </div>
 
-            <button class="modal-cta" onclick="upgradePlan('pro')" id="modalProBtn">Upgrade to Pro — ₹299/mo</button>
+            <button class="modal-cta" onclick="openWaitlistModal()" id="modalProBtn">Join the Waitlist for Pro</button>
             <button class="modal-later-btn" onclick="closeUpgradeModal()">Maybe later</button>
         </div>
     </div>
@@ -1822,14 +1818,14 @@ html, body {
                 document.getElementById('proPriceDisplay').textContent = '₹299';
                 document.getElementById('businessPriceDisplay').textContent = '₹799';
                 document.getElementById('modalProPrice').innerHTML = '₹299<span style="font-size: 14px; color: #888780;">/month</span>';
-                document.getElementById('modalProBtn').textContent = 'Upgrade to Pro — ₹299/mo';
+                document.getElementById('modalProBtn').textContent = 'Join the Waitlist for Pro';
                 document.getElementById('faqPricingText').textContent = 'You\'ll see an upgrade prompt. Your previous outputs remain visible. Upgrade to Pro for unlimited access starting at ₹299/month.';
             } else {
                 // International pricing: $9.99 (Pro), $25 (Business)
                 document.getElementById('proPriceDisplay').textContent = '$9.99';
                 document.getElementById('businessPriceDisplay').textContent = '$25';
                 document.getElementById('modalProPrice').innerHTML = '$9.99<span style="font-size: 14px; color: #888780;">/month</span>';
-                document.getElementById('modalProBtn').textContent = 'Upgrade to Pro — $9.99/mo';
+                document.getElementById('modalProBtn').textContent = 'Join the Waitlist for Pro';
                 document.getElementById('faqPricingText').textContent = 'You\'ll see an upgrade prompt. Your previous outputs remain visible. Upgrade to Pro for unlimited access starting at $9.99/month.';
             }
         }
