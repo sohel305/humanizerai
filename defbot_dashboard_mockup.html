@@ -1,0 +1,81 @@
+
+<style>
+.db-root{font-family:'Inter',sans-serif;background:#0B0F1A;border-radius:16px;overflow:hidden;border:0.5px solid #2C2C2A}
+.db-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#11162A;border-bottom:0.5px solid #2C2C2A}
+.db-logo{display:flex;align-items:center;gap:10px}
+.db-mark{width:28px;height:28px;border-radius:50%;border:2px solid #7F77DD;display:flex;align-items:center;justify-content:center}
+.db-mark-inner{width:10px;height:10px;border-radius:50%;background:#378ADD}
+.db-name{color:#CECBF6;font-weight:500;font-size:15px;letter-spacing:0.3px}
+.db-usage{background:#1D2440;border:0.5px solid #534AB7;border-radius:20px;padding:6px 14px;font-size:12px;color:#85B7EB}
+.db-body{padding:24px 20px}
+.db-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.db-tab{padding:7px 18px;border-radius:20px;font-size:13px;cursor:pointer;border:0.5px solid #2C2C2A;background:#11162A;color:#888780;transition:all .15s}
+.db-tab.active{background:#7F77DD;color:#0B0F1A;font-weight:500;border-color:#7F77DD}
+.db-tone-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.db-pill{padding:5px 14px;border-radius:14px;font-size:12px;border:1px solid #534AB7;background:#11162A;color:#888780;cursor:pointer}
+.db-pill.active{background:#7F77DD;color:#0B0F1A;font-weight:500;border-color:#7F77DD}
+.db-panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.db-panel{background:#11162A;border:0.5px solid #2C2C2A;border-radius:10px;padding:14px;min-height:140px}
+.db-panel.out{border-color:#378ADD}
+.db-panel-label{font-size:11px;color:#5F5E5A;margin-bottom:8px;text-transform:lowercase}
+.db-panel-text{font-size:13px;color:#888780;line-height:1.6}
+.db-panel.out .db-panel-text{color:#F1EFE8}
+.db-actions{display:flex;align-items:center;justify-content:space-between}
+.db-dots{display:flex;gap:5px}
+.db-dot{width:8px;height:8px;border-radius:50%;background:#2C2C2A}
+.db-dot.filled{background:#7F77DD}
+.db-btn{background:#378ADD;color:#042C53;border:none;padding:10px 24px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer}
+.db-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.db-stat{background:#11162A;border:0.5px solid #2C2C2A;border-radius:10px;padding:14px}
+.db-stat-label{font-size:11px;color:#5F5E5A;margin-bottom:4px}
+.db-stat-val{font-size:20px;color:#CECBF6;font-weight:500}
+</style>
+<div class="db-root">
+  <div class="db-nav">
+    <div class="db-logo">
+      <div class="db-mark"><div class="db-mark-inner"></div></div>
+      <span class="db-name">DEF BOT</span>
+    </div>
+    <div class="db-usage">3 of 4 uses · resets in 22h</div>
+  </div>
+  <div class="db-body">
+    <div class="db-tabs">
+      <div class="db-tab">Humanize</div>
+      <div class="db-tab">Paraphrase</div>
+      <div class="db-tab">Grammar</div>
+      <div class="db-tab active">Tone</div>
+    </div>
+    <div class="db-tone-row">
+      <div class="db-pill active">Formal</div>
+      <div class="db-pill">Friendly</div>
+      <div class="db-pill">Concise</div>
+      <div class="db-pill">Professional</div>
+      <div class="db-pill">Persuasive</div>
+      <div class="db-pill">Casual</div>
+    </div>
+    <div class="db-panels">
+      <div class="db-panel">
+        <div class="db-panel-label">input</div>
+        <div class="db-panel-text">Hey just wanted to check if you got the files I sent over, lmk when you can</div>
+      </div>
+      <div class="db-panel out">
+        <div class="db-panel-label">output</div>
+        <div class="db-panel-text">I am writing to confirm receipt of the files sent previously. Please advise at your earliest convenience.</div>
+      </div>
+    </div>
+    <div class="db-actions">
+      <div class="db-dots">
+        <div class="db-dot filled"></div>
+        <div class="db-dot filled"></div>
+        <div class="db-dot filled"></div>
+        <div class="db-dot"></div>
+      </div>
+      <button class="db-btn">Proceed →</button>
+    </div>
+    <div class="db-stats">
+      <div class="db-stat"><div class="db-stat-label">words processed</div><div class="db-stat-val">12,480</div></div>
+      <div class="db-stat"><div class="db-stat-label">uses today</div><div class="db-stat-val">214</div></div>
+      <div class="db-stat"><div class="db-stat-label">avg response</div><div class="db-stat-val">1.8s</div></div>
+    </div>
+  </div>
+</div>

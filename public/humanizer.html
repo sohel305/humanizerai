@@ -14,6 +14,22 @@
     <title>DEF BOT — Make AI Text Sound Human</title>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+
+html, body {
+  background-color: #0B0F1A !important;
+  color: #F1EFE8;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.ad-container, [id^="ad-slot"] {
+  display: none !important;
+}
+
         * {
             margin: 0;
             padding: 0;
@@ -69,7 +85,7 @@
         .tone-pill.active {
             background: #7F77DD;
             border-color: #7F77DD;
-            color: #0B0F1A;
+            color: #F1EFE8;
             font-weight: 500;
         }
 
@@ -241,8 +257,8 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
+            background: #0B0F1A;
+            border-bottom: 0.5px solid #2C2C2A;
             padding: 16px 20px;
         }
 
@@ -257,7 +273,7 @@
         .logo {
             font-size: 20px;
             font-weight: 700;
-            color: #0f172a;
+            color: #F1EFE8;
         }
 
         .navbar-right {
@@ -268,14 +284,14 @@
 
         .navbar-badge {
             font-size: 13px;
-            color: #64748b;
+            color: #888780;
         }
 
         .navbar-btn {
             padding: 8px 16px;
-            border: 2px solid #2563EB;
+            border: 1.5px solid #7F77DD;
             background: transparent;
-            color: #2563EB;
+            color: #7F77DD;
             border-radius: 24px;
             cursor: pointer;
             font-weight: 600;
@@ -284,7 +300,7 @@
         }
 
         .navbar-btn:hover {
-            background: #2563EB;
+            background: #378ADD;
             color: white;
         }
 
@@ -292,20 +308,20 @@
         .hero {
             padding: 80px 20px;
             text-align: center;
-            background: #f8fafc;
+            background: #0B0F1A;
         }
 
         .hero-headline {
             font-size: 48px;
             font-weight: 700;
-            color: #0f172a;
+            color: #F1EFE8;
             margin-bottom: 16px;
             line-height: 1.2;
         }
 
         .hero-subheadline {
             font-size: 18px;
-            color: #64748b;
+            color: #888780;
             margin-bottom: 24px;
             max-width: 600px;
             margin-left: auto;
@@ -321,8 +337,8 @@
         }
 
         .trust-pill {
-            background: #f1f5f9;
-            color: #64748b;
+            background: #11162A;
+            color: #888780;
             padding: 8px 16px;
             border-radius: 24px;
             font-size: 14px;
@@ -350,7 +366,7 @@
 
         .hero-cta {
             padding: 12px 28px;
-            background: #2563EB;
+            background: #378ADD;
             color: white;
             border: none;
             border-radius: 24px;
@@ -369,7 +385,7 @@
         /* TOOL SECTION */
         .tool-section {
             padding: 60px 20px;
-            background: white;
+            background: #0B0F1A;
         }
 
         .tool-container {
@@ -385,8 +401,8 @@
         }
 
         .panel {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #11162A;
+            border: 0.5px solid #2C2C2A;
             border-radius: 12px;
             padding: 24px;
         }
@@ -394,7 +410,7 @@
         .panel-label {
             font-size: 14px;
             font-weight: 600;
-            color: #0f172a;
+            color: #F1EFE8;
             margin-bottom: 12px;
             display: block;
         }
@@ -408,50 +424,50 @@
 
         .mode-tab {
             padding: 8px 16px;
-            background: white;
-            border: 1px solid #e2e8f0;
+            background: #11162A;
+            border: 0.5px solid #2C2C2A;
             border-radius: 24px;
             cursor: pointer;
             font-size: 14px;
             font-weight: 500;
-            color: #64748b;
+            color: #888780;
             transition: all 0.2s ease;
             font-family: 'Sora', sans-serif;
         }
 
         .mode-tab.active {
-            background: #2563EB;
+            background: #378ADD;
             color: white;
-            border-color: #2563EB;
+            border-color: #7F77DD;
         }
 
         .mode-tab:hover {
-            border-color: #2563EB;
-            color: #2563EB;
+            border-color: #7F77DD;
+            color: #7F77DD;
         }
 
         textarea {
             width: 100%;
             min-height: 240px;
             padding: 16px;
-            border: 1px solid #e2e8f0;
+            border: 0.5px solid #2C2C2A;
             border-radius: 8px;
             font-family: 'Sora', sans-serif;
             font-size: 14px;
-            color: #0f172a;
+            color: #F1EFE8;
             resize: vertical;
             transition: all 0.2s ease;
         }
 
         textarea:focus {
             outline: none;
-            border-color: #2563EB;
+            border-color: #7F77DD;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
         textarea[readonly] {
-            background: white;
-            color: #0f172a;
+            background: #0B0F1A;
+            color: #F1EFE8;
             cursor: default;
         }
 
@@ -476,7 +492,7 @@
 
         .word-counter {
             font-size: 13px;
-            color: #64748b;
+            color: #888780;
             margin-top: 8px;
             text-align: right;
         }
@@ -519,7 +535,7 @@
         }
 
         .copy-btn {
-            background: #2563EB;
+            background: #11162A; border: 0.5px solid #2C2C2A; color: #888780;
             color: white;
         }
 
@@ -532,20 +548,20 @@
         }
 
         .clear-btn {
-            background: white;
-            color: #64748b;
-            border: 1px solid #e2e8f0;
+            background: #11162A;
+            color: #888780;
+            border: 0.5px solid #2C2C2A;
         }
 
         .clear-btn:hover {
-            border-color: #2563EB;
-            color: #2563EB;
+            border-color: #7F77DD;
+            color: #7F77DD;
         }
 
         /* COUNTER & DOTS */
         .counter-section {
-            background: white;
-            border: 1px solid #e2e8f0;
+            background: #11162A;
+            border: 0.5px solid #2C2C2A;
             border-radius: 12px;
             padding: 24px;
             margin-bottom: 24px;
@@ -554,7 +570,7 @@
         .counter-text {
             font-size: 14px;
             font-weight: 600;
-            color: #0f172a;
+            color: #F1EFE8;
             margin-bottom: 12px;
         }
 
@@ -573,7 +589,7 @@
         }
 
         .dot.used {
-            background: #2563EB;
+            background: #378ADD;
         }
 
         .banner {
@@ -601,7 +617,7 @@
             width: 100%;
             padding: 16px 24px;
             height: 52px;
-            background: #2563EB;
+            background: #378ADD;
             color: white;
             border: none;
             border-radius: 8px;
@@ -628,7 +644,7 @@
         }
 
         .humanize-btn.loading {
-            background: #2563EB;
+            background: #378ADD;
         }
 
         .spinner {
@@ -654,13 +670,13 @@
         .trust-bar-section {
             padding: 48px 20px;
             text-align: center;
-            background: white;
+            background: #0B0F1A;
         }
 
         .trust-bar-title {
             font-size: 16px;
             font-weight: 600;
-            color: #0f172a;
+            color: #F1EFE8;
             margin-bottom: 16px;
         }
 
@@ -673,8 +689,8 @@
         }
 
         .badge {
-            background: #f1f5f9;
-            color: #64748b;
+            background: #11162A;
+            color: #888780;
             padding: 8px 16px;
             border-radius: 24px;
             font-size: 14px;
@@ -695,26 +711,26 @@
         .stat-number {
             font-size: 32px;
             font-weight: 700;
-            color: #2563EB;
+            color: #7F77DD;
             margin-bottom: 4px;
         }
 
         .stat-label {
             font-size: 14px;
-            color: #64748b;
+            color: #888780;
         }
 
         /* HOW IT WORKS */
         .how-it-works {
             padding: 60px 20px;
-            background: #f8fafc;
+            background: #0B0F1A;
         }
 
         .section-title {
             text-align: center;
             font-size: 36px;
             font-weight: 700;
-            color: #0f172a;
+            color: #F1EFE8;
             margin-bottom: 48px;
         }
 
@@ -738,26 +754,26 @@
         .step-number {
             font-size: 14px;
             font-weight: 700;
-            color: #2563EB;
+            color: #7F77DD;
             margin-bottom: 8px;
         }
 
         .step-title {
             font-size: 18px;
             font-weight: 700;
-            color: #0f172a;
+            color: #F1EFE8;
             margin-bottom: 8px;
         }
 
         .step-desc {
             font-size: 14px;
-            color: #64748b;
+            color: #888780;
         }
 
         /* PRICING */
         .pricing-section {
             padding: 60px 20px;
-            background: white;
+            background: #0B0F1A;
         }
 
         .pricing-cards {
@@ -769,8 +785,8 @@
         }
 
         .pricing-card {
-            background: white;
-            border: 1px solid #e2e8f0;
+            background: #11162A;
+            border: 0.5px solid #2C2C2A;
             border-radius: 12px;
             padding: 32px 24px;
             position: relative;
@@ -779,15 +795,17 @@
         }
 
         .pricing-card.popular {
-            border: 2px solid #2563EB;
+            border: 1.5px solid #7F77DD;
+            box-shadow: 0 0 24px rgba(127, 119, 221, 0.15);
             transform: scale(1.05);
+            background-color: #11162A;
         }
 
         .plan-badge {
             position: absolute;
             top: -12px;
             left: 16px;
-            background: #2563EB;
+            background: #378ADD;
             color: white;
             padding: 4px 12px;
             border-radius: 12px;
@@ -796,14 +814,14 @@
         }
 
         .plan-badge.current {
-            background: #f1f5f9;
-            color: #64748b;
+            background: #11162A;
+            color: #888780;
         }
 
         .plan-name {
             font-size: 20px;
             font-weight: 700;
-            color: #0f172a;
+            color: #F1EFE8;
             margin-top: 12px;
             margin-bottom: 8px;
         }
@@ -811,13 +829,13 @@
         .plan-price {
             font-size: 32px;
             font-weight: 700;
-            color: #2563EB;
+            color: #7F77DD;
             margin-bottom: 4px;
         }
 
         .plan-price-period {
             font-size: 14px;
-            color: #64748b;
+            color: #888780;
             margin-bottom: 24px;
         }
 
@@ -829,7 +847,7 @@
 
         .plan-features li {
             font-size: 14px;
-            color: #0f172a;
+            color: #F1EFE8;
             padding: 8px 0;
             border-bottom: 1px solid #f1f5f9;
         }
@@ -852,7 +870,7 @@
         }
 
         .plan-btn-primary {
-            background: #2563EB;
+            background: #378ADD;
             color: white;
         }
 
@@ -861,17 +879,17 @@
         }
 
         .plan-btn-secondary {
-            background: white;
-            color: #2563EB;
-            border: 2px solid #2563EB;
+            background: #0B0F1A;
+            color: #7F77DD;
+            border: 1.5px solid #7F77DD;
         }
 
         .plan-btn-secondary:hover {
-            background: #f8fafc;
+            background: #0B0F1A;
         }
 
         .plan-btn-disabled {
-            background: #f1f5f9;
+            background: #11162A;
             color: #9ca3b8;
             cursor: not-allowed;
         }
@@ -879,7 +897,7 @@
         /* TESTIMONIALS */
         .testimonials-section {
             padding: 60px 20px;
-            background: #f8fafc;
+            background: #0B0F1A;
         }
 
         .testimonials-grid {
@@ -891,8 +909,8 @@
         }
 
         .testimonial-card {
-            background: white;
-            border: 1px solid #e2e8f0;
+            background: #11162A;
+            border: 0.5px solid #2C2C2A;
             border-radius: 12px;
             padding: 24px;
         }
@@ -906,7 +924,7 @@
 
         .testimonial-text {
             font-size: 14px;
-            color: #0f172a;
+            color: #F1EFE8;
             margin-bottom: 12px;
             font-style: italic;
             line-height: 1.6;
@@ -914,13 +932,13 @@
 
         .testimonial-author {
             font-size: 13px;
-            color: #64748b;
+            color: #888780;
         }
 
         /* FAQ */
         .faq-section {
             padding: 60px 20px;
-            background: white;
+            background: #0B0F1A;
         }
 
         .faq-container {
@@ -929,18 +947,18 @@
         }
 
         .faq-item {
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 0.5px solid #2C2C2A;
         }
 
         .faq-header {
             width: 100%;
-            background: white;
+            background: #11162A;
             border: none;
             padding: 20px 0;
             text-align: left;
             font-size: 16px;
             font-weight: 600;
-            color: #0f172a;
+            color: #F1EFE8;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
@@ -950,7 +968,7 @@
         }
 
         .faq-header:hover {
-            color: #2563EB;
+            color: #7F77DD;
         }
 
         .faq-icon {
@@ -972,7 +990,7 @@
 
         .faq-body p {
             font-size: 14px;
-            color: #64748b;
+            color: #888780;
             line-height: 1.6;
             margin: 0;
         }
@@ -997,7 +1015,7 @@
         }
 
         .footer a:hover {
-            color: #2563EB;
+            color: #7F77DD;
         }
 
         /* MODAL */
@@ -1019,7 +1037,7 @@
         }
 
         .modal-content {
-            background: white;
+            background: #11162A;
             border-radius: 12px;
             padding: 40px;
             max-width: 440px;
@@ -1042,13 +1060,13 @@
         .modal-headline {
             font-size: 24px;
             font-weight: 700;
-            color: #0f172a;
+            color: #F1EFE8;
             margin-bottom: 8px;
         }
 
         .modal-subtext {
             font-size: 14px;
-            color: #64748b;
+            color: #888780;
             margin-bottom: 28px;
             line-height: 1.6;
         }
@@ -1060,7 +1078,7 @@
 
         .modal-plan-features li {
             font-size: 14px;
-            color: #0f172a;
+            color: #F1EFE8;
             padding: 8px 0;
         }
 
@@ -1068,7 +1086,7 @@
             width: 100%;
             padding: 12px 20px;
             min-height: 44px;
-            background: #2563EB;
+            background: #378ADD;
             color: white;
             border: none;
             border-radius: 8px;
@@ -1087,7 +1105,7 @@
         .modal-later-btn {
             background: none;
             border: none;
-            color: #64748b;
+            color: #888780;
             cursor: pointer;
             font-size: 14px;
             font-weight: 500;
@@ -1099,7 +1117,7 @@
         }
 
         .modal-later-btn:hover {
-            color: #0f172a;
+            color: #F1EFE8;
         }
 
         /* RESPONSIVE */
@@ -1166,22 +1184,61 @@
                 padding: 28px;
             }
         }
-    </style>
+    
+.db-root{font-family:'Inter',sans-serif;background:#0B0F1A;border-radius:16px;overflow:hidden;border:0.5px solid #2C2C2A}
+.db-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#11162A;border-bottom:0.5px solid #2C2C2A}
+.db-logo{display:flex;align-items:center;gap:10px}
+.db-mark{width:28px;height:28px;border-radius:50%;border:2px solid #7F77DD;display:flex;align-items:center;justify-content:center}
+.db-mark-inner{width:10px;height:10px;border-radius:50%;background:#378ADD}
+.db-name{color:#CECBF6;font-weight:500;font-size:15px;letter-spacing:0.3px}
+.db-usage{background:#1D2440;border:0.5px solid #534AB7;border-radius:20px;padding:6px 14px;font-size:12px;color:#85B7EB}
+.db-body{padding:24px 20px}
+.db-tabs{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.db-tab{padding:7px 18px;border-radius:20px;font-size:13px;cursor:pointer;border:0.5px solid #2C2C2A;background:#11162A;color:#888780;transition:all .15s}
+.db-tab.active{background:#7F77DD;color:#0B0F1A;font-weight:500;border-color:#7F77DD}
+.db-tone-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.db-pill{padding:5px 14px;border-radius:14px;font-size:12px;border:1px solid #534AB7;background:#11162A;color:#888780;cursor:pointer}
+.db-pill.active{background:#7F77DD;color:#0B0F1A;font-weight:500;border-color:#7F77DD}
+.db-panels{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.db-panel{background:#11162A;border:0.5px solid #2C2C2A;border-radius:10px;padding:14px;min-height:140px}
+.db-panel.out{border-color:#378ADD}
+.db-panel-label{font-size:11px;color:#5F5E5A;margin-bottom:8px;text-transform:lowercase}
+.db-panel-text{font-size:13px;color:#888780;line-height:1.6}
+.db-panel.out .db-panel-text{color:#F1EFE8}
+.db-actions{display:flex;align-items:center;justify-content:space-between}
+.db-dots{display:flex;gap:5px}
+.db-dot{width:8px;height:8px;border-radius:50%;background:#2C2C2A}
+.db-dot.filled{background:#7F77DD}
+.db-btn{background:#378ADD;color:#042C53;border:none;padding:10px 24px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer}
+.db-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.db-stat{background:#11162A;border:0.5px solid #2C2C2A;border-radius:10px;padding:14px}
+.db-stat-label{font-size:11px;color:#5F5E5A;margin-bottom:4px}
+.db-stat-val{font-size:20px;color:#CECBF6;font-weight:500}
+
+
+        .ad-container {
+            background: #1D2440;
+            border: 1.5px dashed #BA7517;
+            border-radius: 10px;
+        }
+        #ad-slot-sidebar {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 160px;
+            height: 600px;
+        }
+        @media (max-width: 1023px) {
+            #ad-slot-sidebar {
+                display: none;
+            }
+        }
+</style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.38.0/dist/module.js"></script>
 </head>
 
 <body>
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="navbar-content">
-            <div class="logo">DEF BOT</div>
-            <div class="navbar-right">
-                <span class="navbar-badge">10 Free Uses · No Login</span>
-                <button class="navbar-btn" onclick="scrollToSection('pricing')">Upgrade</button>
-            </div>
-        </div>
-    </nav>
-
     <!-- HERO SECTION -->
     <section class="hero">
         <div class="container">
@@ -1190,82 +1247,79 @@
                 needed.</p>
             <div class="trust-pills">
                 <div class="trust-pill">✓ No sign-up required</div>
-                <div class="trust-pill">✓ 400 words free per use</div>
+                <div class="trust-pill">✓ 270 words free per use</div>
             </div>
             <button class="hero-cta" onclick="scrollToSection('tool')">
-                Start Humanizing
+                Try It Free
                 <span class="hero-arrow">↓</span>
             </button>
         </div>
     </section>
 
-    <!-- TOOL SECTION -->
+        <!-- TOOL SECTION -->
     <section class="tool-section" id="tool">
         <div class="tool-container">
-            <div class="tool-layout">
-                <!-- INPUT PANEL -->
-                <div class="panel">
-                    <label class="panel-label">Input Text</label>
-                    <div class="mode-tabs">
-                        <button class="mode-tab active" data-mode="humanize"
-                            onclick="switchMode('humanize')">Humanize</button>
-                        <button class="mode-tab" data-mode="paraphrase"
-                            onclick="switchMode('paraphrase')">Paraphrase</button>
-                        <button class="mode-tab" data-mode="grammar" onclick="switchMode('grammar')">Grammar
-                            Fix</button>
-                        <button class="mode-tab" data-mode="tone" onclick="switchMode('tone')">Tone Changer</button>
-                    </div>
-                    <div id="toneSubOptions" style="display: none; gap: 8px; flex-wrap: wrap; margin: 10px 0;">
-                      <button class="tone-pill" data-tone="formal">Formal</button>
-                      <button class="tone-pill" data-tone="friendly">Friendly</button>
-                      <button class="tone-pill" data-tone="concise">Concise</button>
-                      <button class="tone-pill" data-tone="professional">Professional</button>
-                      <button class="tone-pill" data-tone="persuasive">Persuasive</button>
-                      <button class="tone-pill" data-tone="casual">Casual</button>
-                    </div>
-                    <textarea id="inputText" placeholder="Paste your AI-generated text here..."></textarea>
-                    <div class="word-counter" id="wordCounter">0 / 270 words</div>
-                </div>
-
-                <!-- OUTPUT PANEL -->
-                <div class="panel">
-                    <label class="panel-label">Humanized Output</label>
-                    <textarea id="outputText" readonly placeholder="Your humanized text will appear here..."></textarea>
-                    <div class="ai-score" id="aiScore">✓ AI Score: ~3%</div>
-                    <div class="button-group">
-                        <button class="copy-btn" id="copyBtn" onclick="copyToClipboard()" style="display: none;">Copy
-                            Output</button>
-                        <button class="clear-btn" onclick="clearPanel()">Clear</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- COUNTER & BUTTON SECTION -->
-            <div class="counter-section">
-                <div class="banner" id="lastUseBanner">
-                    <div>⚠ This is your last free use. Upgrade for unlimited access.</div>
-                </div>
-                <div class="banner error" id="noUsesBanner">
-                    <div>You've used all 10 free humanizations. Upgrade to continue.</div>
-                </div>
-
-                <div class="usage-container" style="margin: 12px 0; padding: 12px; border-radius: 8px;">
-                  <div style="margin-bottom: 6px;">
-                    <strong>Free Tier: <span class="usage-text" id="usageCounter">4 of 4 uses remaining</span></strong>
-                  </div>
-                  <div style="font-size: 16px; letter-spacing: 4px; color: #2563EB;">
-                    <span class="usage-dots-span" id="usageDots">○ ○ ○ ○</span>
-                  </div>
-                </div>
-            </div>
-
-            <button class="humanize-btn" id="humanizeBtn">
-                Proceed →
-            </button>
+            <div class="db-root">
+  <div class="db-nav">
+    <div class="db-logo">
+      <div class="db-mark"><div class="db-mark-inner"></div></div>
+      <span class="db-name">DEF BOT</span>
+    </div>
+    <div class="db-usage" id="usageCounter">4 of 4 uses remaining</div>
+  </div>
+  <div class="db-body">
+    
+    
+      <div id="ad-slot-top" class="ad-container"></div>
+    
+    <div class="db-tabs">
+      <button class="db-tab mode-tab active" data-mode="humanize" onclick="switchMode('humanize')">Humanize</button>
+      <button class="db-tab mode-tab" data-mode="paraphrase" onclick="switchMode('paraphrase')">Paraphrase</button>
+      <button class="db-tab mode-tab" data-mode="grammar" onclick="switchMode('grammar')">Grammar</button>
+      <button class="db-tab mode-tab" data-mode="tone" onclick="switchMode('tone')">Tone</button>
+    </div>
+    <div class="db-tone-row" id="toneSubOptions" style="display: none;">
+      <button class="db-pill tone-pill active" data-tone="formal">Formal</button>
+      <button class="db-pill tone-pill" data-tone="friendly">Friendly</button>
+      <button class="db-pill tone-pill" data-tone="concise">Concise</button>
+      <button class="db-pill tone-pill" data-tone="professional">Professional</button>
+      <button class="db-pill tone-pill" data-tone="persuasive">Persuasive</button>
+      <button class="db-pill tone-pill" data-tone="casual">Casual</button>
+    </div>
+    <div class="db-panels">
+      <div class="db-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="db-panel-label" style="margin-bottom:0;">input</div><div class="word-counter" id="wordCounter" style="font-size:11px;color:#5F5E5A;margin-top:0;">0 / 270 words</div></div>
+        <textarea id="inputText" class="db-panel-text" style="width:100%;height:140px;border:none;outline:none;background:transparent;resize:vertical;" placeholder="Paste your AI-generated text here..."></textarea>
+      </div>
+      <div class="db-panel out">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="db-panel-label" style="margin-bottom:0;">output</div><div class="db-actions" style="gap:8px;"><button class="copy-btn db-btn" id="copyBtn" onclick="copyToClipboard()" style="display:none;padding:4px 10px;font-size:11px;">Copy</button><button class="clear-btn db-btn" onclick="clearPanel()" style="padding:4px 10px;font-size:11px;background:transparent;border:1px solid #2C2C2A;color:#888780;">Clear</button></div></div>
+        <textarea id="outputText" class="db-panel-text" readonly style="width:100%;height:140px;border:none;outline:none;background:transparent;resize:vertical;color:#F1EFE8;" placeholder="Your humanized text will appear here..."></textarea><div class="ai-score" id="aiScore" style="display:none;font-size:11px;color:#639922;margin-top:8px;">✓ AI Score: ~3%</div>
+      </div>
+    </div>
+    <div class="db-actions">
+      <div class="db-dots" id="usageDots">
+        <div class="db-dot filled"></div>
+        <div class="db-dot filled"></div>
+        <div class="db-dot filled"></div>
+        <div class="db-dot"></div>
+      </div>
+      <button class="db-btn humanize-btn" id="humanizeBtn" style="font-size: 14px; font-weight: 600;">Proceed →</button>
+    </div>
+    
+    
+      <div id="ad-slot-postresult" class="ad-container"></div>
+    
+    <div class="db-stats">
+      <div class="db-stat"><div class="db-stat-label">words processed</div><div class="db-stat-val">12,480</div></div>
+      <div class="db-stat"><div class="db-stat-label">uses today</div><div class="db-stat-val">214</div></div>
+      <div class="db-stat"><div class="db-stat-label">avg response</div><div class="db-stat-val">1.8s</div></div>
+    </div>
+  </div>
+</div>
         </div>
     </section>
 
-    <!-- TRUST BAR -->
+<!-- TRUST BAR -->
     <section class="trust-bar-section">
         <div class="container">
             <div class="trust-bar-title">Trusted to bypass:</div>
@@ -1287,13 +1341,17 @@
                     <div class="stat-label">Rating</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">9</div>
+                    <div class="stat-number">6</div>
                     <div class="stat-label">Detectors Bypassed</div>
                 </div>
             </div>
         </div>
     </section>
 
+    
+    
+      <div id="ad-slot-incontent" class="ad-container"></div>
+    
     <!-- HOW IT WORKS -->
     <section class="how-it-works">
         <div class="container">
@@ -1303,7 +1361,7 @@
                     <div class="step-icon">📋</div>
                     <div class="step-number">STEP 1</div>
                     <div class="step-title">Paste your AI text</div>
-                    <div class="step-desc">Copy and paste any AI-generated content (up to 400 words)</div>
+                    <div class="step-desc">Copy and paste any AI-generated content (up to 270 words)</div>
                 </div>
                 <div class="step-card">
                     <div class="step-icon">🎚️</div>
@@ -1333,8 +1391,8 @@
                     <div class="plan-price">₹0</div>
                     <div class="plan-price-period">forever</div>
                     <ul class="plan-features">
-                        <li>✓ 10 humanizations total</li>
-                        <li>✓ 400 words per use</li>
+                        <li>✓ 4 uses every 30 hours</li>
+                        <li>✓ 270 words per use</li>
                         <li>✓ Humanize mode only</li>
                         <li>✓ No account needed</li>
                     </ul>
@@ -1345,11 +1403,11 @@
                 <div class="pricing-card popular">
                     <div class="plan-badge">Most Popular</div>
                     <h3 class="plan-name">Pro</h3>
-                    <div class="plan-price" id="proPriceDisplay">₹449</div>
+                    <div class="plan-price" id="proPriceDisplay">₹299</div>
                     <div class="plan-price-period">/month</div>
                     <ul class="plan-features">
                         <li>✓ Unlimited humanizations</li>
-                        <li>✓ 2,500 words per use</li>
+                        <li>✓ 2,000 words per use</li>
                         <li>✓ All 4 modes</li>
                         <li>✓ Priority processing</li>
                     </ul>
@@ -1360,11 +1418,11 @@
                 <div class="pricing-card">
                     <div class="plan-badge">Enterprise</div>
                     <h3 class="plan-name">Business</h3>
-                    <div class="plan-price" id="businessPriceDisplay">₹899</div>
+                    <div class="plan-price" id="businessPriceDisplay">₹799</div>
                     <div class="plan-price-period">/month</div>
                     <ul class="plan-features">
                         <li>✓ Unlimited humanizations</li>
-                        <li>✓ 9,000 words per use</li>
+                        <li>✓ 5,000 words per use</li>
                         <li>✓ All modes + API access</li>
                         <li>✓ Bulk document upload</li>
                     </ul>
@@ -1374,6 +1432,10 @@
         </div>
     </section>
 
+    
+    
+      <div id="ad-slot-socialproof" class="ad-container"></div>
+    
     <!-- TESTIMONIALS -->
     <section class="testimonials-section">
         <div class="container">
@@ -1468,7 +1530,7 @@
                     </button>
                     <div class="faq-body">
                         <p id="faqPricingText">You'll see an upgrade prompt. Your previous outputs remain visible.
-                            Upgrade to Pro for unlimited access starting at ₹449/month.</p>
+                            Upgrade to Pro for unlimited access starting at ₹299/month.</p>
                     </div>
                 </div>
 
@@ -1486,6 +1548,10 @@
         </div>
     </section>
 
+    
+    
+      <div id="ad-slot-footer" class="ad-container"></div>
+    
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
@@ -1502,19 +1568,19 @@
                 texts, all modes.</div>
 
             <div
-                style="background: #f8fafc; border: 2px solid #2563EB; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
-                <div style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Pro Plan</div>
-                <div style="font-size: 32px; font-weight: 700; color: #2563EB; margin-bottom: 20px;" id="modalProPrice">
-                    ₹449<span style="font-size: 14px; color: #64748b;">/month</span></div>
+                style="background: #0B0F1A; border: 1.5px solid #7F77DD; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                <div style="font-size: 20px; font-weight: 700; color: #F1EFE8; margin-bottom: 8px;">Pro Plan</div>
+                <div style="font-size: 32px; font-weight: 700; color: #7F77DD; margin-bottom: 20px;" id="modalProPrice">
+                    ₹299<span style="font-size: 14px; color: #888780;">/month</span></div>
                 <ul class="modal-plan-features">
                     <li>✓ Unlimited humanizations</li>
-                    <li>✓ 2,500 words per use</li>
+                    <li>✓ 2,000 words per use</li>
                     <li>✓ All 4 modes</li>
                     <li>✓ Priority processing</li>
                 </ul>
             </div>
 
-            <button class="modal-cta" onclick="upgradePlan('pro')" id="modalProBtn">Upgrade to Pro — ₹449/mo</button>
+            <button class="modal-cta" onclick="upgradePlan('pro')" id="modalProBtn">Upgrade to Pro — ₹299/mo</button>
             <button class="modal-later-btn" onclick="closeUpgradeModal()">Maybe later</button>
         </div>
     </div>
@@ -1662,10 +1728,7 @@
                         `${usageRemaining} of 4 uses remaining`;
                       
                       // Show visual indicator
-                      const dotsHTML = Array(4).fill('○')
-                        .map((dot, i) => i < (4 - usageRemaining) ? '●' : '○')
-                        .join(' ');
-                      document.getElementById('usageDots').textContent = dotsHTML;
+                      const dotsHTML = Array(4).fill('').map((_, i) => `<div class=\"db-dot ${i < (4 - usageRemaining) ? 'filled' : ''}\"></div>`).join(''); document.getElementById('usageDots').innerHTML = dotsHTML;
                       
                       if (usageRemaining === 0) {
                         const waitlistMsg = '\n\n📧 You\'ve used all 4 free uses. Join the waitlist for unlimited access!';
@@ -1755,17 +1818,17 @@
             const userCountry = localStorage.getItem('userCountry') || 'IN'; // Default to India
 
             if (userCountry === 'IN') {
-                // India pricing: ₹449 (Pro), ₹899 (Business)
-                document.getElementById('proPriceDisplay').textContent = '₹449';
-                document.getElementById('businessPriceDisplay').textContent = '₹899';
-                document.getElementById('modalProPrice').innerHTML = '₹449<span style="font-size: 14px; color: #64748b;">/month</span>';
-                document.getElementById('modalProBtn').textContent = 'Upgrade to Pro — ₹449/mo';
-                document.getElementById('faqPricingText').textContent = 'You\'ll see an upgrade prompt. Your previous outputs remain visible. Upgrade to Pro for unlimited access starting at ₹449/month.';
+                // India pricing: ₹299 (Pro), ₹799 (Business)
+                document.getElementById('proPriceDisplay').textContent = '₹299';
+                document.getElementById('businessPriceDisplay').textContent = '₹799';
+                document.getElementById('modalProPrice').innerHTML = '₹299<span style="font-size: 14px; color: #888780;">/month</span>';
+                document.getElementById('modalProBtn').textContent = 'Upgrade to Pro — ₹299/mo';
+                document.getElementById('faqPricingText').textContent = 'You\'ll see an upgrade prompt. Your previous outputs remain visible. Upgrade to Pro for unlimited access starting at ₹299/month.';
             } else {
                 // International pricing: $9.99 (Pro), $25 (Business)
                 document.getElementById('proPriceDisplay').textContent = '$9.99';
                 document.getElementById('businessPriceDisplay').textContent = '$25';
-                document.getElementById('modalProPrice').innerHTML = '$9.99<span style="font-size: 14px; color: #64748b;">/month</span>';
+                document.getElementById('modalProPrice').innerHTML = '$9.99<span style="font-size: 14px; color: #888780;">/month</span>';
                 document.getElementById('modalProBtn').textContent = 'Upgrade to Pro — $9.99/mo';
                 document.getElementById('faqPricingText').textContent = 'You\'ll see an upgrade prompt. Your previous outputs remain visible. Upgrade to Pro for unlimited access starting at $9.99/month.';
             }
@@ -1775,6 +1838,9 @@
         setPricingByLocation();
         initializeFreeUses();
     </script>
+
+    <div id="ad-slot-sidebar" class="ad-container"></div>
+
 </body>
 
 </html>
