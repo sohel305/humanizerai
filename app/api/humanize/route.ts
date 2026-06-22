@@ -8,6 +8,11 @@ function countWords(text: string): number {
 }
 
 export async function POST(req: Request) {
+  console.log("=== HUMANIZE ROUTE STARTED ===");
+  console.log("NVIDIA_API_KEY exists:", !!process.env.NVIDIA_API_KEY);
+  console.log("SUPABASE_URL exists:", !!process.env.NEXT_PUBLIC_SUPABASE_URL);
+  console.log("SUPABASE_SERVICE_ROLE_KEY exists:", !!process.env.SUPABASE_SERVICE_ROLE_KEY);
+  
   const client = new OpenAI({
     baseURL: "https://integrate.api.nvidia.com/v1",
     apiKey: process.env.NVIDIA_API_KEY,
@@ -19,6 +24,8 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
+    console.log("Request body parsed successfully, mode:", body.mode);
+    
     text = body.text;
     mode = body.mode;
     tone = body.tone;
@@ -234,6 +241,8 @@ CRITICAL RULES:
       },
     });
   } catch (error) {
+    console.error("CRASH POINT:", error instanceof Error ? error.message : String(error));
+    console.error("STACK:", error instanceof Error ? error.stack : "none");
     // Log full error details to console (visible in Vercel function logs)
     console.error("=== HUMANIZE API ERROR ===");
     console.error("Error message:", error instanceof Error ? error.message : String(error));
