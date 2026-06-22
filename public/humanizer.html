@@ -1745,6 +1745,7 @@ html, body {
                 );
                 document.getElementById('outputText').value = 
                   `⏱ Rate limited: ${error.error}\n\nYou can use the tool again in approximately ${hoursRemaining} hour(s).`;
+                showFeedback();
                 return;
               }
               
@@ -1889,9 +1890,75 @@ html, body {
         // Initialize
         setPricingByLocation();
         initializeFreeUses();
+
+        function showFeedback() {
+          const modal = document.getElementById('feedbackModal');
+          modal.style.display = 'flex';
+        }
+
+        function closeFeedback() {
+          document.getElementById('feedbackModal').style.display = 'none';
+          document.getElementById('upgradeModal').classList.add('show');
+        }
+
+        async function submitFeedback() {
+          const text = document.getElementById('feedbackText').value.trim();
+          if (!text) {
+            document.getElementById('feedbackStatus').textContent = 'Please write something first.';
+            return;
+          }
+          
+          document.getElementById('feedbackStatus').textContent = 'Sending...';
+          
+          try {
+            await fetch('/api/feedback', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ feedback: text, timestamp: new Date().toISOString() })
+            });
+            document.getElementById('feedbackStatus').textContent = '✓ Thank you!';
+            setTimeout(() => closeFeedback(), 1500);
+          } catch (e) {
+            document.getElementById('feedbackStatus').textContent = 'Could not send. Skipping.';
+            setTimeout(() => closeFeedback(), 1500);
+          }
+        }
     </script>
 
     <div id="ad-slot-sidebar" class="ad-container"></div>
+
+    <!-- FEEDBACK MODAL -->
+    <div id="feedbackModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);
+      z-index:999;align-items:center;justify-content:center;">
+      <div style="background:#11162A;border:0.5px solid #534AB7;border-radius:12px;
+        padding:28px;max-width:420px;width:90%;position:relative;">
+        <button onclick="closeFeedback()" style="position:absolute;top:12px;right:16px;
+          background:none;border:none;color:#888780;font-size:18px;cursor:pointer;">✕</button>
+        <div style="font-size:15px;font-weight:500;color:#CECBF6;margin-bottom:6px;">
+          Before you go — quick feedback?
+        </div>
+        <div style="font-size:13px;color:#888780;margin-bottom:16px;">
+          You've used all 4 free uses. 30 seconds of feedback helps us improve DEF BOT.
+        </div>
+        <textarea id="feedbackText" placeholder="What did you like? What could be better?"
+          style="width:100%;height:90px;background:#1D2440;border:0.5px solid #2C2C2A;
+          border-radius:8px;padding:10px;color:#F1EFE8;font-size:13px;resize:none;
+          box-sizing:border-box;font-family:inherit;outline:none;"></textarea>
+        <div style="margin-top:4px;font-size:11px;color:#5F5E5A;" id="feedbackStatus"></div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button onclick="submitFeedback()" 
+            style="flex:1;padding:10px;background:#7F77DD;color:#0B0F1A;border:none;
+            border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;">
+            Send Feedback
+          </button>
+          <button onclick="closeFeedback()"
+            style="padding:10px 16px;background:#1D2440;color:#888780;border:0.5px solid #2C2C2A;
+            border-radius:8px;font-size:13px;cursor:pointer;">
+            Skip
+          </button>
+        </div>
+      </div>
+    </div>
 
 </body>
 
