@@ -1265,7 +1265,12 @@ html, body {
       <div class="db-mark"><div class="db-mark-inner"></div></div>
       <span class="db-name">DEF BOT</span>
     </div>
-    <div class="db-usage" id="usageCounter">4 of 4 uses remaining</div>
+    <div style="display:flex;align-items:center;gap:15px;">
+      <div class="db-usage" id="usageCounter">4 of 4 uses remaining</div>
+      <div id="authSection">
+        <a href="/login" id="loginLink" style="color:#85B7EB;font-size:13px;text-decoration:none;">Log In</a>
+      </div>
+    </div>
   </div>
   <div class="db-body">
     
@@ -1603,7 +1608,45 @@ html, body {
           btn.textContent = buttonLabels[mode] || "Proceed →";
         }
 
-        let selectedTone = 'formal';
+        let usageRemaining = 4;
+        let isUserAdmin = false;
+
+        // Initialize Supabase Client
+        const supabaseUrl = "https://xdrnhkgklnyrtxwklzse.supabase.co";
+        const supabaseKey = "sb_publishable__1rJa5Z9FVmelFIJzLuhlQ_DfKjBfTb";
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        async function checkAuthState() {
+            const { data: { session } } = await supabase.auth.getSession();
+            const authSection = document.getElementById('authSection');
+            
+            if (session) {
+                // Fetch profile to check if admin
+                const { data: profile } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', session.user.id)
+                    .single();
+                
+                if (profile?.is_admin) {
+                    isUserAdmin = true;
+                    authSection.innerHTML = `<span style="color:#7F77DD;font-size:13px;">⚡ Admin</span> <a href="#" onclick="logout()" style="color:#888780;margin-left:10px;text-decoration:none;">Log Out</a>`;
+                    document.getElementById('usageCounter').textContent = '⚡ Unlimited (Admin)';
+                    document.getElementById('usageDots').style.display = 'none';
+                } else {
+                    authSection.innerHTML = `<span style="color:#888780;font-size:13px;">${session.user.email}</span> <a href="#" onclick="logout()" style="color:#888780;margin-left:10px;text-decoration:none;">Log Out</a>`;
+                }
+            } else {
+                authSection.innerHTML = `<a href="/login" style="color:#85B7EB;font-size:13px;text-decoration:none;">Log In</a>`;
+            }
+        }
+
+        async function logout() {
+            await supabase.auth.signOut();
+            window.location.reload();
+        }
+
+        checkAuthState();
 
         function switchMode(mode) {
             currentMode = mode;
@@ -1672,11 +1715,24 @@ html, body {
           document.getElementById('outputText').value = '';
           
           try {
-            const response = await fetch('/api/humanize', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ text: inputText, mode: mode, tone: mode === 'tone' ? selectedTone : undefined }),
-            });
+                // Make actual API request to our Next.js backend
+                const { data: { session } } = await supabase.auth.getSession();
+                const headers = {
+                    "Content-Type": "application/json"
+                };
+                if (session) {
+                    headers["Authorization"] = `Bearer ${session.access_token}`;
+                }
+
+                const response = await fetch('/api/humanize', {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({
+                        text: inputText,
+                        mode: currentMode,
+                        tone: currentMode === 'tone' ? selectedTone : undefined
+                    })
+                });
             
             if (!response.ok) {
               const error = await response.json();

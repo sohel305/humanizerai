@@ -1,4 +1,5 @@
 import { OpenAI } from "openai";
+import { createClient } from "@supabase/supabase-js";
 import * as Sentry from "@sentry/nextjs";
 import { checkAndUpdateIPUsage, getClientIP } from "@/lib/ip-usage";
 
@@ -31,29 +32,85 @@ export async function POST(req: Request) {
     }
 
     const wordCount = countWords(text);
-    if (wordCount > 270) {
-      return Response.json(
-        { error: `Text exceeds 270 word limit. You have ${wordCount} words.` },
-        { status: 400 }
-      );
+    
+    // Initialize Supabase Admin for checking profiles safely from backend
+    const supabaseAdmin = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!
+    );
+
+    // Check for logged-in session via Authorization header
+    const authHeader = req.headers.get("authorization");
+    let isLoggedIn = false;
+    let isAdmin = false;
+    let userId = null;
+
+    if (authHeader) {
+      const token = authHeader.replace("Bearer ", "");
+      const { data: { user } } = await supabaseAdmin.auth.getUser(token);
+      
+      if (user) {
+        isLoggedIn = true;
+        userId = user.id;
+        
+        const { data: profile } = await supabaseAdmin
+          .from("profiles")
+          .select("*")
+          .eq("id", user.id)
+          .single();
+        
+        if (profile?.is_admin && profile?.unlimited_access) {
+          isAdmin = true;
+        }
+      }
     }
 
-    // Get user's IP and check rate limit
-    const ip = getClientIP(req);
-    const ipCheck = await checkAndUpdateIPUsage(ip);
+    let ipCheck = { allowed: true, usageRemaining: 4, resetTime: 0 }; // Default mock for admin
 
-    if (!ipCheck.allowed) {
-      const resetTime = new Date(ipCheck.resetTime);
-      const hoursRemaining = Math.ceil(
-        (ipCheck.resetTime - new Date().getTime()) / (60 * 60 * 1000)
-      );
-      return Response.json(
-        {
-          error: `You've used all 4 free uses. Try again in ${hoursRemaining} hours.`,
-          resetTime: resetTime.toISOString(),
-        },
-        { status: 429 }
-      );
+    if (isAdmin) {
+      // ADMIN BYPASS: skip ALL limits entirely
+    } else if (isLoggedIn) {
+      // Regular logged-in user: check their profile's uses_remaining
+      if (wordCount > 270) {
+        return Response.json({ error: `Text exceeds 270 word limit. You have ${wordCount} words.` }, { status: 400 });
+      }
+      const { data: profile } = await supabaseAdmin
+        .from("profiles")
+        .select("uses_remaining")
+        .eq("id", userId)
+        .single();
+      
+      if (!profile || profile.uses_remaining <= 0) {
+        return Response.json({ error: "No uses remaining." }, { status: 429 });
+      }
+      
+      await supabaseAdmin
+        .from("profiles")
+        .update({ uses_remaining: profile.uses_remaining - 1 })
+        .eq("id", userId);
+        
+      ipCheck.usageRemaining = profile.uses_remaining - 1;
+      ipCheck.resetTime = new Date().getTime() + (30 * 60 * 60 * 1000); // Mock reset time for client
+    } else {
+      // Anonymous user: existing IP-based logic
+      if (wordCount > 270) {
+        return Response.json({ error: `Text exceeds 270 word limit. You have ${wordCount} words.` }, { status: 400 });
+      }
+      const ip = getClientIP(req);
+      ipCheck = await checkAndUpdateIPUsage(ip);
+      if (!ipCheck.allowed) {
+        const resetTime = new Date(ipCheck.resetTime);
+        const hoursRemaining = Math.ceil(
+          (ipCheck.resetTime - new Date().getTime()) / (60 * 60 * 1000)
+        );
+        return Response.json(
+          {
+            error: `You've used all 4 free uses. Try again in ${hoursRemaining} hours.`,
+            resetTime: resetTime.toISOString(),
+          },
+          { status: 429 }
+        );
+      }
     }
 
     // System prompts for each mode
