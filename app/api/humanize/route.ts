@@ -158,7 +158,7 @@ export async function POST(req: NextRequest) {
     const callProvider = async (provider: "nvidia" | "gemini") => {
       if (provider === "nvidia") {
         return await client.chat.completions.create({
-          model: "deepseek-ai/deepseek-v3.1-terminus",
+          model: "deepseek-ai/deepseek-v4-flash",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
@@ -170,7 +170,7 @@ export async function POST(req: NextRequest) {
         });
       } else {
         return await geminiClient.chat.completions.create({
-          model: "gemini-1.5-flash",
+          model: "gemini-2.5-flash",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
