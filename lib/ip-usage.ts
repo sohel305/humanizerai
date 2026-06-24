@@ -5,7 +5,7 @@ const supabaseAdmin = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
-const MAX_USES = 2; // Anonymous users get 2 teaser uses
+const MAX_USES = 4; // Anonymous users get 4 teaser uses
 const WINDOW_HOURS = 30;
 const WINDOW_MS = WINDOW_HOURS * 60 * 60 * 1000;
 

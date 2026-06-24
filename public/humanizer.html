@@ -1243,8 +1243,7 @@ html, body {
     <section class="hero">
         <div class="container">
             <h1 class="hero-headline">Make AI Text Sound 100% Human</h1>
-            <p class="hero-subheadline">Bypass GPTZero, Turnitin, Originality.ai instantly. 4 free uses every 30 hours, no account
-                needed.</p>
+            <p class="hero-subheadline">Bypass GPTZero, Turnitin, Originality.ai instantly. 4 free uses without an account, 7 uses when logged in.</p>
             <div class="trust-pills">
                 <div class="trust-pill">✓ No sign-up required</div>
                 <div class="trust-pill">✓ 270 words free per use</div>
@@ -1689,6 +1688,10 @@ html, body {
             document.getElementById('usageBadge').textContent = '⚡ Unlimited';
             document.getElementById('usageBadge').style.borderColor = '#7F77DD';
             document.getElementById('usageBadge').style.color = '#CECBF6';
+          } else {
+            document.getElementById('usageBadge').textContent = '7 of 7 uses remaining';
+            document.getElementById('usageBadge').style.borderColor = '#534AB7';
+            document.getElementById('usageBadge').style.color = '#85B7EB';
           }
           document.getElementById('authModal').style.display = 'none';
         }
@@ -1698,6 +1701,9 @@ html, body {
           isAdmin = false;
           document.getElementById('authLoggedOut').style.display = 'flex';
           document.getElementById('authLoggedIn').style.display = 'none';
+          document.getElementById('usageBadge').textContent = '4 of 4 uses remaining';
+          document.getElementById('usageBadge').style.borderColor = '#534AB7';
+          document.getElementById('usageBadge').style.color = '#85B7EB';
         }
         
         async function handleLogout() {
@@ -1907,15 +1913,16 @@ html, body {
                     
                     if (data.done) {
                       // Update usage counter
+                      const maxUses = currentUser ? 7 : 4;
                       const usageRemaining = data.usageRemaining;
                       document.getElementById('usageBadge').textContent = 
-                        `${usageRemaining} of 4 uses remaining`;
+                        `${usageRemaining} of ${maxUses} uses remaining`;
                       
                       // Show visual indicator
-                      const dotsHTML = Array(4).fill('').map((_, i) => `<div class=\"db-dot ${i < (4 - usageRemaining) ? 'filled' : ''}\"></div>`).join(''); document.getElementById('usageDots').innerHTML = dotsHTML;
+                      const dotsHTML = Array(maxUses).fill('').map((_, i) => `<div class=\"db-dot ${i < (maxUses - usageRemaining) ? 'filled' : ''}\"></div>`).join(''); document.getElementById('usageDots').innerHTML = dotsHTML;
                       
                       if (usageRemaining === 0) {
-                        const waitlistMsg = '\n\n📧 You\'ve used all 4 free uses. Join the waitlist for unlimited access!';
+                        const waitlistMsg = `\n\n📧 You\'ve used all ${maxUses} free uses. Join the waitlist for unlimited access!`;
                         document.getElementById('outputText').value += waitlistMsg;
                       }
                       
@@ -2069,7 +2076,7 @@ html, body {
           Before you go — quick feedback?
         </div>
         <div style="font-size:13px;color:#888780;margin-bottom:16px;">
-          You've used all 4 free uses. 30 seconds of feedback helps us improve DEF BOT.
+          You've used all your free uses. 30 seconds of feedback helps us improve DEF BOT.
         </div>
         <textarea id="feedbackText" placeholder="What did you like? What could be better?"
           style="width:100%;height:90px;background:#1D2440;border:0.5px solid #2C2C2A;
@@ -2114,7 +2121,7 @@ html, body {
     <!-- Benefit message when shown after rate limit -->
     <div id="authBenefit" style="display:none;background:#1D2440;border:0.5px solid #534AB7;
       border-radius:8px;padding:10px 12px;margin-bottom:16px;font-size:12px;color:#85B7EB;">
-      ✨ Create a free account to get 4 more uses every 30 hours — no IP sharing.
+      ✨ Create a free account to get 7 uses every 30 hours — no IP sharing.
     </div>
 
     <div id="authError" style="display:none;background:#2D1515;border:0.5px solid #E24B4A;

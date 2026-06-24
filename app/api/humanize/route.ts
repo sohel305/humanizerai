@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
     }
 
     // IP rate limit check (skip for admin and logged-in users)
-    let ipCheck = { allowed: true, usageRemaining: isLoggedIn ? 4 : 2, resetTime: Date.now() + 30 * 60 * 60 * 1000 };
+    let ipCheck = { allowed: true, usageRemaining: isLoggedIn ? 7 : 4, resetTime: Date.now() + 30 * 60 * 60 * 1000 };
     if (!isAdmin && !isLoggedIn) {
       console.log("[5/8] Checking IP rate limit...");
       const ip = getIP(req);
@@ -193,7 +193,7 @@ export async function POST(req: NextRequest) {
             encoder.encode(
               `data: ${JSON.stringify({
                 done: true,
-                usageRemaining: isAdmin ? 999 : (isLoggedIn ? 4 : ipCheck.usageRemaining),
+                usageRemaining: isAdmin ? 999 : (isLoggedIn ? 7 : ipCheck.usageRemaining),
                 resetTime: new Date(ipCheck.resetTime).toISOString(),
               })}\n\n`
             )
