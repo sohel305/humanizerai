@@ -1265,12 +1265,41 @@ html, body {
       <div class="db-mark"><div class="db-mark-inner"></div></div>
       <span class="db-name">DEF BOT</span>
     </div>
-    <div style="display:flex;align-items:center;gap:15px;">
-      <div class="db-usage" id="usageCounter">4 of 4 uses remaining</div>
-      <div id="authSection">
-        <a href="/login" id="loginLink" style="color:#85B7EB;font-size:13px;text-decoration:none;">Log In</a>
-      </div>
+<!-- RIGHT SIDE OF NAVBAR -->
+<div style="display:flex;align-items:center;gap:12px;">
+  <!-- Usage counter (existing) -->
+  <div id="usageBadge" style="background:#1D2440;border:0.5px solid #534AB7;
+    border-radius:20px;padding:6px 14px;font-size:12px;color:#85B7EB;">
+    4 of 4 uses remaining
+  </div>
+  
+  <!-- Auth section -->
+  <div id="authNav">
+    <!-- Default: show login/register buttons -->
+    <div id="authLoggedOut" style="display:flex;gap:8px;">
+      <button onclick="document.getElementById('authModal').style.display='flex'"
+        style="padding:6px 14px;background:transparent;border:0.5px solid #534AB7;
+        border-radius:20px;font-size:12px;color:#CECBF6;cursor:pointer;">
+        Log In
+      </button>
+      <button onclick="showAuthModal('register')"
+        style="padding:6px 14px;background:#7F77DD;border:none;
+        border-radius:20px;font-size:12px;color:#0B0F1A;
+        font-weight:500;cursor:pointer;">
+        Sign Up Free
+      </button>
     </div>
+    <!-- Logged in state (hidden by default) -->
+    <div id="authLoggedIn" style="display:none;align-items:center;gap:8px;">
+      <span id="userBadge" style="font-size:12px;color:#888780;"></span>
+      <button onclick="handleLogout()"
+        style="padding:6px 14px;background:transparent;border:0.5px solid #2C2C2A;
+        border-radius:20px;font-size:12px;color:#888780;cursor:pointer;">
+        Log Out
+      </button>
+    </div>
+  </div>
+</div>
   </div>
   <div class="db-body">
     
@@ -1611,42 +1640,142 @@ html, body {
         let usageRemaining = 4;
         let isUserAdmin = false;
 
-        // Initialize Supabase Client
-        const supabaseUrl = "https://xdrnhkgklnyrtxwklzse.supabase.co";
-        const supabaseKey = "sb_publishable__1rJa5Z9FVmelFIJzLuhlQ_DfKjBfTb";
-        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
-
-        async function checkAuthState() {
-            const { data: { session } } = await supabase.auth.getSession();
-            const authSection = document.getElementById('authSection');
-            
-            if (session) {
-                // Fetch profile to check if admin
-                const { data: profile } = await supabase
-                    .from('profiles')
-                    .select('*')
-                    .eq('id', session.user.id)
-                    .single();
-                
-                if (profile?.is_admin) {
-                    isUserAdmin = true;
-                    authSection.innerHTML = `<span style="color:#7F77DD;font-size:13px;">⚡ Admin</span> <a href="#" onclick="logout()" style="color:#888780;margin-left:10px;text-decoration:none;">Log Out</a>`;
-                    document.getElementById('usageCounter').textContent = '⚡ Unlimited (Admin)';
-                    document.getElementById('usageDots').style.display = 'none';
-                } else {
-                    authSection.innerHTML = `<span style="color:#888780;font-size:13px;">${session.user.email}</span> <a href="#" onclick="logout()" style="color:#888780;margin-left:10px;text-decoration:none;">Log Out</a>`;
-                }
-            } else {
-                authSection.innerHTML = `<a href="/login" style="color:#85B7EB;font-size:13px;text-decoration:none;">Log In</a>`;
+// ── SUPABASE INIT ─────────────────────────────────────────────────────
+        const SUPABASE_URL = "https://xdrnhkgklnyrtxwklzse.supabase.co";
+        const SUPABASE_ANON = "sb_publishable__1rJa5Z9FVmelFIJzLuhlQ_DfKjBfTb";
+        
+        let supabaseClient = null;
+        async function getSupabase() {
+          if (supabaseClient) return supabaseClient;
+          const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+          supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON);
+          return supabaseClient;
+        }
+        
+        // ── AUTH STATE ────────────────────────────────────────────────────────
+        let currentAuthMode = 'login';
+        let currentUser = null;
+        let isAdmin = false;
+        
+        async function initAuth() {
+          const sb = await getSupabase();
+          const { data: { session } } = await sb.auth.getSession();
+          if (session) {
+            await onLoginSuccess(session);
+          }
+          sb.auth.onAuthStateChange(async (event, session) => {
+            if (session) await onLoginSuccess(session);
+            else onLogout();
+          });
+        }
+        
+        async function onLoginSuccess(session) {
+          currentUser = session.user;
+          const sb = await getSupabase();
+          const { data: profile } = await sb
+            .from('profiles')
+            .select('is_admin, unlimited_access')
+            .eq('id', session.user.id)
+            .single();
+          isAdmin = !!(profile?.is_admin && profile?.unlimited_access);
+          
+          document.getElementById('authLoggedOut').style.display = 'none';
+          document.getElementById('authLoggedIn').style.display = 'flex';
+          document.getElementById('userBadge').textContent = isAdmin
+            ? '⚡ Admin'
+            : session.user.email.split('@')[0];
+          
+          if (isAdmin) {
+            document.getElementById('usageBadge').textContent = '⚡ Unlimited';
+            document.getElementById('usageBadge').style.borderColor = '#7F77DD';
+            document.getElementById('usageBadge').style.color = '#CECBF6';
+          }
+          document.getElementById('authModal').style.display = 'none';
+        }
+        
+        function onLogout() {
+          currentUser = null;
+          isAdmin = false;
+          document.getElementById('authLoggedOut').style.display = 'flex';
+          document.getElementById('authLoggedIn').style.display = 'none';
+        }
+        
+        async function handleLogout() {
+          const sb = await getSupabase();
+          await sb.auth.signOut();
+        }
+        
+        function switchAuthTab(mode) {
+          currentAuthMode = mode;
+          const isLogin = mode === 'login';
+          document.getElementById('loginTab').style.background = isLogin ? '#7F77DD' : 'transparent';
+          document.getElementById('loginTab').style.color = isLogin ? '#0B0F1A' : '#888780';
+          document.getElementById('registerTab').style.background = isLogin ? 'transparent' : '#7F77DD';
+          document.getElementById('registerTab').style.color = isLogin ? '#888780' : '#0B0F1A';
+          document.getElementById('authSubmitBtn').textContent = isLogin ? 'Log In' : 'Create Free Account';
+          document.getElementById('authToggle').style.display = isLogin ? 'block' : 'none';
+          document.getElementById('authError').style.display = 'none';
+        }
+        
+        function showAuthModal(mode = 'login', fromRateLimit = false) {
+          switchAuthTab(mode);
+          const benefit = document.getElementById('authBenefit');
+          benefit.style.display = fromRateLimit ? 'block' : 'none';
+          document.getElementById('authModal').style.display = 'flex';
+        }
+        
+        async function handleAuth() {
+          const email = document.getElementById('authEmail').value.trim();
+          const password = document.getElementById('authPassword').value;
+          const errDiv = document.getElementById('authError');
+          const btn = document.getElementById('authSubmitBtn');
+          
+          if (!email || !password) {
+            errDiv.textContent = 'Please fill in both fields.';
+            errDiv.style.display = 'block';
+            return;
+          }
+          
+          btn.textContent = 'Please wait...';
+          btn.disabled = true;
+          errDiv.style.display = 'none';
+          
+          const sb = await getSupabase();
+          let result;
+          
+          if (currentAuthMode === 'login') {
+            result = await sb.auth.signInWithPassword({ email, password });
+          } else {
+            result = await sb.auth.signUp({ email, password });
+            if (!result.error && result.data.user) {
+              // Create profile for new user
+              await sb.from('profiles').insert({
+                id: result.data.user.id,
+                email: result.data.user.email,
+                is_admin: false,
+                unlimited_access: false,
+              });
             }
+          }
+          
+          if (result.error) {
+            errDiv.textContent = result.error.message;
+            errDiv.style.display = 'block';
+            btn.textContent = currentAuthMode === 'login' ? 'Log In' : 'Create Free Account';
+            btn.disabled = false;
+          } else if (currentAuthMode === 'register') {
+            errDiv.style.color = '#3B6D11';
+            errDiv.style.background = '#EAF3DE';
+            errDiv.style.borderColor = '#3B6D11';
+            errDiv.textContent = '✓ Account created! Check your email to verify, then log in.';
+            errDiv.style.display = 'block';
+            btn.textContent = 'Create Free Account';
+            btn.disabled = false;
+          }
         }
-
-        async function logout() {
-            await supabase.auth.signOut();
-            window.location.reload();
-        }
-
-        checkAuthState();
+        
+        // ── INIT ON PAGE LOAD ─────────────────────────────────────────────────
+        initAuth();
 
         function switchMode(mode) {
             currentMode = mode;
@@ -1716,7 +1845,8 @@ html, body {
           
           try {
                 // Make actual API request to our Next.js backend
-                const { data: { session } } = await supabase.auth.getSession();
+                const sb = await getSupabase();
+                const { data: { session } } = await sb.auth.getSession();
                 const headers = {
                     "Content-Type": "application/json"
                 };
@@ -1739,6 +1869,7 @@ html, body {
               
               // Handle rate limit (429)
               if (response.status === 429) {
+                showAuthModal('register', true);
                 const resetTime = new Date(error.resetTime);
                 const hoursRemaining = Math.ceil(
                   (resetTime - new Date()) / (60 * 60 * 1000)
@@ -1777,7 +1908,7 @@ html, body {
                     if (data.done) {
                       // Update usage counter
                       const usageRemaining = data.usageRemaining;
-                      document.getElementById('usageCounter').textContent = 
+                      document.getElementById('usageBadge').textContent = 
                         `${usageRemaining} of 4 uses remaining`;
                       
                       // Show visual indicator
@@ -1959,6 +2090,62 @@ html, body {
         </div>
       </div>
     </div>
+<!-- AUTH MODAL (Login / Register popup) -->
+<div id="authModal" style="display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.75);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#11162A;border:0.5px solid #534AB7;border-radius:12px;
+    padding:32px;max-width:400px;width:90%;position:relative;">
+    
+    <button onclick="document.getElementById('authModal').style.display='none'"
+      style="position:absolute;top:12px;right:16px;background:none;border:none;
+      color:#888780;font-size:18px;cursor:pointer;">✕</button>
+
+    <!-- Tab switcher -->
+    <div style="display:flex;gap:0;margin-bottom:24px;border:0.5px solid #2C2C2A;
+      border-radius:8px;overflow:hidden;">
+      <button id="loginTab" onclick="switchAuthTab('login')"
+        style="flex:1;padding:10px;background:#7F77DD;color:#0B0F1A;border:none;
+        font-size:13px;font-weight:500;cursor:pointer;">Log In</button>
+      <button id="registerTab" onclick="switchAuthTab('register')"
+        style="flex:1;padding:10px;background:transparent;color:#888780;border:none;
+        font-size:13px;cursor:pointer;">Sign Up Free</button>
+    </div>
+
+    <!-- Benefit message when shown after rate limit -->
+    <div id="authBenefit" style="display:none;background:#1D2440;border:0.5px solid #534AB7;
+      border-radius:8px;padding:10px 12px;margin-bottom:16px;font-size:12px;color:#85B7EB;">
+      ✨ Create a free account to get 4 more uses every 30 hours — no IP sharing.
+    </div>
+
+    <div id="authError" style="display:none;background:#2D1515;border:0.5px solid #E24B4A;
+      border-radius:8px;padding:10px 12px;margin-bottom:16px;font-size:12px;color:#E24B4A;"></div>
+
+    <div style="margin-bottom:14px;">
+      <div style="color:#888780;font-size:11px;margin-bottom:5px;">Email</div>
+      <input id="authEmail" type="email" placeholder="your@email.com"
+        style="width:100%;padding:10px;background:#1D2440;border:0.5px solid #2C2C2A;
+        border-radius:8px;color:#F1EFE8;font-size:13px;outline:none;box-sizing:border-box;" />
+    </div>
+    <div style="margin-bottom:20px;">
+      <div style="color:#888780;font-size:11px;margin-bottom:5px;">Password</div>
+      <input id="authPassword" type="password" placeholder="••••••••"
+        style="width:100%;padding:10px;background:#1D2440;border:0.5px solid #2C2C2A;
+        border-radius:8px;color:#F1EFE8;font-size:13px;outline:none;box-sizing:border-box;" />
+    </div>
+
+    <button id="authSubmitBtn" onclick="handleAuth()"
+      style="width:100%;padding:12px;background:#378ADD;color:#042C53;border:none;
+      border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;">
+      Log In
+    </button>
+
+    <div id="authToggle" style="text-align:center;margin-top:16px;font-size:12px;color:#888780;">
+      Don't have an account?
+      <span onclick="switchAuthTab('register')" 
+        style="color:#85B7EB;cursor:pointer;">Sign up free</span>
+    </div>
+  </div>
+</div>
 
 </body>
 
