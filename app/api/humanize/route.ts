@@ -124,21 +124,36 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // IP rate limit check (skip for admin and logged-in users)
-    let ipCheck = { allowed: true, usageRemaining: isLoggedIn ? 7 : 4, resetTime: Date.now() + 30 * 60 * 60 * 1000 };
-    if (!isAdmin && !isLoggedIn) {
-      console.log("[5/8] Checking IP rate limit...");
-      const ip = getIP(req);
-      ipCheck = await safeIPCheck(ip);
-      console.log("[5/8] IP check result - allowed:", ipCheck.allowed, "remaining:", ipCheck.usageRemaining);
+    // IP/User rate limit check (skip for admin)
+    let ipCheck = { allowed: true, usageRemaining: 7, resetTime: Date.now() + 30 * 60 * 60 * 1000 };
+    
+    if (!isAdmin) {
+      console.log("[5/8] Checking rate limit...");
+      const trackingId = isLoggedIn ? `user-${req.headers.get("authorization")?.replace("Bearer ", "")}` : getIP(req);
+      const maxUses = isLoggedIn ? 7 : 4;
+      
+      try {
+        const { checkAndUpdateIPUsage } = await import("@/lib/ip-usage");
+        ipCheck = await checkAndUpdateIPUsage(trackingId, maxUses);
+      } catch (err) {
+        console.error("[IP CHECK CRASHED]", err);
+        // Fail open
+        ipCheck = { allowed: true, usageRemaining: maxUses - 1, resetTime: Date.now() + 30 * 60 * 60 * 1000 };
+      }
+      
+      console.log("[5/8] Rate check result - allowed:", ipCheck.allowed, "remaining:", ipCheck.usageRemaining);
+      
       if (!ipCheck.allowed) {
         const hoursLeft = Math.ceil((ipCheck.resetTime - Date.now()) / (60 * 60 * 1000));
         return Response.json(
           {
-            error: `You've used all free uses. Try again in ${hoursLeft} hour(s) or create a free account for more uses.`,
+            error: isLoggedIn 
+              ? `You have used all the free uses. Join the waitlist for unlimited access.`
+              : `You've used all 4 free uses. Sign in to get 4 more free uses.`,
             resetTime: new Date(ipCheck.resetTime).toISOString(),
             usageRemaining: 0,
-            showLoginPrompt: true,  // Signal frontend to show login/register popup
+            showLoginPrompt: !isLoggedIn,  // Signal frontend to show login/register popup
+            showWaitlistPrompt: isLoggedIn, // Signal frontend to show waitlist popup
           },
           { status: 429 }
         );

@@ -1930,14 +1930,15 @@ html, body {
               
               // Handle rate limit (429)
               if (response.status === 429) {
-                showAuthModal('register', true);
-                const resetTime = new Date(error.resetTime);
-                const hoursRemaining = Math.ceil(
-                  (resetTime - new Date()) / (60 * 60 * 1000)
-                );
-                document.getElementById('outputText').value = 
-                  `⏱ Rate limited: ${error.error}\n\nYou can use the tool again in approximately ${hoursRemaining} hour(s).`;
-                showFeedback();
+                if (error.showLoginPrompt) {
+                  showLimitModal('login');
+                } else if (error.showWaitlistPrompt) {
+                  showLimitModal('waitlist');
+                } else {
+                  showAuthModal('register', true);
+                  document.getElementById('outputText').value = `⏱ Rate limited: ${error.error}`;
+                  showFeedback();
+                }
                 return;
               }
               
@@ -1973,10 +1974,13 @@ html, body {
                       document.getElementById('usageBadge').textContent = 
                         `${usageRemaining} of ${maxUses} uses remaining`;
                       
-                      // Remove usageDots animation code as the element no longer exists
+                      // Trigger modals if uses just hit 0
                       if (usageRemaining === 0) {
-                        const waitlistMsg = `\n\n📧 You\'ve used all ${maxUses} free uses. Join the waitlist for unlimited access!`;
-                        document.getElementById('outputText').value += waitlistMsg;
+                        if (currentUser) {
+                          showLimitModal('waitlist');
+                        } else {
+                          showLimitModal('login');
+                        }
                       }
                       
                       document.getElementById('aiScore').style.display = 'block';
@@ -2150,6 +2154,95 @@ html, body {
         </div>
       </div>
     </div>
+<!-- LIMIT MODAL (Sign in / Waitlist) -->
+<div id="limitModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#0F172A;border:1px solid rgba(148,163,184,0.1);border-radius:24px;padding:40px;max-width:440px;width:90%;position:relative;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);text-align:center;">
+    <button onclick="document.getElementById('limitModal').style.display='none'" style="position:absolute;top:16px;right:20px;background:none;border:none;color:#94A3B8;font-size:24px;cursor:pointer;transition:color 0.2s;">✕</button>
+    
+    <!-- Login Variant -->
+    <div id="limitLoginContent" style="display:none;">
+      <div style="width:64px;height:64px;border-radius:50%;background:rgba(59,130,246,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      </div>
+      <h2 style="font-size:24px;font-weight:700;color:#F8FAFC;margin-bottom:12px;font-family:'Inter',sans-serif;">Sign in to get 4 more free uses</h2>
+      <p style="color:#94A3B8;font-size:15px;line-height:1.5;margin-bottom:32px;">You've reached the limit for anonymous users. Create a free account to continue humanizing your text!</p>
+      <button onclick="document.getElementById('limitModal').style.display='none'; showAuthModal('register', true)" style="width:100%;padding:16px;background:linear-gradient(135deg, #3B82F6, #8B5CF6);color:white;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 0 20px rgba(59,130,246,0.5);transition:all 0.3s;position:relative;overflow:hidden;" onmouseover="this.style.boxShadow='0 0 30px rgba(139,92,246,0.8)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='0 0 20px rgba(59,130,246,0.5)';this.style.transform='translateY(0)'">
+        Sign in / Sign up
+      </button>
+    </div>
+
+    <!-- Waitlist Variant -->
+    <div id="limitWaitlistContent" style="display:none;">
+      <div style="width:64px;height:64px;border-radius:50%;background:rgba(139,92,246,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <h2 style="font-size:24px;font-weight:700;color:#F8FAFC;margin-bottom:12px;font-family:'Inter',sans-serif;">You have used all the free uses.</h2>
+      <p style="color:#94A3B8;font-size:15px;line-height:1.5;margin-bottom:32px;">Join the waitlist for unlimited access to DEF BOT's premium features.</p>
+      
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <button id="joinWaitlistBtn" onclick="joinWaitlist()" style="width:100%;padding:16px;background:linear-gradient(135deg, #8B5CF6, #EC4899);color:white;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 0 20px rgba(139,92,246,0.5);transition:all 0.3s;" onmouseover="this.style.boxShadow='0 0 30px rgba(236,72,153,0.8)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='0 0 20px rgba(139,92,246,0.5)';this.style.transform='translateY(0)'">
+          Join Waitlist
+        </button>
+        <p id="waitlistStatus" style="color:#10B981;font-size:14px;margin:0;display:none;">✓ Successfully added to waitlist!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showLimitModal(type) {
+    const modal = document.getElementById('limitModal');
+    const loginContent = document.getElementById('limitLoginContent');
+    const waitlistContent = document.getElementById('limitWaitlistContent');
+    
+    if (type === 'login') {
+      loginContent.style.display = 'block';
+      waitlistContent.style.display = 'none';
+    } else {
+      loginContent.style.display = 'none';
+      waitlistContent.style.display = 'block';
+      document.getElementById('waitlistStatus').style.display = 'none';
+      document.getElementById('joinWaitlistBtn').style.display = 'block';
+    }
+    
+    modal.style.display = 'flex';
+  }
+
+  async function joinWaitlist() {
+    const btn = document.getElementById('joinWaitlistBtn');
+    const status = document.getElementById('waitlistStatus');
+    
+    if (!currentUser || !currentUser.email) return;
+    
+    btn.textContent = 'Joining...';
+    btn.disabled = true;
+    
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: currentUser.email })
+      });
+      
+      const data = await res.json();
+      
+      if (!res.ok) throw new Error(data.error);
+      
+      btn.style.display = 'none';
+      status.style.display = 'block';
+      
+      setTimeout(() => {
+        document.getElementById('limitModal').style.display = 'none';
+      }, 2000);
+      
+    } catch (err) {
+      alert("Error: " + err.message);
+      btn.textContent = 'Join Waitlist';
+      btn.disabled = false;
+    }
+  }
+</script>
+
 <!-- AUTH MODAL (Login / Register popup) -->
 <div id="authModal" style="display:none;position:fixed;inset:0;
   background:rgba(0,0,0,0.75);z-index:1000;align-items:center;justify-content:center;">

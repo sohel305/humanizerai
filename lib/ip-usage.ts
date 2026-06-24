@@ -5,7 +5,6 @@ const supabaseAdmin = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
-const MAX_USES = 4; // Anonymous users get 4 teaser uses
 const WINDOW_HOURS = 30;
 const WINDOW_MS = WINDOW_HOURS * 60 * 60 * 1000;
 
@@ -17,7 +16,7 @@ export function getClientIP(request: Request): string {
   return "unknown";
 }
 
-export async function checkAndUpdateIPUsage(ip: string): Promise<{
+export async function checkAndUpdateIPUsage(ip: string, maxUses: number = 4): Promise<{
   allowed: boolean;
   usageRemaining: number;
   resetTime: number;
@@ -27,7 +26,7 @@ export async function checkAndUpdateIPUsage(ip: string): Promise<{
 
   if (!ip || ip === "unknown") {
     console.warn("IP is unknown — allowing request (fail open)");
-    return { allowed: true, usageRemaining: MAX_USES - 1, resetTime: defaultResetTime };
+    return { allowed: true, usageRemaining: maxUses - 1, resetTime: defaultResetTime };
   }
 
   try {
@@ -41,7 +40,7 @@ export async function checkAndUpdateIPUsage(ip: string): Promise<{
     if (error && error.code !== "PGRST116") {
       // PGRST116 = no rows found, which is fine
       console.error("Supabase fetch error:", error.message);
-      return { allowed: true, usageRemaining: MAX_USES - 1, resetTime: defaultResetTime };
+      return { allowed: true, usageRemaining: maxUses - 1, resetTime: defaultResetTime };
     }
 
     if (!data) {
@@ -51,7 +50,7 @@ export async function checkAndUpdateIPUsage(ip: string): Promise<{
         .from("ip_usage")
         .insert({
           ip_address: ip,
-          usage_count: MAX_USES - 1,       // They just used 1
+          usage_count: maxUses - 1,       // They just used 1
           first_use_timestamp: firstUse,
           last_use_timestamp: firstUse,
           updated_at: firstUse,
@@ -63,7 +62,7 @@ export async function checkAndUpdateIPUsage(ip: string): Promise<{
 
       return {
         allowed: true,
-        usageRemaining: MAX_USES - 1,
+        usageRemaining: maxUses - 1,
         resetTime: now + WINDOW_MS,
       };
     }
@@ -79,7 +78,7 @@ export async function checkAndUpdateIPUsage(ip: string): Promise<{
       const { error: updateError } = await supabaseAdmin
         .from("ip_usage")
         .update({
-          usage_count: MAX_USES - 1,       // They just used 1 of the new window
+          usage_count: maxUses - 1,       // They just used 1 of the new window
           first_use_timestamp: newTimestamp, // RESET the window start
           last_use_timestamp: newTimestamp,
           updated_at: newTimestamp,
@@ -92,7 +91,7 @@ export async function checkAndUpdateIPUsage(ip: string): Promise<{
 
       return {
         allowed: true,
-        usageRemaining: MAX_USES - 1,
+        usageRemaining: maxUses - 1,
         resetTime: now + WINDOW_MS,
       };
     }
@@ -134,6 +133,6 @@ export async function checkAndUpdateIPUsage(ip: string): Promise<{
   } catch (error) {
     console.error("checkAndUpdateIPUsage crashed:", error);
     // FAIL OPEN — never block users due to our own infrastructure errors
-    return { allowed: true, usageRemaining: MAX_USES - 1, resetTime: now + WINDOW_MS };
+    return { allowed: true, usageRemaining: maxUses - 1, resetTime: now + WINDOW_MS };
   }
 }
