@@ -8,6 +8,17 @@ const client = new OpenAI({
   apiKey: process.env.NVIDIA_API_KEY,
 });
 
+// Initialize Gemini client (OpenAI compatible endpoint)
+const geminiClient = new OpenAI({
+  baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
+  apiKey: process.env.GEMINI_API_KEY,
+});
+
+// State for AI provider switching
+let currentProvider: "nvidia" | "gemini" = "nvidia";
+let geminiRequestCount = 0;
+const MAX_GEMINI_REQUESTS = 125;
+
 function countWords(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
@@ -139,40 +150,83 @@ export async function POST(req: NextRequest) {
       ? tonePrompts[tone]
       : (systemPrompts[mode] || systemPrompts.humanize);
 
-    // Call NVIDIA API
-    console.log("[7/8] Calling NVIDIA API...");
+    // Call AI API with Fallback & Rotation Logic
+    console.log(`[7/8] Calling AI API... (Provider: ${currentProvider.toUpperCase()})`);
     let stream: any;
+
+    const callProvider = async (provider: "nvidia" | "gemini") => {
+      if (provider === "nvidia") {
+        return await client.chat.completions.create({
+          model: "deepseek-ai/deepseek-v3.1-terminus",
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
+          ],
+          temperature: 0.7,
+          top_p: 0.9,
+          max_tokens: 1024,
+          stream: true,
+        });
+      } else {
+        return await geminiClient.chat.completions.create({
+          model: "gemini-1.5-flash",
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
+          ],
+          temperature: 0.7,
+          top_p: 0.9,
+          max_tokens: 1024,
+          stream: true,
+        });
+      }
+    };
+
     try {
-      stream = await client.chat.completions.create({
-        model: "deepseek-ai/deepseek-v3.1-terminus",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
-        ],
-        temperature: 0.7,
-        top_p: 0.9,
-        max_tokens: 1024,
-        stream: true,
+      if (currentProvider === "gemini") {
+        geminiRequestCount++;
+        if (geminiRequestCount > MAX_GEMINI_REQUESTS) {
+          console.log(`[7/8] Reached ${MAX_GEMINI_REQUESTS} Gemini requests. Switching back to NVIDIA.`);
+          currentProvider = "nvidia";
+          geminiRequestCount = 0;
+        } else {
+          console.log(`[7/8] Gemini Request Count: ${geminiRequestCount}/${MAX_GEMINI_REQUESTS}`);
+        }
+      }
+      
+      stream = await callProvider(currentProvider);
+      console.log(`[7/8] ${currentProvider.toUpperCase()} stream created successfully`);
+      
+    } catch (primaryErr: any) {
+      console.error(`[CRASH at 7/8] ${currentProvider.toUpperCase()} API call failed:`, primaryErr?.message);
+      Sentry.captureException(primaryErr, {
+        tags: { route: "api/humanize", step: `${currentProvider}_call_failed` },
       });
-      console.log("[7/8] NVIDIA stream created successfully");
-    } catch (nvidiaErr: any) {
-      console.error("[CRASH at 7/8] NVIDIA API call failed:");
-      console.error("  Status:", nvidiaErr?.status);
-      console.error("  Message:", nvidiaErr?.message);
-      console.error("  Error:", JSON.stringify(nvidiaErr?.error || {}));
-      Sentry.captureException(nvidiaErr, {
-        tags: { route: "api/humanize", step: "nvidia_call" },
-        extra: { status: nvidiaErr?.status, message: nvidiaErr?.message },
-      });
-      // Return a more helpful error message based on the actual error
-      const errMsg = nvidiaErr?.status === 401
-        ? "API authentication failed. Contact support."
-        : nvidiaErr?.status === 404
-        ? "AI model not found. Contact support."
-        : nvidiaErr?.status === 429
-        ? "AI service is busy. Please try again in a moment."
-        : "AI service temporarily unavailable. Please try again.";
-      return Response.json({ error: errMsg }, { status: 503 });
+      
+      // Attempt Fallback
+      if (currentProvider === "nvidia") {
+        console.log("[7/8] Switching to Gemini due to NVIDIA failure.");
+        currentProvider = "gemini";
+        geminiRequestCount = 1; // Count this first fallback request
+        try {
+          stream = await callProvider("gemini");
+          console.log("[7/8] GEMINI fallback stream created successfully");
+        } catch (fallbackErr: any) {
+          console.error("[CRASH at 7/8] Gemini fallback also failed:", fallbackErr?.message);
+          return Response.json({ error: "All AI services temporarily unavailable. Please try again." }, { status: 503 });
+        }
+      } else {
+        console.log("[7/8] Switching to NVIDIA due to Gemini failure.");
+        currentProvider = "nvidia";
+        geminiRequestCount = 0;
+        try {
+          stream = await callProvider("nvidia");
+          console.log("[7/8] NVIDIA fallback stream created successfully");
+        } catch (fallbackErr: any) {
+          console.error("[CRASH at 7/8] NVIDIA fallback also failed:", fallbackErr?.message);
+          return Response.json({ error: "All AI services temporarily unavailable. Please try again." }, { status: 503 });
+        }
+      }
     }
 
     // Stream response back
