@@ -40,11 +40,12 @@ async function safeIPCheck(ip: string) {
 }
 
 function getIP(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  const realIP = req.headers.get("x-real-ip");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  if (realIP) return realIP.trim();
-  return "unknown";
+  // Use Cloudflare IP if available, then Vercel's x-forwarded-for, then x-real-ip, then fallback
+  return req.headers.get("cf-connecting-ip")?.trim() ||
+         req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+         req.headers.get("x-real-ip")?.trim() ||
+         req.ip ||
+         "unknown";
 }
 
 const systemPrompts: Record<string, string> = {

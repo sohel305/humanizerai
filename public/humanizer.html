@@ -1918,9 +1918,7 @@ html, body {
                       document.getElementById('usageBadge').textContent = 
                         `${usageRemaining} of ${maxUses} uses remaining`;
                       
-                      // Show visual indicator
-                      const dotsHTML = Array(maxUses).fill('').map((_, i) => `<div class=\"db-dot ${i < (maxUses - usageRemaining) ? 'filled' : ''}\"></div>`).join(''); document.getElementById('usageDots').innerHTML = dotsHTML;
-                      
+                      // Remove usageDots animation code as the element no longer exists
                       if (usageRemaining === 0) {
                         const waitlistMsg = `\n\n📧 You\'ve used all ${maxUses} free uses. Join the waitlist for unlimited access!`;
                         document.getElementById('outputText').value += waitlistMsg;
