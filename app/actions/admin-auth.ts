@@ -25,9 +25,9 @@ export async function loginAdmin(formData: FormData) {
     // Fallback to environment variable configuration if DB lookup fails or before DB seeding.
     // Never hardcode security-relevant constants or hashes in source code.
     const fallbackHash = process.env.ADMIN_PASSWORD_HASH;
-    const adminEmail = process.env.ADMIN_EMAIL || 'sohelbanadar420@gmail.com';
+    const adminEmail = process.env.ADMIN_EMAIL;
     
-    if (fallbackHash && email === adminEmail) {
+    if (fallbackHash && adminEmail && email === adminEmail) {
       const isMatch = await bcrypt.compare(password, fallbackHash);
       if (!isMatch) {
         return { error: 'Invalid credentials' };
@@ -53,7 +53,8 @@ export async function loginAdmin(formData: FormData) {
     .setExpirationTime('24h')
     .sign(secret);
 
-  cookies().set('admin_session', token, {
+  const cookieStore = await cookies()
+  cookieStore.set('admin_session', token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
@@ -64,6 +65,7 @@ export async function loginAdmin(formData: FormData) {
 }
 
 export async function logoutAdmin() {
-  cookies().delete('admin_session')
+  const cookieStore = await cookies()
+  cookieStore.delete('admin_session')
   return { success: true }
 }

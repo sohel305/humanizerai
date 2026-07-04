@@ -5,10 +5,13 @@ import { cookies } from 'next/headers'
 import { jwtVerify } from 'jose'
 
 async function checkAdminAuth() {
-  const adminSession = cookies().get('admin_session')?.value
+  const cookieStore = await cookies()
+  const adminSession = cookieStore.get('admin_session')?.value
   if (!adminSession) return false
   try {
-    const secret = new TextEncoder().encode(process.env.JWT_SECRET || 'fallback_secret')
+    const jwtSecretKey = process.env.JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!jwtSecretKey) return false;
+    const secret = new TextEncoder().encode(jwtSecretKey);
     await jwtVerify(adminSession, secret)
     return true
   } catch {
