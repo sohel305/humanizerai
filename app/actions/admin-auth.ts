@@ -22,29 +22,36 @@ export async function loginAdmin(formData: FormData) {
     .single()
 
   if (error || !user) {
-    // Check fallback hardcoded
-    if (email === 'sohelbanadar420@gmail.com') {
-      const isMatch = await bcrypt.compare(password, '$2a$12$K8M9z6Xl02sW2S3hK.vJ.OJ03x4K0qg8XbWw4Y9HhQ8R8q0R0R0R') // You would put the real hash here, or just compare plaintext if no DB row yet
-      // For simplicity if DB fails, check literal password. The DB seeding handles the actual hash.
-      if (password !== '@Sohel786') {
-         return { error: 'Invalid credentials' }
+    // Fallback to environment variable configuration if DB lookup fails or before DB seeding.
+    // Never hardcode security-relevant constants or hashes in source code.
+    const fallbackHash = process.env.ADMIN_PASSWORD_HASH;
+    const adminEmail = process.env.ADMIN_EMAIL || 'sohelbanadar420@gmail.com';
+    
+    if (fallbackHash && email === adminEmail) {
+      const isMatch = await bcrypt.compare(password, fallbackHash);
+      if (!isMatch) {
+        return { error: 'Invalid credentials' };
       }
     } else {
-      return { error: 'Invalid credentials' }
+      return { error: 'Invalid credentials' };
     }
   } else {
-    const isMatch = await bcrypt.compare(password, user.password_hash)
+    const isMatch = await bcrypt.compare(password, user.password_hash);
     if (!isMatch) {
-      return { error: 'Invalid credentials' }
+      return { error: 'Invalid credentials' };
     }
   }
 
   // Create JWT
-  const secret = new TextEncoder().encode(process.env.JWT_SECRET || 'fallback_secret')
+  const jwtSecretKey = process.env.JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!jwtSecretKey) {
+    return { error: 'Server authentication misconfigured' };
+  }
+  const secret = new TextEncoder().encode(jwtSecretKey);
   const token = await new SignJWT({ email })
     .setProtectedHeader({ alg: 'HS256' })
     .setExpirationTime('24h')
-    .sign(secret)
+    .sign(secret);
 
   cookies().set('admin_session', token, {
     httpOnly: true,
