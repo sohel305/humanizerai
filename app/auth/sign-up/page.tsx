@@ -46,6 +46,11 @@ export default function Page() {
         },
       })
       if (error) throw error
+      fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      }).catch((e) => console.error('Welcome email error:', e))
       router.push('/auth/sign-up-success')
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : 'An error occurred')

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import * as Sentry from "@sentry/nextjs";
 import crypto from 'crypto'
 import { createClient } from '@/lib/supabase/server'
+import { sendPlanPurchaseEmail } from '@/app/lib/email'
 
 export async function POST(request: NextRequest) {
   try {
@@ -61,6 +62,11 @@ export async function POST(request: NextRequest) {
     if (updateError) {
       console.error('Failed to update profile:', updateError);
       return NextResponse.json({ error: 'Database update failed' }, { status: 500 });
+    }
+
+    if (user.email) {
+      const amountStr = tier === 'pro' ? '₹299' : '₹799';
+      await sendPlanPurchaseEmail(user.email, tier.toUpperCase(), amountStr);
     }
 
     return NextResponse.json({ success: true })
