@@ -1,13 +1,18 @@
 const http = require('http');
+const https = require('https');
 
 const data = JSON.stringify({
   text: "Hello, this is a robotic sounding text that needs to be humanized. It is very formal and lacks any personality or emotion.",
   mode: "humanize"
 });
 
+const hostname = process.env.TEST_HOST || 'localhost';
+const port = process.env.TEST_PORT || (hostname === 'localhost' ? 3000 : 443);
+const useHttps = port === 443 || process.env.USE_HTTPS === 'true' || (hostname !== 'localhost' && hostname !== '127.0.0.1');
+
 const options = {
-  hostname: 'localhost',
-  port: 3000,
+  hostname: hostname,
+  port: port,
   path: '/api/humanize',
   method: 'POST',
   headers: {
@@ -17,9 +22,11 @@ const options = {
 };
 
 const startTime = Date.now();
-console.log("Sending request to /api/humanize...");
+console.log(`Sending request to ${useHttps ? 'https' : 'http'}://${hostname}:${port}/api/humanize...`);
 
-const req = http.request(options, (res) => {
+// Select appropriate transport protocol (prefer HTTPS for secure communication)
+const transport = useHttps ? https : http;
+const req = transport.request(options, (res) => {
   console.log(`STATUS: ${res.statusCode}`);
   const ttfb = Date.now() - startTime;
   console.log(`Time to First Byte: ${ttfb}ms`);
