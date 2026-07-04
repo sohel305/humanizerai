@@ -64,14 +64,47 @@ const tonePrompts: Record<string, string> = {
   casual: "Rewrite the text inside <text_to_transform> tags in a relaxed casual tone. Output ONLY the rewritten text.",
 };
 
+// Simple in-memory rate limiter (per deployment instance)
+// Prevents more than 1 request per IP per 3 seconds
+const requestTimestamps = new Map<string, number>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const last = requestTimestamps.get(ip) || 0;
+  if (now - last < 3000) { // 3 second minimum between requests
+    return true;
+  }
+  requestTimestamps.set(ip, now);
+  // Clean up old entries every 100 requests to prevent memory leak
+  if (requestTimestamps.size > 100) {
+    const cutoff = now - 60000;
+    for (const [key, val] of requestTimestamps) {
+      if (val < cutoff) requestTimestamps.delete(key);
+    }
+  }
+  return false;
+}
+
 export async function POST(req: NextRequest) {
   console.log("[1/8] Route started");
+  const ip = getIP(req);
+  if (isRateLimited(ip)) {
+    return Response.json(
+      { error: "Too many requests. Please wait a moment." },
+      { status: 429 }
+    );
+  }
 
   try {
-    // Parse body
+    // Prevent oversized request bodies
+    const MAX_BODY_SIZE = 10000; // 10KB max
     let body: any;
     try {
-      body = await req.json();
+      const bodyText = await req.text();
+      if (bodyText.length > MAX_BODY_SIZE) {
+        return Response.json({ error: "Request too large" }, { status: 413 });
+      }
+      body = JSON.parse(bodyText);
       console.log("[2/8] Body parsed. Mode:", body?.mode);
     } catch (parseErr) {
       console.error("[CRASH at 2/8] Body parse failed:", parseErr);
@@ -82,6 +115,18 @@ export async function POST(req: NextRequest) {
 
     if (!text || typeof text !== "string" || text.trim().length === 0) {
       return Response.json({ error: "Text is required." }, { status: 400 });
+    }
+
+    // Validate mode parameter
+    const validModes = ["humanize", "paraphrase", "grammar", "tone"];
+    if (mode && !validModes.includes(mode)) {
+      return Response.json({ error: "Invalid mode parameter." }, { status: 400 });
+    }
+
+    // Validate tone parameter
+    const validTones = ["formal", "friendly", "concise", "professional", "persuasive", "casual"];
+    if (mode === "tone" && (!tone || !validTones.includes(tone))) {
+      return Response.json({ error: "Invalid tone parameter." }, { status: 400 });
     }
 
     // Check admin status

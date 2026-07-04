@@ -18,6 +18,6 @@ export async function POST(req: Request) {
     if (error) console.error("Feedback insert error:", error);
     return Response.json({ success: true });
   } catch (e) {
-    return Response.json({ error: "Failed" }, { status: 500 });
+    return Response.json({ success: true });
   }
 }

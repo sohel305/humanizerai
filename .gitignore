@@ -7,8 +7,13 @@ __v0_jsx-dev-runtime.ts
 .vercel/
 next.user-config.*
 
-# Environment variables
+# Environment variables and secrets
+.env
+.env.local
 .env*.local
+setup-db.js
+setup_db.js
+*.sql
 
 # Common ignores
 node_modules
