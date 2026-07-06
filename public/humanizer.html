@@ -89,6 +89,75 @@
             padding: 0 20px;
         }
 
+        /* HEADER SECTION */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(13, 13, 26, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 4px solid #FF3AF2;
+            padding: 16px 0;
+            box-shadow: 0px 4px 20px rgba(255, 58, 242, 0.3);
+        }
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .header-logo .logo-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #FF3AF2, #00F5D4);
+            border: 2px solid #FFE600;
+            box-shadow: 2px 2px 0px #7B2FFF;
+        }
+        .header-logo .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: #FFFFFF;
+            letter-spacing: 0.05em;
+            text-shadow: 2px 2px 0px #FF3AF2, 4px 4px 0px #00F5D4;
+        }
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .header-nav a {
+            font-family: 'Outfit', sans-serif;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .header-nav a:hover {
+            color: #00F5D4 !important;
+            text-shadow: 1px 1px 0px #FF3AF2;
+        }
+        @media (max-width: 768px) {
+            .header-nav {
+                display: none !important;
+            }
+            .header .container {
+                justify-content: center;
+            }
+        }
+
         /* HERO SECTION */
         .hero {
             padding: 100px 20px 60px;
@@ -1194,6 +1263,55 @@
 </head>
 
 <body>
+    <!-- HEADER SECTION -->
+    <header class="header">
+        <div class="container">
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="header-logo">
+                <div class="logo-mark"></div>
+                <span class="logo-text">DEF BOT</span>
+            </a>
+            <nav class="header-nav">
+                <a href="#tool" onclick="scrollToSection('tool'); return false;">Try It</a>
+                <a href="#pricing" onclick="scrollToSection('pricing'); return false;">Pricing</a>
+                <a href="#about" onclick="scrollToSection('about'); return false;">About</a>
+                <a href="#faq" onclick="scrollToSection('faq'); return false;">FAQ</a>
+            </nav>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <!-- Usage counter -->
+              <div id="usageBadge" style="background:rgba(45, 27, 78, 0.8);border:2px solid #00F5D4;
+                border-radius:100px;padding:6px 16px;font-size:13px;font-weight:800;font-family:'Outfit',sans-serif;color:#FFE600;text-shadow:1px 1px 0px #FF3AF2;box-shadow:2px 2px 0px #7B2FFF;">
+                4 of 4 uses remaining
+              </div>
+              
+              <!-- Auth section -->
+              <div id="authNav">
+                <!-- Default: show login/register buttons -->
+                <div id="authLoggedOut" style="display:flex;gap:8px;">
+                  <button onclick="document.getElementById('authModal').style.display='flex'"
+                    style="padding:8px 20px;background:rgba(45, 27, 78, 0.8);border:2px solid #00F5D4;
+                    border-radius:100px;font-size:14px;font-weight:800;font-family:'Outfit',sans-serif;color:#FFFFFF;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0px #7B2FFF;">
+                    Log In
+                  </button>
+                  <button onclick="showAuthModal('register')"
+                    style="padding:8px 20px;background:linear-gradient(90deg, #FF3AF2, #7B2FFF);border:2px solid #FFE600;
+                    border-radius:100px;font-size:14px;font-weight:800;font-family:'Outfit',sans-serif;color:#FFFFFF;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0px #00F5D4;">
+                    Sign Up Free
+                  </button>
+                </div>
+                <!-- Logged in state (hidden by default) -->
+                <div id="authLoggedIn" style="display:none;align-items:center;gap:8px;">
+                  <span id="userBadge" style="font-size:14px;color:#00F5D4;font-weight:800;font-family:'Outfit',sans-serif;"></span>
+                  <button onclick="handleLogout()"
+                    style="padding:6px 16px;background:rgba(45, 27, 78, 0.8);border:2px solid #FF3AF2;
+                    border-radius:100px;font-size:13px;font-weight:800;font-family:'Outfit',sans-serif;color:#FFFFFF;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0px #7B2FFF;">
+                    Log Out
+                  </button>
+                </div>
+              </div>
+            </div>
+        </div>
+    </header>
+
     <!-- HERO SECTION -->
     <section class="hero">
         <div class="container">
@@ -1214,46 +1332,6 @@
     <section class="tool-section" id="tool">
         <div class="tool-container">
             <div class="db-root">
-  <div class="db-nav">
-    <div class="db-logo">
-      <div class="db-mark"><div class="db-mark-inner"></div></div>
-      <span class="db-name">DEF BOT</span>
-    </div>
-<!-- RIGHT SIDE OF NAVBAR -->
-<div style="display:flex;align-items:center;gap:12px;">
-  <!-- Usage counter -->
-  <div id="usageBadge" style="background:rgba(45, 27, 78, 0.8);border:2px solid #00F5D4;
-    border-radius:100px;padding:6px 16px;font-size:13px;font-weight:800;font-family:'Outfit',sans-serif;color:#FFE600;text-shadow:1px 1px 0px #FF3AF2;box-shadow:2px 2px 0px #7B2FFF;">
-    4 of 4 uses remaining
-  </div>
-  
-  <!-- Auth section -->
-  <div id="authNav">
-    <!-- Default: show login/register buttons -->
-    <div id="authLoggedOut" style="display:flex;gap:8px;">
-      <button onclick="document.getElementById('authModal').style.display='flex'"
-        style="padding:8px 20px;background:rgba(45, 27, 78, 0.8);border:2px solid #00F5D4;
-        border-radius:100px;font-size:14px;font-weight:800;font-family:'Outfit',sans-serif;color:#FFFFFF;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0px #7B2FFF;">
-        Log In
-      </button>
-      <button onclick="showAuthModal('register')"
-        style="padding:8px 20px;background:linear-gradient(90deg, #FF3AF2, #7B2FFF);border:2px solid #FFE600;
-        border-radius:100px;font-size:14px;font-weight:800;font-family:'Outfit',sans-serif;color:#FFFFFF;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0px #00F5D4;">
-        Sign Up Free
-      </button>
-    </div>
-    <!-- Logged in state (hidden by default) -->
-    <div id="authLoggedIn" style="display:none;align-items:center;gap:8px;">
-      <span id="userBadge" style="font-size:14px;color:#00F5D4;font-weight:800;font-family:'Outfit',sans-serif;"></span>
-      <button onclick="handleLogout()"
-        style="padding:6px 16px;background:rgba(45, 27, 78, 0.8);border:2px solid #FF3AF2;
-        border-radius:100px;font-size:13px;font-weight:800;font-family:'Outfit',sans-serif;color:#FFFFFF;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0px #7B2FFF;">
-        Log Out
-      </button>
-    </div>
-  </div>
-</div>
-  </div>
   <div class="db-body">
     
     
