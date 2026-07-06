@@ -19,55 +19,43 @@ export default function UsageCard({
   remainingWords,
   usagePercentage,
 }: UsageCardProps) {
-  const tierColors = {
-    free: 'bg-blue-50 border-blue-200',
-    pro: 'bg-purple-50 border-purple-200',
-    business: 'bg-emerald-50 border-emerald-200',
-    enterprise: 'bg-amber-50 border-amber-200',
-  }
-
-  const tierBadgeColors = {
-    free: 'bg-blue-100 text-blue-800',
-    pro: 'bg-purple-100 text-purple-800',
-    business: 'bg-emerald-100 text-emerald-800',
-    enterprise: 'bg-amber-100 text-amber-800',
-  }
-
   return (
-    <Card className={`p-6 border ${tierColors[tier as keyof typeof tierColors] || tierColors.free}`}>
-      <div className="flex justify-between items-start mb-6">
-        <div className="flex items-center gap-3">
-          <Zap className="w-6 h-6 text-blue-600" />
+    <Card variant="dopamine" className="p-8 border-4 border-neon-cyan bg-void/90 shadow-stacked-neon-yellow">
+      <div className="flex justify-between items-start mb-6 flex-wrap gap-4">
+        <div className="flex items-center gap-4">
+          <div className="p-3 bg-neon-purple rounded-2xl border-2 border-neon-yellow shadow-[3px_3px_0px_#FF3AF2]">
+            <Zap className="w-8 h-8 text-neon-yellow fill-neon-yellow animate-pulse" />
+          </div>
           <div>
-            <h3 className="text-lg font-semibold text-foreground">Usage</h3>
-            <p className="text-sm text-muted-foreground">
+            <h3 className="text-2xl font-black font-outfit uppercase text-white drop-shadow-[2px_2px_0px_#FF3AF2]">
+              Usage Status ⚡
+            </h3>
+            <p className="text-base font-bold text-neon-cyan font-outfit">
               {wordsUsed.toLocaleString()} / {wordsLimit === Infinity ? 'Unlimited' : wordsLimit.toLocaleString()} {tier === 'free' ? 'uses' : 'words'}
             </p>
           </div>
         </div>
-        <span
-          className={`px-3 py-1 rounded-full text-sm font-semibold capitalize ${tierBadgeColors[tier as keyof typeof tierBadgeColors] || tierBadgeColors.free}`}
-        >
-          {tier} Plan
+        <span className="bg-neon-pink text-void font-bangers text-lg px-4 py-1 border-2 border-neon-yellow shadow-[3px_3px_0px_#00F5D4] uppercase tracking-wider">
+          {tier} Plan 🔥
         </span>
       </div>
 
-      <div className="space-y-3">
-        <div>
-          <Progress value={Math.min(usagePercentage, 100)} className="h-2" />
+      <div className="space-y-4">
+        <div className="p-1 bg-void border-2 border-neon-purple rounded-full">
+          <Progress value={Math.min(usagePercentage, 100)} className="h-4 bg-transparent rounded-full [&>div]:bg-gradient-to-r [&>div]:from-[#FF3AF2] [&>div]:via-[#7B2FFF] [&>div]:to-[#00F5D4]" />
         </div>
-        <div className="flex justify-between text-sm">
-          <span className="text-muted-foreground">Used: {usagePercentage.toFixed(1)}%</span>
-          <span className="text-muted-foreground font-medium">
+        <div className="flex justify-between text-base font-bold font-outfit text-white">
+          <span className="text-neon-purple uppercase">Used: {usagePercentage.toFixed(1)}%</span>
+          <span className="text-neon-yellow uppercase drop-shadow-[1px_1px_0px_#FF3AF2]">
             {remainingWords.toLocaleString()} remaining
           </span>
         </div>
       </div>
 
       {usagePercentage >= 90 && (
-        <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
-          <p className="text-sm text-amber-800">
-            You&apos;re running low on {tier === 'free' ? 'uses' : 'words'}. Consider joining the waitlist to upgrade.
+        <div className="mt-6 p-4 bg-void border-2 border-neon-orange rounded-2xl shadow-[4px_4px_0px_#FF6B35]">
+          <p className="text-base text-neon-orange font-bold font-outfit uppercase tracking-wide flex items-center gap-2">
+            ⚠️ You&apos;re running low on {tier === 'free' ? 'uses' : 'words'}! Upgrade now to keep humanizing without limits!
           </p>
         </div>
       )}

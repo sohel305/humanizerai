@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import { Outfit, DM_Sans, Bangers } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-heading", weight: ["700", "800", "900"] });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", weight: ["400", "500", "700"] });
+const bangers = Bangers({ subsets: ["latin"], variable: "--font-display", weight: ["400"] });
 
 export const metadata: Metadata = {
   title: 'DEF BOT - AI Writing Assistant for Content Creators',
@@ -40,8 +42,8 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: '#0D0D1A' },
+    { media: '(prefers-color-scheme: dark)', color: '#0D0D1A' },
   ],
 }
 
@@ -51,11 +53,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`${plusJakartaSans.variable} font-sans antialiased`}>
-        {children}
+    <html lang="en" className="dark">
+      <body className={`${dmSans.variable} ${outfit.variable} ${bangers.variable} font-sans antialiased bg-[#0D0D1A] text-white min-h-screen relative overflow-x-hidden`}>
+        {/* Global Maximalism Background Pattern Layers */}
+        <div className="fixed inset-0 pattern-dots pointer-events-none z-0 opacity-15" aria-hidden="true" />
+        <div className="fixed inset-0 pattern-stripes pointer-events-none z-0 opacity-10" aria-hidden="true" />
+        <div className="relative z-10">
+          {children}
+        </div>
         <Analytics />
       </body>
     </html>
   )
 }
+

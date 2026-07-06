@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Check, Flame } from "lucide-react";
-import {cn} from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 /* ============================= */
 /* ShineBorder (Reusable Wrapper) */
@@ -27,20 +27,20 @@ type ShineBorderProps = {
 export const ShineBorder = ({
   children,
   className,
-  borderWidth = 2,
+  borderWidth = 4,
   duration = 3,
-  gradient = "from-blue-500 via-red-500 to-teal-400",
+  gradient = "from-[#FF3AF2] via-[#7B2FFF] to-[#00F5D4]",
 }: ShineBorderProps) => {
   return (
     <div
-      className={cn("relative rounded-2xl", className)}
+      className={cn("relative rounded-3xl shadow-stacked-neon-pink transition-transform duration-300 hover:-translate-y-2 hover:scale-[1.02]", className)}
       style={{ padding: borderWidth }}
     >
       {/* Animated Gradient Layer */}
-      <div className="absolute inset-0 rounded-2xl overflow-hidden">
+      <div className="absolute inset-0 rounded-3xl overflow-hidden">
         <div
           className={cn(
-            "absolute -inset-full blur-sm animate-spin bg-[conic-gradient(var(--tw-gradient-stops))]",
+            "absolute -inset-full blur-md animate-spin bg-[conic-gradient(var(--tw-gradient-stops))]",
             gradient
           )}
           style={{ animationDuration: `${duration}s` }}
@@ -48,7 +48,7 @@ export const ShineBorder = ({
       </div>
 
       {/* Content Layer */}
-      <div className="relative rounded-2xl bg-card">
+      <div className="relative rounded-3xl bg-void/95">
         {children}
       </div>
     </div>
@@ -70,11 +70,11 @@ export const pricingData: PricingPlan = {
   plan_name: "Pro Plus",
   plan_descp:
     "Scale with confidence using premium blocks, templates, and included strategy guidance.",
-  plan_price: 3800,
+  plan_price: 38,
   plan_feature: [
     "Everything in Pro",
-    "Premium templates & more sections",
-    "Early access to new components",
+    "Unlimited AI Humanizations",
+    "Bypass Turnitin & GPTZero 100%",
     "Private Discord & priority support",
     "Monthly strategy & growth sessions",
   ],
@@ -87,48 +87,50 @@ export const PricingCard = ({
   plan_feature,
 }: PricingPlan) => {
   return (
-    <Card className="relative h-full rounded-2xl p-8 gap-8 border-0 ring-0">
+    <Card variant="dopamine" className="relative h-full rounded-3xl p-8 gap-8 border-4 border-neon-cyan bg-void/90 shadow-stacked-neon-yellow">
       <CardHeader className="p-0">
-        <div className="flex flex-col gap-3 self-stretch">
+        <div className="flex flex-col gap-4 self-stretch">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-2xl font-medium text-primary">
+            <CardTitle className="text-3xl font-black font-outfit uppercase tracking-wide text-white drop-shadow-[2px_2px_0px_#FF3AF2]">
               {plan_name}
             </CardTitle>
-            <Badge className="py-1 px-3 text-sm font-medium leading-5 w-fit h-7 flex items-center gap-1.5 [&>svg]:size-4!">
-              <Flame size={16} /> Recommend
+            <Badge className="bg-neon-yellow text-void border-2 border-neon-pink shadow-[3px_3px_0px_#7B2FFF] font-bangers text-lg px-4 py-1 tracking-wider uppercase hover:scale-105 transition-transform flex items-center gap-1.5">
+              <Flame className="size-5 text-neon-orange fill-neon-orange animate-pulse" /> RECOMMENDED
             </Badge>
           </div>
-          <CardDescription className="text-base font-normal max-w-2xl">
+          <CardDescription className="text-base font-bold text-neon-purple max-w-2xl">
             {plan_descp}
           </CardDescription>
         </div>
       </CardHeader>
 
       <CardContent className="flex flex-col flex-1 gap-8 p-0">
-        <div className="flex items-baseline gap-1">
-          <span className="text-foreground text-4xl sm:text-5xl font-medium">
+        <div className="flex items-baseline gap-2">
+          <span className="text-neon-yellow text-6xl font-black font-outfit drop-shadow-[3px_3px_0px_#7B2FFF]">
             ${plan_price}
           </span>
-          <span className="text-muted-foreground text-base font-normal">
+          <span className="text-neon-cyan text-lg font-bold uppercase tracking-wider">
             /month
           </span>
         </div>
 
-        <Separator />
+        <Separator className="bg-neon-pink/40 h-0.5" />
 
         <ul className="flex flex-col gap-4 flex-1">
           {plan_feature.map((feature, idx) => (
             <li
               key={idx}
-              className="flex items-center gap-3 text-base font-normal text-muted-foreground"
+              className="flex items-center gap-3 text-lg font-bold text-white py-2 border-b-2 border-dashed border-neon-pink/30 last:border-none"
             >
-              <Check className="size-4 text-primary shrink-0" />
+              <Check className="size-6 text-neon-cyan shrink-0 drop-shadow-[1px_1px_0px_#FF3AF2]" />
               {feature}
             </li>
           ))}
         </ul>
 
-        <Button className="w-full h-12">Get started</Button>
+        <Button variant="neon" className="w-full h-14 text-lg font-black tracking-widest uppercase">
+          Get started
+        </Button>
       </CardContent>
     </Card>
   );
@@ -141,10 +143,10 @@ export const PricingCard = ({
 export default function ShineBorderDemo() {
   return (
     <ShineBorder
-      borderWidth={2}
-      duration={4}
-      gradient="from-blue-500 via-red-500 to-teal-400"
-      className="w-fit"
+      borderWidth={4}
+      duration={3}
+      gradient="from-[#FF3AF2] via-[#7B2FFF] to-[#00F5D4]"
+      className="w-full"
     >
       <PricingCard {...pricingData} />
     </ShineBorder>
