@@ -56,10 +56,16 @@ export default function SignUpPage() {
       }
       
       // Auto-login instantly since account is confirmed via API
-      const { error: loginErr } = await supabase.auth.signInWithPassword({ email, password })
+      const { data: loginData, error: loginErr } = await supabase.auth.signInWithPassword({ email, password })
       if (loginErr) {
         console.warn('Auto-login notice:', loginErr.message)
+      } else if (loginData?.session) {
+        localStorage.setItem(
+          'sb-xdrnhkgklnyrtxwklzse-auth-token',
+          JSON.stringify(loginData.session)
+        )
       }
+      
       window.location.assign('/humanizer.html')
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : 'An error occurred')

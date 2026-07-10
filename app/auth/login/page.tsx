@@ -38,11 +38,19 @@ export default function LoginPage() {
     setError(null)
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
       if (error) throw error
+
+      if (data.session) {
+        localStorage.setItem(
+          'sb-xdrnhkgklnyrtxwklzse-auth-token',
+          JSON.stringify(data.session)
+        )
+      }
+
       window.location.assign('/humanizer.html')
     } catch (error: unknown) {
       let msg = error instanceof Error ? error.message : 'An error occurred'
