@@ -2,7 +2,23 @@ import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/' },
+    rules: [
+      {
+        userAgent: '*',
+        allow: ['/', '/humanizer.html', '/detector', '/pricing', '/auth/*'],
+        disallow: ['/api/', '/admin/', '/dashboard/*'],
+      },
+      {
+        userAgent: 'Googlebot',
+        allow: '/',
+        disallow: ['/api/', '/admin/', '/dashboard/*'],
+      },
+      {
+        userAgent: 'Bingbot',
+        allow: '/',
+        disallow: ['/api/', '/admin/', '/dashboard/*'],
+      },
+    ],
     sitemap: 'https://humanizerai.vercel.app/sitemap.xml',
   }
 }
