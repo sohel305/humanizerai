@@ -259,7 +259,7 @@ export async function POST(req: NextRequest) {
     const callProvider = async (provider: "nvidia" | "gemini") => {
       if (provider === "nvidia") {
         return await client.chat.completions.create({
-          model: "deepseek-ai/deepseek-v3.1-terminus",
+          model: "deepseek-ai/deepseek-v3",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
