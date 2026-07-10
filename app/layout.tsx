@@ -1,20 +1,24 @@
 import type { Metadata, Viewport } from 'next'
-import { Outfit, DM_Sans, Bangers } from 'next/font/google'
+import { Space_Grotesk, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-heading", weight: ["700", "800", "900"] });
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", weight: ["400", "500", "700"] });
-const bangers = Bangers({ subsets: ["latin"], variable: "--font-display", weight: ["400"] });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-heading", weight: ["500", "600", "700"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", weight: ["400", "500"] });
 
 export const metadata: Metadata = {
-  title: 'DEF BOT - AI Writing Assistant for Content Creators',
-  description: 'DEF BOT-generated content, paraphrase text, fix grammar, and optimize copy with our advanced AI writing tools. Free tier includes 900 words/month.',
-  keywords: 'AI writing assistant, humanize content, paraphrase tool, grammar checker, content optimization',
-  generator: 'v0.app',
+  title: 'DEF BOT — Make AI Text Sound Human',
+  description: 'Free AI text humanizer. Bypass GPTZero, Turnitin, Originality.ai instantly. 4 free uses every 30 hours, no account needed. Powered by NVIDIA DeepSeek.',
+  keywords: 'AI text humanizer, bypass GPTZero, bypass Turnitin, free AI humanizer, AI detection remover, make AI text sound human',
+  metadataBase: new URL('https://humanizerai.vercel.app'),
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'DEF BOT - AI Writing Assistant',
-    description: 'Transform your writing with advanced AI tools. Humanize content, improve clarity, and optimize for engagement.',
+    title: 'DEF BOT — Make AI Text Sound Human',
+    description: 'Bypass GPTZero and Turnitin free. No login. 270 words per use. 4 uses every 30 hours.',
+    url: 'https://humanizerai.vercel.app',
+    siteName: 'DEF BOT',
     type: 'website',
   },
   icons: {
@@ -42,8 +46,8 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#0D0D1A' },
-    { media: '(prefers-color-scheme: dark)', color: '#0D0D1A' },
+    { media: '(prefers-color-scheme: light)', color: '#0B0F1A' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B0F1A' },
   ],
 }
 
@@ -54,10 +58,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${dmSans.variable} ${outfit.variable} ${bangers.variable} font-sans antialiased bg-[#0D0D1A] text-white min-h-screen relative overflow-x-hidden`}>
-        {/* Global Maximalism Background Pattern Layers */}
-        <div className="fixed inset-0 pattern-dots pointer-events-none z-0 opacity-15" aria-hidden="true" />
-        <div className="fixed inset-0 pattern-stripes pointer-events-none z-0 opacity-10" aria-hidden="true" />
+      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased bg-[#0B0F1A] text-[#F1EFE8] min-h-screen relative overflow-x-hidden`}>
+        {/* Global Dark Kinetic Neo-Brutal Dot Grid Pattern */}
+        <div 
+          className="fixed inset-0 pointer-events-none z-0 opacity-[0.06]" 
+          style={{
+            backgroundImage: 'radial-gradient(circle, #7F77DD 1px, transparent 1px)',
+            backgroundSize: '28px 28px'
+          }}
+          aria-hidden="true" 
+        />
         <div className="relative z-10">
           {children}
         </div>
@@ -66,4 +76,3 @@ export default function RootLayout({
     </html>
   )
 }
-
