@@ -218,7 +218,7 @@ export async function POST(req: NextRequest) {
     const callProvider = async (provider: "nvidia" | "gemini") => {
       if (provider === "nvidia") {
         return await client.chat.completions.create({
-          model: "deepseek-ai/deepseek-v4-flash",
+          model: "deepseek-ai/deepseek-v3.1-terminus",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
@@ -229,17 +229,32 @@ export async function POST(req: NextRequest) {
           stream: true,
         });
       } else {
-        return await geminiClient.chat.completions.create({
-          model: "gemini-2.5-flash",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
-          ],
-          temperature: 0.7,
-          top_p: 0.9,
-          max_tokens: 1024,
-          stream: true,
-        });
+        // If Gemini key is available use gemini-2.0-flash, otherwise use meta/llama-3.3-70b-instruct fallback on NVIDIA
+        if (process.env.GEMINI_API_KEY) {
+          return await geminiClient.chat.completions.create({
+            model: "gemini-2.0-flash",
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
+            ],
+            temperature: 0.7,
+            top_p: 0.9,
+            max_tokens: 1024,
+            stream: true,
+          });
+        } else {
+          return await client.chat.completions.create({
+            model: "meta/llama-3.3-70b-instruct",
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: `<text_to_transform>${text}</text_to_transform>` },
+            ],
+            temperature: 0.7,
+            top_p: 0.9,
+            max_tokens: 1024,
+            stream: true,
+          });
+        }
       }
     };
 
