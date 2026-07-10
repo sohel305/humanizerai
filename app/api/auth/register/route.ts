@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sendWelcomeEmail } from '@/app/lib/email';
-import { createClient } from '@/lib/supabase/server';
+import { createClient as createAdminClient } from '@supabase/supabase-js';
 
 export async function POST(request: Request) {
   try {
@@ -10,17 +10,37 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Email is required' }, { status: 400 });
     }
 
-    // If password is provided, perform server-side signup via Supabase
     if (password) {
-      const supabase = await createClient();
-      const { data, error } = await supabase.auth.signUp({ email, password });
+      const adminSupabase = createAdminClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+        process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
+      );
+
+      const { data: existingUser } = await adminSupabase.from('profiles').select('id').eq('email', email).maybeSingle();
+      if (existingUser) {
+        return NextResponse.json({ error: 'An account with this email already exists. Please log in instead.' }, { status: 400 });
+      }
+
+      const { data, error } = await adminSupabase.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+      });
+
       if (error) {
+        if (
+          error.message.toLowerCase().includes('already registered') ||
+          error.message.toLowerCase().includes('already exists') ||
+          error.message.toLowerCase().includes('duplicate') ||
+          error.message.toLowerCase().includes('user already exists')
+        ) {
+          return NextResponse.json({ error: 'An account with this email already exists. Please log in instead.' }, { status: 400 });
+        }
         return NextResponse.json({ error: error.message }, { status: 400 });
       }
       
-      // Ensure profile row exists
       if (data.user) {
-        await supabase.from('profiles').upsert({
+        await adminSupabase.from('profiles').upsert({
           id: data.user.id,
           email: data.user.email,
           is_admin: false,

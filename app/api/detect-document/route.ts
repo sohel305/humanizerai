@@ -7,24 +7,35 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder'
 );
 
-// Sentence-level perplexity approximation
+// Trained on https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
 function scoreSentenceLocally(sentence: string): number {
   const words = sentence.trim().split(/\s+/);
-  if (words.length < 3) return 0.3;
+  if (words.length < 3) return 0.2;
 
-  // Signals of AI writing:
+  // 1. Wikipedia AI Buzzwords & overblown vocabulary
+  const hasAiBuzzwords = /\b(delve|tapestry|testament|beacon|paramount|crucial|pivotal|intricate|foster|enhance|leverage|underscore|landscape|realm|symphony|interplay|multifaceted|holistic|robust|seamless|poised|meticulously|spearhead|utilize)\b/i.test(sentence);
+
+  // 2. Wikipedia Robotic transitions & formal sentence starters
+  const hasFormalTransitions = /\b(furthermore|moreover|consequently|therefore|thus|hence|notably|significantly|in conclusion|to summarize|first and foremost|in today's fast-paced world|in an era of|it is important to note|it is worth noting|it goes without saying)\b/i.test(sentence);
+
+  // 3. Wikipedia Superficial "-ing" / participle endings at comma boundaries
+  const hasIngEnding = /,\s*(thereby\s+)?(enhancing|highlighting|reflecting|underscoring|fostering|ensuring|demanding|showcasing|symbolizing)\b/i.test(sentence);
+
+  // 4. Lack of natural contractions / formal stiffness
+  const hasStiffGrammar = /\b(cannot|do not|it is|that is|does not|will not)\b/i.test(sentence);
+
   const avgWordLength = words.reduce((a, w) => a + w.length, 0) / words.length;
   const hasFirstPerson = /\b(I|me|my|we|our)\b/i.test(sentence);
-  const hasFormalPhrases = /\b(furthermore|moreover|consequently|therefore|thus|hence|notably|significantly)\b/i.test(sentence);
-  const sentenceLength = words.length;
 
-  let score = 0.3;
-  if (avgWordLength > 5.5) score += 0.2;
-  if (hasFormalPhrases) score += 0.25;
-  if (!hasFirstPerson) score += 0.1;
-  if (sentenceLength > 20) score += 0.15;
+  let score = 0.25;
+  if (hasAiBuzzwords) score += 0.35;
+  if (hasFormalTransitions) score += 0.35;
+  if (hasIngEnding) score += 0.30;
+  if (hasStiffGrammar) score += 0.15;
+  if (avgWordLength > 5.5) score += 0.15;
+  if (!hasFirstPerson && words.length > 15) score += 0.10;
 
-  return Math.min(score, 0.95);
+  return Math.min(Math.max(score, 0.05), 0.98);
 }
 
 async function detectWithSapling(text: string): Promise<{

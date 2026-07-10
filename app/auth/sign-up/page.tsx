@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import Link from 'next/link'
+import ToolsDropdown from '@/components/nav/tools-dropdown'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
 
@@ -44,22 +45,22 @@ export default function SignUpPage() {
     }
 
     try {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo:
-            process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ||
-            `${window.location.origin}/protected`,
-        },
-      })
-      if (error) throw error
-      fetch('/api/auth/register', {
+      const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      }).catch((e) => console.error('Welcome email error:', e))
-      router.push('/auth/sign-up-success')
+        body: JSON.stringify({ email, password }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        throw new Error(data.error || 'Registration failed')
+      }
+      
+      // Auto-login instantly since account is confirmed via API
+      const { error: loginErr } = await supabase.auth.signInWithPassword({ email, password })
+      if (loginErr) {
+        console.warn('Auto-login notice:', loginErr.message)
+      }
+      window.location.assign('/humanizer.html')
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : 'An error occurred')
     } finally {
@@ -81,7 +82,7 @@ export default function SignUpPage() {
 
           <div className="hidden md:flex items-center gap-8 font-medium text-sm text-[#888780]">
             <Link href="/" className="hover:text-[#F1EFE8] transition-colors">Home</Link>
-            <Link href="/humanizer.html" className="hover:text-[#F1EFE8] transition-colors">Tool</Link>
+            <ToolsDropdown />
             <Link href="/#features" className="hover:text-[#F1EFE8] transition-colors">Blog</Link>
             <Link href="/#compare" className="hover:text-[#F1EFE8] transition-colors">Compare</Link>
             <Link href="/#detector" className="hover:text-[#F1EFE8] transition-colors">Detector</Link>

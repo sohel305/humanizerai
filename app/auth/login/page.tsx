@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import Link from 'next/link'
+import ToolsDropdown from '@/components/nav/tools-dropdown'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
 
@@ -42,9 +43,13 @@ export default function LoginPage() {
         password,
       })
       if (error) throw error
-      router.push('/protected')
+      window.location.assign('/humanizer.html')
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : 'An error occurred')
+      let msg = error instanceof Error ? error.message : 'An error occurred'
+      if (msg.toLowerCase().includes('credential') || msg.toLowerCase().includes('user not found') || msg.toLowerCase().includes('invalid')) {
+        msg = 'This account does not exist or credentials are not in the directory. Please check your details or click Sign Up below.'
+      }
+      setError(msg)
     } finally {
       setIsLoading(false)
     }
@@ -64,7 +69,7 @@ export default function LoginPage() {
 
           <div className="hidden md:flex items-center gap-8 font-medium text-sm text-[#888780]">
             <Link href="/" className="hover:text-[#F1EFE8] transition-colors">Home</Link>
-            <Link href="/humanizer.html" className="hover:text-[#F1EFE8] transition-colors">Tool</Link>
+            <ToolsDropdown />
             <Link href="/#features" className="hover:text-[#F1EFE8] transition-colors">Blog</Link>
             <Link href="/#compare" className="hover:text-[#F1EFE8] transition-colors">Compare</Link>
             <Link href="/#detector" className="hover:text-[#F1EFE8] transition-colors">Detector</Link>
@@ -158,7 +163,7 @@ export default function LoginPage() {
                 disabled={isLoading}
                 className="w-full h-13 py-3.5 bg-[#378ADD] text-white font-heading font-semibold text-base rounded-full hover:brightness-110 shadow-lg shadow-[#378ADD]/20 transition-all mt-2"
               >
-                {isLoading ? 'Logging in... ⚡' : 'Log In →'}
+                {isLoading ? 'Signing in... ⚡' : 'Sign In →'}
               </Button>
 
               <div className="mt-4 text-center text-sm font-sans text-[#888780]">

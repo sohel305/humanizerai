@@ -30,7 +30,7 @@ async function humanizeSentence(sentence: string): Promise<string> {
       messages: [
         {
           role: 'system',
-          content: 'You are a text transformation engine. Rewrite the text inside <text_to_transform> tags to sound completely natural and human-written. Vary sentence structure, use natural contractions, remove robotic patterns. Preserve meaning exactly. Output ONLY the rewritten text, nothing else.',
+          content: 'You are a text transformation engine. Rewrite the text inside <text_to_transform> tags to sound authentic, natural and human-written adhering to Wikipedia Signs of AI writing rules (eliminate buzzwords like delve, tapestry, testament, crucial, robust, seamless; remove stiff transitions like furthermore/moreover; remove -ing participle sentence endings; use natural contractions). Preserve meaning exactly. Output ONLY the rewritten text.',
         },
         {
           role: 'user',

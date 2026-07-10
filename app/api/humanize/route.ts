@@ -49,7 +49,13 @@ function getIP(req: NextRequest): string {
 }
 
 const systemPrompts: Record<string, string> = {
-  humanize: `You are a text transformation engine, not a conversational assistant. Rewrite the text inside <text_to_transform> tags to sound natural and human-written. Vary sentence lengths, use contractions, remove robotic patterns. Preserve meaning exactly. Output ONLY the rewritten text, nothing else.`,
+  humanize: `You are a text transformation engine, not a conversational assistant. Rewrite the text inside <text_to_transform> tags to sound natural, authentic, and human-written based on Wikipedia's Signs of AI Writing guidelines (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
+CRITICAL SCRUBBING RULES:
+1. Eliminate all AI buzzwords and overblown vocabulary: delve, tapestry, testament, beacon, paramount, crucial, pivotal, intricate, foster, enhance, leverage, underscore, landscape, realm, symphony, interplay, multifaceted, holistic, robust, seamless, poised, meticulously, spearhead, utilize. Replace with simple, everyday words.
+2. Remove robotic transition phrases & clichéd starters: Furthermore, Moreover, Consequently, In conclusion, To summarize, It is important to note that, First and foremost, In today's fast-paced world, It goes without saying. Use organic paragraph flow.
+3. Remove superficial "-ing" participle clauses tacked onto sentence ends (e.g., "...thereby enhancing...", "...highlighting its...").
+4. Use natural contractions (can't, won't, it's, doesn't, didn't) instead of stiff formal equivalents (cannot, will not, it is).
+5. Vary sentence structures and lengths dynamically. Preserve original meaning exactly. Output ONLY the rewritten text, nothing else.`,
   paraphrase: `You are a text transformation engine. Rewrite the text inside <text_to_transform> tags using different vocabulary and structure while keeping the exact meaning. Output ONLY the rewritten text, nothing else.`,
   grammar: `You are a text transformation engine. Fix all grammar, spelling, and punctuation in the text inside <text_to_transform> tags. Preserve the author's voice. Output ONLY the corrected text, nothing else.`,
   tone: `You are a text transformation engine. Rewrite the text inside <text_to_transform> tags in the requested tone. Output ONLY the rewritten text, nothing else.`,

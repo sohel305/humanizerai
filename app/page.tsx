@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import ToolsDropdown from '@/components/nav/tools-dropdown'
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -118,7 +119,7 @@ export default function LandingPage() {
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-8 font-medium text-sm text-[#888780]">
             <Link href="/" className="hover:text-[#F1EFE8] transition-colors">Home</Link>
-            <Link href="/humanizer.html" className="hover:text-[#F1EFE8] transition-colors">Tool</Link>
+            <ToolsDropdown />
             <a href="#features" className="hover:text-[#F1EFE8] transition-colors">Blog</a>
             <a href="#compare" className="hover:text-[#F1EFE8] transition-colors">Compare</a>
             <Link href="/detector" className="hover:text-[#00F5D4] transition-colors text-[#00F5D4]">Detector</Link>
@@ -154,7 +155,7 @@ export default function LandingPage() {
         {mobileMenuOpen && (
           <div className="md:hidden mt-4 pt-4 border-t border-[#2C2C2A] flex flex-col gap-4 px-2">
             <Link href="/" onClick={() => setMobileMenuOpen(false)} className="text-[#888780] hover:text-[#F1EFE8] font-medium py-1">Home</Link>
-            <Link href="/humanizer.html" onClick={() => setMobileMenuOpen(false)} className="text-[#888780] hover:text-[#F1EFE8] font-medium py-1">Tool</Link>
+            <ToolsDropdown />
             <a href="#features" onClick={() => setMobileMenuOpen(false)} className="text-[#888780] hover:text-[#F1EFE8] font-medium py-1">Blog</a>
             <a href="#compare" onClick={() => setMobileMenuOpen(false)} className="text-[#888780] hover:text-[#F1EFE8] font-medium py-1">Compare</a>
             <Link href="/detector" onClick={() => setMobileMenuOpen(false)} className="text-[#00F5D4] hover:text-[#F1EFE8] font-medium py-1">Detector</Link>

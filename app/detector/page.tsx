@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import ToolsDropdown from '@/components/nav/tools-dropdown';
 import { getDocumentPrice, countWords } from '@/lib/doc-pricing';
 
 interface ScoredSentence {
@@ -12,6 +13,9 @@ interface ScoredSentence {
 
 export default function DetectorPage() {
   const [state, setState] = useState<'idle' | 'detecting' | 'report' | 'paying' | 'humanizing' | 'done'>('idle');
+  const [detectorMode, setDetectorMode] = useState<'upload' | 'paste'>('upload');
+  const [pastedText, setPastedText] = useState<string>('');
+  const [isTextMode, setIsTextMode] = useState<boolean>(false);
   const [file, setFile] = useState<File | null>(null);
   const [wordCountEst, setWordCountEst] = useState<number>(0);
   const [errorMsg, setErrorMsg] = useState<string>('');
@@ -86,32 +90,78 @@ export default function DetectorPage() {
   };
 
   const startDetection = async () => {
-    if (!file) return;
-    setState('detecting');
-    setErrorMsg('');
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-      const res = await fetch('/api/detect-document', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Failed to detect document');
+    if (detectorMode === 'upload') {
+      if (!file) return;
+      setState('detecting');
+      setErrorMsg('');
+      setIsTextMode(false);
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        const res = await fetch('/api/detect-document', {
+          method: 'POST',
+          body: formData,
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Failed to detect document');
+        }
+        setOrderId(data.orderId);
+        setWordCount(data.wordCount);
+        setOverallScore(data.overallScore);
+        setAiSentenceCount(data.aiSentenceCount);
+        setMixedSentenceCount(data.mixedSentenceCount);
+        setTotalSentences(data.totalSentences);
+        setScoredSentences(data.scoredSentences);
+        setFullText(data.fullText || '');
+        setIsTextMode(false);
+        setState('report');
+      } catch (err: any) {
+        setErrorMsg(err.message || 'Error occurred during detection.');
+        setState('idle');
       }
-      setOrderId(data.orderId);
-      setWordCount(data.wordCount);
-      setOverallScore(data.overallScore);
-      setAiSentenceCount(data.aiSentenceCount);
-      setMixedSentenceCount(data.mixedSentenceCount);
-      setTotalSentences(data.totalSentences);
-      setScoredSentences(data.scoredSentences);
-      setFullText(data.fullText || '');
-      setState('report');
-    } catch (err: any) {
-      setErrorMsg(err.message || 'Error occurred during detection.');
-      setState('idle');
+    } else {
+      // TEXT PASTE MODE
+      const wordCountNum = pastedText.trim().split(/\s+/).filter(Boolean).length;
+      if (wordCountNum < 50) return;
+      setState('detecting');
+      setErrorMsg('');
+      setIsTextMode(true);
+      try {
+        const response = await fetch('/api/detect-text', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: pastedText }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || 'Failed to detect text');
+        }
+        setOrderId(data.orderId || 'text_paste');
+        setWordCount(data.wordCount);
+        setOverallScore(data.overallScore);
+        setAiSentenceCount(data.aiSentenceCount);
+        setMixedSentenceCount(data.mixedSentenceCount);
+        setTotalSentences(data.totalSentences);
+        setScoredSentences(data.scoredSentences);
+        setFullText(pastedText);
+        setIsTextMode(true);
+        setState('report');
+      } catch (err: any) {
+        setErrorMsg(err.message || 'Error occurred during text detection.');
+        setState('idle');
+      }
+    }
+  };
+
+  const handleDetect = startDetection;
+
+  const handleReportCta = async () => {
+    if (isTextMode) {
+      const encoded = encodeURIComponent(pastedText || fullText);
+      window.location.href = `/humanizer.html?prefill=${encoded}`;
+    } else {
+      handleCheckoutAndHumanize();
     }
   };
 
@@ -243,6 +293,7 @@ export default function DetectorPage() {
           </Link>
           <div className="flex items-center gap-6 text-sm font-semibold">
             <Link href="/" className="text-gray-300 hover:text-white transition-colors">Home</Link>
+            <ToolsDropdown />
             <Link href="/detector" className="text-[#00F5D4] transition-colors border-b-2 border-[#00F5D4] pb-1">Detector</Link>
             <Link href="/pricing" className="text-gray-300 hover:text-white transition-colors">Pricing</Link>
             <Link href="/humanizer.html" className="px-5 py-2.5 rounded-xl bg-[#7F77DD] hover:bg-[#6c64ca] text-white font-bold transition-all shadow-[0_0_20px_rgba(127,119,221,0.4)]">
@@ -266,49 +317,118 @@ export default function DetectorPage() {
             <h1 className="text-5xl md:text-6xl font-black tracking-tight mb-3 text-white font-['Space_Grotesk']">
               Is your text AI?
             </h1>
-            <p className="text-lg md:text-xl text-[#CECBF6] font-medium mb-10">
+            <p className="text-lg md:text-xl text-[#CECBF6] font-medium mb-8">
               find out before your prof does bestie 👀
             </p>
 
-            {/* Upload Dropzone */}
-            <label className="w-full border-2 border-dashed border-[#7F77DD] rounded-2xl p-12 flex flex-col items-center justify-center cursor-pointer bg-[#11162A]/60 hover:bg-[#1D2440]/60 transition-all group">
-              <input
-                type="file"
-                className="hidden"
-                accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
-                onChange={(e) => {
-                  if (e.target.files && e.target.files[0]) {
-                    handleFileSelect(e.target.files[0]);
-                  }
+            {/* Tab Container */}
+            <div style={{ display: 'flex', borderRadius: '10px', overflow: 'hidden', marginBottom: '20px', width: 'fit-content' }}>
+              <button
+                type="button"
+                onClick={() => setDetectorMode('upload')}
+                style={{
+                  padding: '10px 20px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                  background: detectorMode === 'upload' ? '#7F77DD' : '#11162A',
+                  color: detectorMode === 'upload' ? '#0B0F1A' : '#888780',
+                  fontWeight: detectorMode === 'upload' ? 600 : 500,
+                  border: detectorMode === 'upload' ? 'none' : '0.5px solid #2C2C2A',
                 }}
-              />
-              <div className="text-6xl mb-4 group-hover:scale-110 transition-transform">📄</div>
-              {file ? (
-                <div className="text-center">
-                  <p className="text-xl font-bold text-white mb-1">{file.name}</p>
-                  <p className="text-sm text-[#85B7EB] font-medium">
-                    {(file.size / 1024).toFixed(1)} KB · Approx. ~{wordCountEst} words
-                  </p>
+              >
+                📄 Upload File
+              </button>
+              <button
+                type="button"
+                onClick={() => setDetectorMode('paste')}
+                style={{
+                  padding: '10px 20px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                  background: detectorMode === 'paste' ? '#7F77DD' : '#11162A',
+                  color: detectorMode === 'paste' ? '#0B0F1A' : '#888780',
+                  fontWeight: detectorMode === 'paste' ? 600 : 500,
+                  border: detectorMode === 'paste' ? 'none' : '0.5px solid #2C2C2A',
+                }}
+              >
+                ✏️ Paste Text
+              </button>
+            </div>
+
+            {/* Upload Dropzone OR Paste Area */}
+            {detectorMode === 'upload' ? (
+              <label className="w-full border-2 border-dashed border-[#7F77DD] rounded-2xl p-12 flex flex-col items-center justify-center cursor-pointer bg-[#11162A]/60 hover:bg-[#1D2440]/60 transition-all group">
+                <input
+                  type="file"
+                  className="hidden"
+                  accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+                  onChange={(e) => {
+                    if (e.target.files && e.target.files[0]) {
+                      handleFileSelect(e.target.files[0]);
+                    }
+                  }}
+                />
+                <div className="text-6xl mb-4 group-hover:scale-110 transition-transform">📄</div>
+                {file ? (
+                  <div className="text-center">
+                    <p className="text-xl font-bold text-white mb-1">{file.name}</p>
+                    <p className="text-sm text-[#85B7EB] font-medium">
+                      {(file.size / 1024).toFixed(1)} KB · Approx. ~{wordCountEst} words
+                    </p>
+                  </div>
+                ) : (
+                  <div className="text-center">
+                    <p className="text-xl font-bold text-white mb-2">
+                      Drop your PDF or DOCX here <span className="text-[#85B7EB] font-normal">or click to browse</span>
+                    </p>
+                    <p className="text-sm text-gray-400 font-medium">
+                      PDF · DOCX · TXT · Max 4MB
+                    </p>
+                  </div>
+                )}
+              </label>
+            ) : (
+              <div className="w-full text-left">
+                <textarea
+                  value={pastedText}
+                  onChange={e => setPastedText(e.target.value)}
+                  placeholder="Paste your text here to check if it's AI-generated... no cap we won't judge 👀"
+                  style={{
+                    width: '100%',
+                    minHeight: '220px',
+                    background: '#1D2440',
+                    border: '0.5px solid #2C2C2A',
+                    borderRadius: '12px',
+                    padding: '16px',
+                    color: '#F1EFE8',
+                    fontSize: '14px',
+                    lineHeight: '1.65',
+                    resize: 'vertical',
+                    fontFamily: 'Inter, sans-serif',
+                    outline: 'none',
+                  }}
+                />
+                <div style={{ fontSize: '12px', color: '#888780', marginTop: '6px', textAlign: 'right' }}>
+                  {pastedText.trim().split(/\s+/).filter(Boolean).length} words
                 </div>
-              ) : (
-                <div className="text-center">
-                  <p className="text-xl font-bold text-white mb-2">
-                    Drop your PDF or DOCX here <span className="text-[#85B7EB] font-normal">or click to browse</span>
-                  </p>
-                  <p className="text-sm text-gray-400 font-medium">
-                    PDF · DOCX · TXT · Max 4MB
-                  </p>
-                </div>
-              )}
-            </label>
+                {pastedText.length > 0 && pastedText.trim().split(/\s+/).filter(Boolean).length < 50 && (
+                  <div style={{ fontSize: '12px', color: '#BA7517', marginTop: '4px' }}>
+                    Add at least 50 words for accurate detection
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Action & Pricing Preview */}
             <div className="mt-8 flex flex-col items-center gap-3">
               <button
-                disabled={!file}
+                type="button"
+                disabled={detectorMode === 'upload' ? !file : pastedText.trim().split(/\s+/).filter(Boolean).length < 50}
                 onClick={startDetection}
                 className={`px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg ${
-                  file
+                  (detectorMode === 'upload' ? file : pastedText.trim().split(/\s+/).filter(Boolean).length >= 50)
                     ? 'bg-[#378ADD] hover:bg-[#2b76c4] text-white shadow-[#378ADD]/30 cursor-pointer scale-105'
                     : 'bg-gray-700 text-gray-400 cursor-not-allowed'
                 }`}
@@ -316,7 +436,7 @@ export default function DetectorPage() {
                 Detect for free →
               </button>
               <p className="text-sm text-gray-400 font-medium">
-                Detection is always free. Humanization starts at ₹29.
+                Detection is always free. {detectorMode === 'upload' ? 'Humanization starts at ₹29.' : 'Text humanization is free in our tool.'}
               </p>
             </div>
           </div>
@@ -439,38 +559,53 @@ export default function DetectorPage() {
             <div className="bg-gradient-to-br from-[#11162A] via-[#1D2440] to-[#11162A] border border-[#7F77DD]/40 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-8 shadow-[0_0_40px_rgba(127,119,221,0.15)]">
               <div className="flex flex-col gap-3 max-w-xl">
                 <h3 className="text-2xl font-black text-white">
-                  Humanize this document for <span className="text-[#00F5D4]">{pricingInfo.label}</span>
+                  {isTextMode ? 'Humanize this text in the free tool' : `Humanize this document for ${pricingInfo.label}`}
                 </h3>
                 <div className="space-y-1.5 text-sm text-gray-300 font-medium">
-                  <p className="flex items-center gap-2">✓ All AI-flagged sentences ({aiSentenceCount + mixedSentenceCount}) rewritten using DeepSeek Terminus</p>
-                  <p className="flex items-center gap-2">✓ Same document meaning and paragraph layout preserved</p>
-                  <p className="flex items-center gap-2">✓ Downloadable right away as formatted PDF or DOCX</p>
-                  <p className="flex items-center gap-2">✓ Guaranteed to pass Turnitin, GPTZero, and Originality.ai</p>
+                  {isTextMode ? (
+                    <>
+                      <p className="flex items-center gap-2">✓ All AI-flagged sentences ({aiSentenceCount + mixedSentenceCount}) highlighted and analyzed</p>
+                      <p className="flex items-center gap-2">✓ Instant humanization using our free interactive tool</p>
+                      <p className="flex items-center gap-2">✓ Multiple tone shifts and grammar fixes available</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="flex items-center gap-2">✓ All AI-flagged sentences ({aiSentenceCount + mixedSentenceCount}) rewritten using DeepSeek Terminus</p>
+                      <p className="flex items-center gap-2">✓ Same document meaning and paragraph layout preserved</p>
+                      <p className="flex items-center gap-2">✓ Downloadable right away as formatted PDF or DOCX</p>
+                      <p className="flex items-center gap-2">✓ Guaranteed to pass Turnitin, GPTZero, and Originality.ai</p>
+                    </>
+                  )}
                 </div>
               </div>
 
               <div className="flex flex-col items-center md:items-end gap-4 w-full md:w-auto">
-                <div className="flex items-center gap-2 bg-[#0B0F1A] p-1.5 rounded-xl border border-[#2C2C2A] text-xs font-bold">
-                  <span className="text-gray-400 pl-2">Output format:</span>
-                  <button
-                    onClick={() => setOutputFormat('pdf')}
-                    className={`px-3 py-1.5 rounded-lg transition-all ${outputFormat === 'pdf' ? 'bg-[#7F77DD] text-white' : 'text-gray-400 hover:text-white'}`}
-                  >
-                    PDF
-                  </button>
-                  <button
-                    onClick={() => setOutputFormat('docx')}
-                    className={`px-3 py-1.5 rounded-lg transition-all ${outputFormat === 'docx' ? 'bg-[#7F77DD] text-white' : 'text-gray-400 hover:text-white'}`}
-                  >
-                    DOCX
-                  </button>
-                </div>
+                {!isTextMode && (
+                  <div className="flex items-center gap-2 bg-[#0B0F1A] p-1.5 rounded-xl border border-[#2C2C2A] text-xs font-bold">
+                    <span className="text-gray-400 pl-2">Output format:</span>
+                    <button
+                      type="button"
+                      onClick={() => setOutputFormat('pdf')}
+                      className={`px-3 py-1.5 rounded-lg transition-all ${outputFormat === 'pdf' ? 'bg-[#7F77DD] text-white' : 'text-gray-400 hover:text-white'}`}
+                    >
+                      PDF
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setOutputFormat('docx')}
+                      className={`px-3 py-1.5 rounded-lg transition-all ${outputFormat === 'docx' ? 'bg-[#7F77DD] text-white' : 'text-gray-400 hover:text-white'}`}
+                    >
+                      DOCX
+                    </button>
+                  </div>
+                )}
 
                 <button
-                  onClick={handleCheckoutAndHumanize}
+                  type="button"
+                  onClick={handleReportCta}
                   className="w-full md:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#7F77DD] to-[#378ADD] hover:brightness-110 text-white font-black text-lg transition-all shadow-lg shadow-[#7F77DD]/30 cursor-pointer"
                 >
-                  Humanize for {pricingInfo.label} →
+                  {isTextMode ? 'Humanize in Free Tool →' : `Humanize for ${pricingInfo.label} →`}
                 </button>
               </div>
             </div>
@@ -499,6 +634,7 @@ export default function DetectorPage() {
             <button
               onClick={() => {
                 setFile(null);
+                setPastedText('');
                 setState('idle');
               }}
               className="text-sm text-[#85B7EB] hover:underline font-semibold"
