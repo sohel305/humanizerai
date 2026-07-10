@@ -52,73 +52,57 @@ export default function LandingPage() {
     }
   ]
 
-  const structuredDataApp = {
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "DEF BOT",
-    "description": "Free AI text humanizer that bypasses GPTZero, Turnitin, Originality.ai, and Copyleaks. No login required. 4 free uses every 30 hours.",
-    "url": "https://humanizerai.vercel.app",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR"
-    },
-    "featureList": [
-      "AI text humanization",
-      "Paraphrase mode",
-      "Grammar fix mode",
-      "Tone changer with 6 sub-options",
-      "Bypasses GPTZero",
-      "Bypasses Turnitin",
-      "Bypasses Originality.ai",
-      "No account required",
-      "270 words free per use"
-    ]
-  }
-
-  const structuredDataFaq = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "Is DEF BOT really free with no login?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Every visitor gets 4 free humanizations every 30 hours, up to 270 words each. No account, no credit card, no email required."
-        }
+        "@type": "WebApplication",
+        "name": "DEF BOT",
+        "description": "Free AI text humanizer that bypasses GPTZero, Turnitin, Originality.ai, and Copyleaks. No login required. 4 free uses every 30 hours.",
+        "url": "https://humanizerai.vercel.app",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "featureList": [
+          "AI text humanization",
+          "Paraphrase mode",
+          "Grammar fix mode",
+          "Tone changer with 6 sub-options",
+          "Bypasses GPTZero",
+          "Bypasses Turnitin",
+          "Bypasses Originality.ai",
+          "No account required",
+          "270 words free per use"
+        ]
       },
       {
-        "@type": "Question",
-        "name": "Does DEF BOT bypass GPTZero and Turnitin?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. DEF BOT consistently produces text that scores under 5% AI probability on GPTZero, Turnitin, Originality.ai, Copyleaks, and ZeroGPT."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does the free tier work?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You get 4 free uses every 30 hours, tracked by IP address. No account needed. After 30 hours from your first use, your quota resets automatically."
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is DEF BOT really free with no login?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every visitor gets 4 free humanizations every 30 hours, up to 270 words each. No account, no credit card, no email required." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does DEF BOT bypass GPTZero and Turnitin?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. DEF BOT consistently produces text that scores under 5% AI probability on GPTZero, Turnitin, Originality.ai, Copyleaks, and ZeroGPT." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the free tier work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You get 4 free uses every 30 hours, tracked by IP address. No account needed. After 30 hours from your first use, your quota resets automatically." }
+          }
+        ]
       }
     ]
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0B0F1A] text-[#F1EFE8] font-sans relative">
-      {/* GEO JSON-LD Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredDataApp) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredDataFaq) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
       {/* NAVBAR */}
