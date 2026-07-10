@@ -121,7 +121,7 @@ export default function LandingPage() {
             <Link href="/humanizer.html" className="hover:text-[#F1EFE8] transition-colors">Tool</Link>
             <a href="#features" className="hover:text-[#F1EFE8] transition-colors">Blog</a>
             <a href="#compare" className="hover:text-[#F1EFE8] transition-colors">Compare</a>
-            <a href="#detector" className="hover:text-[#F1EFE8] transition-colors">Detector</a>
+            <Link href="/detector" className="hover:text-[#00F5D4] transition-colors text-[#00F5D4]">Detector</Link>
           </div>
 
           {/* Right Auth / CTA */}
@@ -157,7 +157,7 @@ export default function LandingPage() {
             <Link href="/humanizer.html" onClick={() => setMobileMenuOpen(false)} className="text-[#888780] hover:text-[#F1EFE8] font-medium py-1">Tool</Link>
             <a href="#features" onClick={() => setMobileMenuOpen(false)} className="text-[#888780] hover:text-[#F1EFE8] font-medium py-1">Blog</a>
             <a href="#compare" onClick={() => setMobileMenuOpen(false)} className="text-[#888780] hover:text-[#F1EFE8] font-medium py-1">Compare</a>
-            <a href="#detector" onClick={() => setMobileMenuOpen(false)} className="text-[#888780] hover:text-[#F1EFE8] font-medium py-1">Detector</a>
+            <Link href="/detector" onClick={() => setMobileMenuOpen(false)} className="text-[#00F5D4] hover:text-[#F1EFE8] font-medium py-1">Detector</Link>
             <div className="flex gap-3 pt-2 border-t border-[#2C2C2A]">
               <Link href="/auth/login" className="flex-1 text-center py-2.5 rounded-full border border-[#2C2C2A] font-heading font-semibold text-sm">Log In</Link>
               <Link href="/humanizer.html" className="flex-1 text-center py-2.5 rounded-full bg-[#378ADD] font-heading font-semibold text-sm text-white">Try Free</Link>

@@ -33,11 +33,12 @@ const securityHeaders = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cloud.umami.is",
+      "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cloud.umami.is https://checkout.razorpay.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: https:",
-      "connect-src 'self' https://*.supabase.co https://integrate.api.nvidia.com https://cloud.umami.is",
+      "connect-src 'self' https://*.supabase.co https://integrate.api.nvidia.com https://cloud.umami.is https://api.sapling.ai https://api.razorpay.com https://checkout.razorpay.com",
+      "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
       "frame-ancestors 'none'",
     ].join('; ')
   }
@@ -51,6 +52,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  serverExternalPackages: ['pdf-parse', 'mammoth', 'pdfkit', 'docx', 'canvas'],
   turbopack: {
     root: process.cwd()
   },
@@ -62,6 +64,12 @@ const nextConfig = {
       },
     ];
   },
-}
+  webpack: (config, { isServer }) => {
+    if (isServer) {
+      config.externals = [...(config.externals || []), 'canvas'];
+    }
+    return config;
+  },
+};
 
 export default nextConfig;
