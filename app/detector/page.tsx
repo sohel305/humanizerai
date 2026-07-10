@@ -219,7 +219,14 @@ export default function DetectorPage() {
   const pricingInfo = getDocumentPrice(wordCount || wordCountEst || 500);
 
   return (
-    <div className="min-h-screen bg-[#0B0F1A] text-white font-sans flex flex-col selection:bg-[#7F77DD] selection:text-white">
+    <div className="min-h-screen bg-[#0B0F1A] text-white font-sans flex flex-col selection:bg-[#7F77DD] selection:text-white relative overflow-x-hidden">
+      {/* Glassmorphism Ambient Glow */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute top-[-10%] left-[20%] w-[550px] h-[550px] rounded-full bg-[#7F77DD]/15 blur-[140px]" />
+        <div className="absolute bottom-[-10%] right-[15%] w-[650px] h-[650px] rounded-full bg-[#378ADD]/12 blur-[160px]" />
+        <div className="absolute top-[45%] right-[-5%] w-[450px] h-[450px] rounded-full bg-[#00F5D4]/10 blur-[130px]" />
+      </div>
+
       {/* Razorpay script */}
       <script src="https://checkout.razorpay.com/v1/checkout.js" async />
 
@@ -246,7 +253,7 @@ export default function DetectorPage() {
       </nav>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-5xl mx-auto px-6 py-12 w-full flex flex-col items-center">
+      <main className="flex-1 max-w-5xl mx-auto px-6 py-12 w-full flex flex-col items-center relative z-10">
         {errorMsg && (
           <div className="w-full mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm font-semibold flex items-center gap-2">
             ⚠️ {errorMsg}

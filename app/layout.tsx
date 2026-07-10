@@ -59,15 +59,15 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased bg-[#0B0F1A] text-[#F1EFE8] min-h-screen relative overflow-x-hidden`}>
-        {/* Global Dark Kinetic Neo-Brutal Dot Grid Pattern */}
+        {/* Global Dark Kinetic Glassmorphism Ambient Glow */}
         <div 
-          className="fixed inset-0 pointer-events-none z-0 opacity-[0.06]" 
-          style={{
-            backgroundImage: 'radial-gradient(circle, #7F77DD 1px, transparent 1px)',
-            backgroundSize: '28px 28px'
-          }}
+          className="fixed inset-0 pointer-events-none z-0 overflow-hidden" 
           aria-hidden="true" 
-        />
+        >
+          <div className="absolute top-[-10%] left-[20%] w-[550px] h-[550px] rounded-full bg-[#7F77DD]/15 blur-[140px]" />
+          <div className="absolute bottom-[-10%] right-[15%] w-[650px] h-[650px] rounded-full bg-[#378ADD]/12 blur-[160px]" />
+          <div className="absolute top-[45%] right-[-5%] w-[450px] h-[450px] rounded-full bg-[#00F5D4]/10 blur-[130px]" />
+        </div>
         <div className="relative z-10">
           {children}
         </div>

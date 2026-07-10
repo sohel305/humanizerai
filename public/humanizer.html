@@ -47,9 +47,36 @@
       font-family: 'Inter', sans-serif;
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
-      background-image: radial-gradient(circle, #7F77DD 1px, transparent 1px);
-      background-size: 28px 28px;
+      position: relative;
+    }
+
+    /* GLASSMORPHISM AMBIENT GLOW BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -10%;
+      left: 15%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(127, 119, 221, 0.16) 0%, transparent 70%);
+      filter: blur(140px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -10%;
+      right: 15%;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(55, 138, 221, 0.14) 0%, transparent 70%);
+      filter: blur(160px);
+      pointer-events: none;
+      z-index: 0;
     }
 
     /* SPIDERMAN PROCESSING BLUR */
@@ -57,6 +84,11 @@
       filter: blur(8px);
       pointer-events: none;
       transition: filter 0.3s ease;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 1;
     }
 
     /* FADE-UP SCROLL ANIMATION */
