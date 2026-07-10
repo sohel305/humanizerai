@@ -24,11 +24,11 @@ export default function LandingPage() {
   const faqs = [
     {
       q: "Is DEF BOT really free with no login?",
-      a: "Yes. Every visitor gets 4 free humanizations every 30 hours, up to 270 words each. No account, no credit card, no email required."
+      a: "Yes. Every visitor gets 4 free humanizations every 30 hours, up to 109 words each. No account, no credit card, no email required."
     },
     {
       q: "How does the free tier work and when does it reset?",
-      a: "You get 4 uses every 30 hours per IP address, up to 270 words per check. After 30 hours from your first use, your quota resets automatically."
+      a: "You get 4 uses every 30 hours per IP address, up to 109 words per check. After 30 hours from your first use, your quota resets automatically."
     },
     {
       q: "Does DEF BOT bypass GPTZero and Turnitin?",
@@ -72,7 +72,7 @@ export default function LandingPage() {
           "Bypasses Turnitin",
           "Bypasses Originality.ai",
           "No account required",
-          "270 words free per use"
+          "109 words free per use"
         ]
       },
       {
@@ -81,7 +81,7 @@ export default function LandingPage() {
           {
             "@type": "Question",
             "name": "Is DEF BOT really free with no login?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every visitor gets 4 free humanizations every 30 hours, up to 270 words each. No account, no credit card, no email required." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every visitor gets 4 free humanizations every 30 hours, up to 109 words each. No account, no credit card, no email required." }
           },
           {
             "@type": "Question",
@@ -227,7 +227,7 @@ export default function LandingPage() {
           <div className="flex flex-wrap justify-center gap-6 text-[13px] text-[#888780] font-medium">
             <span>✓ Bypasses GPTZero</span>
             <span>✓ Bypasses Turnitin</span>
-            <span>✓ 270 words free</span>
+            <span>✓ 109 words free</span>
           </div>
         </div>
       </section>
@@ -249,7 +249,7 @@ export default function LandingPage() {
               01 — Paste
             </div>
             <p className="text-[#F1EFE8] text-base leading-relaxed">
-              Drop your AI text into the box. Up to 270 words, no account needed. literally just copy paste and let us cook.
+              Drop your AI text into the box. Up to 109 words, no account needed. literally just copy paste and let us cook.
             </p>
           </div>
 
@@ -349,7 +349,7 @@ export default function LandingPage() {
             <div className="text-[13px] uppercase tracking-wider font-semibold text-[#888780]">verified daily bypasses</div>
           </div>
           <div>
-            <div className="text-4xl md:text-[48px] font-heading font-bold text-[#CECBF6] mb-2">270 words free</div>
+            <div className="text-4xl md:text-[48px] font-heading font-bold text-[#CECBF6] mb-2">109 words free</div>
             <div className="text-[13px] uppercase tracking-wider font-semibold text-[#888780]">every single time</div>
           </div>
         </div>
@@ -384,7 +384,7 @@ export default function LandingPage() {
 
           <div className="bg-[#11162A] border border-[#2C2C2A] rounded-[12px] p-7 text-left flex flex-col justify-between hover:border-[#7F77DD] hover:-translate-y-1 transition-all duration-200 fade-up fade-up-delay-2">
             <p className="text-[#F1EFE8] text-base leading-relaxed italic mb-6">
-              &ldquo;4 free uses of 270 words is actually generous not gonna lie&rdquo;
+              &ldquo;4 free uses of 109 words is actually generous not gonna lie&rdquo;
             </p>
             <div className="text-sm font-heading font-semibold text-[#CECBF6]">
               Arjun K. <span className="text-[#888780] font-normal block text-xs mt-0.5">Blogger</span>
@@ -409,7 +409,7 @@ export default function LandingPage() {
               <div className="text-4xl font-heading font-bold text-[#F1EFE8] mb-6">₹0</div>
               <ul className="space-y-4 text-sm text-[#888780] mb-8">
                 <li className="flex items-center gap-2.5"><span className="text-[#7F77DD]">✓</span> 4 free checks per 30 hours</li>
-                <li className="flex items-center gap-2.5"><span className="text-[#7F77DD]">✓</span> Up to 270 words per request</li>
+                <li className="flex items-center gap-2.5"><span className="text-[#7F77DD]">✓</span> Up to 109 words per request</li>
                 <li className="flex items-center gap-2.5"><span className="text-[#7F77DD]">✓</span> Basic humanize & paraphrase modes</li>
                 <li className="flex items-center gap-2.5"><span className="text-[#7F77DD]">✓</span> No login required</li>
               </ul>

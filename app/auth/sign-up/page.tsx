@@ -108,7 +108,7 @@ export default function SignUpPage() {
               welcome back bestie 👋
             </h1>
             <p className="text-[#888780] text-base mb-8 leading-relaxed">
-              create your account in 10 seconds and start humanizing up to 270 words immediately fr fr.
+              create your account in 10 seconds and start humanizing up to 109 words immediately fr fr.
             </p>
 
             {/* Rotating Feature Box */}

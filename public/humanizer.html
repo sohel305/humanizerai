@@ -9,7 +9,7 @@
     content="Free AI text humanizer. Bypass GPTZero, Turnitin, Originality.ai instantly. 4 free uses every 30 hours, no account needed. Powered by NVIDIA DeepSeek." />
   <meta property="og:title" content="DEF BOT — Make AI Text Sound Human" />
   <meta property="og:description"
-    content="Bypass GPTZero and Turnitin free. No login. 270 words per use. 4 uses every 30 hours." />
+    content="Bypass GPTZero and Turnitin free. No login. 109 words per use. 4 uses every 30 hours." />
   <link rel="canonical" href="https://humanizerai.vercel.app/humanizer.html" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -926,7 +926,7 @@
           uses when logged in.</p>
         <div class="trust-pills">
           <div class="trust-pill">✓ No sign-up required</div>
-          <div class="trust-pill">✓ 270 words free per use</div>
+          <div class="trust-pill">✓ 109 words free per use</div>
           <div class="trust-pill">✓ Powered by NVIDIA DeepSeek</div>
         </div>
         <button class="hero-cta" onclick="scrollToSection('tool')">
@@ -966,7 +966,7 @@
               <div class="db-panel">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                   <div class="db-panel-label" style="margin-bottom:0;">input</div>
-                  <div class="word-counter" id="wordCounter" style="margin-top:0;">0 / 270 words</div>
+                  <div class="word-counter" id="wordCounter" style="margin-top:0;">0 / 109 words</div>
                 </div>
                 <textarea id="inputText" class="db-panel-text" style="height:160px;"
                   placeholder="Paste your AI-generated text here..."></textarea>
@@ -1062,7 +1062,7 @@
         <div style="font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted);">verified daily checks</div>
       </div>
       <div>
-        <div style="font-family:'Space Grotesk',sans-serif; font-size:48px; font-weight:700; color:var(--purple-l); margin-bottom:8px;">270 words free</div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:48px; font-weight:700; color:var(--purple-l); margin-bottom:8px;">109 words free</div>
         <div style="font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted);">every single time</div>
       </div>
     </div>
@@ -1079,7 +1079,7 @@
             <div class="pricing-price">₹0</div>
             <ul class="pricing-features">
               <li><span style="color:var(--purple);">✓</span> 4 free checks per 30 hours</li>
-              <li><span style="color:var(--purple);">✓</span> Up to 270 words per request</li>
+              <li><span style="color:var(--purple);">✓</span> Up to 109 words per request</li>
               <li><span style="color:var(--purple);">✓</span> Basic humanize & paraphrase</li>
               <li><span style="color:var(--purple);">✓</span> No login required</li>
             </ul>
@@ -1133,7 +1133,7 @@
           <div style="font-weight: 600; color: var(--purple-l);">Priya M. <span style="color:var(--muted); font-weight:400; font-size:12px; display:block;">Content writer</span></div>
         </div>
         <div class="feature-card">
-          <p style="font-style: italic; margin-bottom: 16px;">"4 free uses of 270 words is actually generous not gonna lie"</p>
+          <p style="font-style: italic; margin-bottom: 16px;">"4 free uses of 109 words is actually generous not gonna lie"</p>
           <div style="font-weight: 600; color: var(--purple-l);">Arjun K. <span style="color:var(--muted); font-weight:400; font-size:12px; display:block;">Blogger</span></div>
         </div>
       </div>
@@ -1146,11 +1146,11 @@
       </div>
       <div class="faq-item open" onclick="toggleFaq(this)">
         <div class="faq-question">Is DEF BOT really free with no login? <span>−</span></div>
-        <div class="faq-answer" style="display:block;">Yes. Every visitor gets 4 free humanizations every 30 hours, up to 270 words each. No account, no credit card, no email required.</div>
+        <div class="faq-answer" style="display:block;">Yes. Every visitor gets 4 free humanizations every 30 hours, up to 109 words each. No account, no credit card, no email required.</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
         <div class="faq-question">How does the free tier work and when does it reset? <span>+</span></div>
-        <div class="faq-answer">You get 4 uses every 30 hours per IP address, up to 270 words per check. After 30 hours from your first use, your quota resets automatically.</div>
+        <div class="faq-answer">You get 4 uses every 30 hours per IP address, up to 109 words per check. After 30 hours from your first use, your quota resets automatically.</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
         <div class="faq-question">Does DEF BOT bypass GPTZero and Turnitin? <span>+</span></div>
@@ -1425,8 +1425,8 @@
         const words = text ? text.split(/\s+/).length : 0;
         const counter = document.getElementById('wordCounter');
         if (counter) {
-          counter.textContent = `${words} / 270 words`;
-          counter.style.color = words > 270 ? 'var(--yellow)' : 'var(--muted)';
+          counter.textContent = `${words} / 109 words`;
+          counter.style.color = words > 109 ? 'var(--yellow)' : 'var(--muted)';
         }
       });
     }
@@ -1444,8 +1444,8 @@
           alert('Please enter some text first bestie.');
           return;
         }
-        if (wordCount > 270) {
-          alert(`Text exceeds 270 word limit. You have ${wordCount} words.`);
+        if (wordCount > 109) {
+          alert(`Text exceeds 109 word limit. You have ${wordCount} words.`);
           return;
         }
 

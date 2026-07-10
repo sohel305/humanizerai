@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'DEF BOT — Make AI Text Sound Human',
-    description: 'Bypass GPTZero and Turnitin free. No login. 270 words per use. 4 uses every 30 hours.',
+    description: 'Bypass GPTZero and Turnitin free. No login. 109 words per use. 4 uses every 30 hours.',
     url: 'https://humanizerai.vercel.app',
     siteName: 'DEF BOT',
     type: 'website',

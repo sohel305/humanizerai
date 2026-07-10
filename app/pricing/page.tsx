@@ -59,7 +59,7 @@ export default function PricingPage() {
             <ul className="flex flex-col gap-4">
               {[
                 "4 Free Uses per 30 hours",
-                "270 Words per request",
+                "109 Words per request",
                 "Standard AI Humanization",
                 "Basic Grammar & Tone checks",
               ].map((feature, idx) => (

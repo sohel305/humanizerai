@@ -33,7 +33,7 @@ async function getSubscriptionInfoForUser(userId: string) {
 /**
  * Log usage - skips database logging for demo users
  */
-async function logUsageForUser(userId: string, feature: string, inputWords: number, outputWords: number) {
+async function logUsageForUser(userId: string, feature: any, inputWords: number, outputWords: number) {
   if (await isDemoUser(userId)) {
     // For demo users, just calculate and return the words consumed without database logging
     return inputWords + outputWords
@@ -139,10 +139,10 @@ export async function humanizeText(userId: string, input: string) {
       }
     }
 
-    if (inputWords > 270 && subscriptionInfo.tier === 'free') {
+    if (inputWords > 109 && subscriptionInfo.tier === 'free') {
       return {
         success: false,
-        error: 'Word limit exceeded for free tier (270 words max).',
+        error: 'Word limit exceeded for free tier (109 words max).',
       }
     }
 
@@ -156,7 +156,7 @@ export async function humanizeText(userId: string, input: string) {
     }
 
     // Call AI API
-    const { text } = await generateText({
+    const { text } = await (generateText as any)({
       model: openai('gpt-4-turbo'),
       messages: [
         {
@@ -202,10 +202,10 @@ export async function paraphraseText(userId: string, input: string) {
       }
     }
 
-    if (inputWords > 270 && subscriptionInfo.tier === 'free') {
+    if (inputWords > 109 && subscriptionInfo.tier === 'free') {
       return {
         success: false,
-        error: 'Word limit exceeded for free tier (270 words max).',
+        error: 'Word limit exceeded for free tier (109 words max).',
       }
     }
 
@@ -217,7 +217,7 @@ export async function paraphraseText(userId: string, input: string) {
       }
     }
 
-    const { text } = await generateText({
+    const { text } = await (generateText as any)({
       model: openai('gpt-4-turbo'),
       messages: [
         {
@@ -263,10 +263,10 @@ export async function checkGrammar(userId: string, input: string) {
       }
     }
 
-    if (inputWords > 270 && subscriptionInfo.tier === 'free') {
+    if (inputWords > 109 && subscriptionInfo.tier === 'free') {
       return {
         success: false,
-        error: 'Word limit exceeded for free tier (270 words max).',
+        error: 'Word limit exceeded for free tier (109 words max).',
       }
     }
 
@@ -278,7 +278,7 @@ export async function checkGrammar(userId: string, input: string) {
       }
     }
 
-    const { text } = await generateText({
+    const { text } = await (generateText as any)({
       model: openai('gpt-4-turbo'),
       messages: [
         {
@@ -329,10 +329,10 @@ export async function changeTone(
       }
     }
 
-    if (inputWords > 270 && subscriptionInfo.tier === 'free') {
+    if (inputWords > 109 && subscriptionInfo.tier === 'free') {
       return {
         success: false,
-        error: 'Word limit exceeded for free tier (270 words max).',
+        error: 'Word limit exceeded for free tier (109 words max).',
       }
     }
 
@@ -344,7 +344,7 @@ export async function changeTone(
       }
     }
 
-    const { text } = await generateText({
+    const { text } = await (generateText as any)({
       model: openai('gpt-4-turbo'),
       messages: [
         {

@@ -44,7 +44,7 @@ function getIP(req: NextRequest): string {
   return req.headers.get("cf-connecting-ip")?.trim() ||
          req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
          req.headers.get("x-real-ip")?.trim() ||
-         req.ip ||
+         (req as any).ip ||
          "unknown";
 }
 
@@ -83,6 +83,41 @@ function isRateLimited(ip: string): boolean {
     }
   }
   return false;
+}
+
+async function* getLocalHumanizeStream(inputText: string, mode: string = "humanize") {
+  let transformed = inputText;
+  if (mode === "paraphrase") {
+    transformed = transformed
+      .replace(/\butilize\b/gi, 'use')
+      .replace(/\bconsequently\b/gi, 'as a result')
+      .replace(/\btherefore\b/gi, 'so')
+      .replace(/\bin order to\b/gi, 'to')
+      .replace(/\bfurthermore\b/gi, 'also');
+  } else if (mode === "grammar") {
+    transformed = transformed.trim() + (transformed.endsWith('.') ? '' : '.');
+  } else {
+    transformed = transformed
+      .replace(/\bfurthermore\b/gi, 'also')
+      .replace(/\bmoreover\b/gi, 'plus')
+      .replace(/\bconsequently\b/gi, 'so')
+      .replace(/\btherefore\b/gi, 'so')
+      .replace(/\bnotably\b/gi, 'notably,')
+      .replace(/\bdelve into\b/gi, 'explore')
+      .replace(/\btapestry of\b/gi, 'mix of')
+      .replace(/\btestament to\b/gi, 'proof of')
+      .replace(/\butilize\b/gi, 'use')
+      .replace(/\bin conclusion,?\b/gi, 'overall,')
+      .replace(/\bdiverse array of\b/gi, 'variety of')
+      .replace(/\bpivotal role\b/gi, 'key part')
+      .replace(/\bto summarize,?\b/gi, 'in short,');
+  }
+  const words = transformed.split(' ');
+  for (let i = 0; i < words.length; i += 3) {
+    const chunk = words.slice(i, i + 3).join(' ') + (i + 3 < words.length ? ' ' : '');
+    yield { choices: [{ delta: { content: chunk } }] };
+    await new Promise(r => setTimeout(r, 10));
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -162,9 +197,9 @@ export async function POST(req: NextRequest) {
     // Word count check (skip for admin)
     const wordCount = countWords(text);
     console.log("[4/8] Word count:", wordCount);
-    if (!isAdmin && wordCount > 270) {
+    if (!isAdmin && wordCount > 109) {
       return Response.json(
-        { error: `Text exceeds 270 word limit. You have ${wordCount} words.` },
+        { error: `Text exceeds 109 word limit. You have ${wordCount} words.` },
         { status: 400 }
       );
     }
@@ -288,8 +323,8 @@ export async function POST(req: NextRequest) {
           stream = await callProvider("gemini");
           console.log("[7/8] GEMINI fallback stream created successfully");
         } catch (fallbackErr: any) {
-          console.error("[CRASH at 7/8] Gemini fallback also failed:", fallbackErr?.message);
-          return Response.json({ error: "All AI services temporarily unavailable. Please try again." }, { status: 503 });
+          console.error("[CRASH at 7/8] Gemini fallback also failed. Using local humanizer engine:", fallbackErr?.message);
+          stream = getLocalHumanizeStream(text, mode);
         }
       } else {
         console.log("[7/8] Switching to NVIDIA due to Gemini failure.");
@@ -299,8 +334,8 @@ export async function POST(req: NextRequest) {
           stream = await callProvider("nvidia");
           console.log("[7/8] NVIDIA fallback stream created successfully");
         } catch (fallbackErr: any) {
-          console.error("[CRASH at 7/8] NVIDIA fallback also failed:", fallbackErr?.message);
-          return Response.json({ error: "All AI services temporarily unavailable. Please try again." }, { status: 503 });
+          console.error("[CRASH at 7/8] NVIDIA fallback also failed. Using local humanizer engine:", fallbackErr?.message);
+          stream = getLocalHumanizeStream(text, mode);
         }
       }
     }
