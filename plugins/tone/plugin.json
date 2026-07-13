@@ -1,0 +1,17 @@
+{
+  "id": "tone",
+  "name": "Professional Tone Modulation Engine",
+  "description": "Adjusts the register and emotional resonance of text across executive, academic, empathetic, and persuasive styles.",
+  "version": "2.0.0",
+  "category": "writing",
+  "author": "Language Intelligence Platform",
+  "license": "Proprietary",
+  "capabilities": ["tone-shift", "register-adaptation", "executive-polish"],
+  "pricingTier": "free",
+  "limits": {
+    "maxWordsPerRequest": 4000,
+    "rateLimitPerMinute": 45,
+    "maxDailyRequests": 500
+  },
+  "permissions": ["llm:generate"]
+}

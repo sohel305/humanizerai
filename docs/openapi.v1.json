@@ -1,0 +1,121 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Language Intelligence Platform — Enterprise AI Cloud API v1",
+    "description": "Unified REST API & AI Gateway for executing naturalization, syntax correction, tone modulation, and custom language workflows across multi-tenant enterprise workspaces.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Platform Infrastructure Team",
+      "email": "platform@languageintelligence.ai"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.languageintelligence.ai/v1",
+      "description": "Enterprise Cloud Production Gateway"
+    },
+    {
+      "url": "http://localhost:3000/api/v1",
+      "description": "Local Development Gateway"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ExecuteRequest": {
+        "type": "object",
+        "required": ["pluginId", "text"],
+        "properties": {
+          "pluginId": { "type": "string", "example": "humanizer" },
+          "text": { "type": "string", "example": "Delve into the robust tapestry of modern AI systems." },
+          "options": {
+            "type": "object",
+            "properties": {
+              "tone": { "type": "string", "example": "natural" },
+              "preserveFormatting": { "type": "boolean", "example": true },
+              "documentId": { "type": "string" }
+            }
+          },
+          "stream": { "type": "boolean", "default": false }
+        }
+      },
+      "ExecuteResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": true },
+          "requestId": { "type": "string", "example": "req_8f9a2b3c4d5e" },
+          "pluginId": { "type": "string", "example": "humanizer" },
+          "output": { "type": "string", "example": "Explore the complex details of modern AI systems." },
+          "telemetry": {
+            "type": "object",
+            "properties": {
+              "latencyMs": { "type": "number", "example": 1420 },
+              "cached": { "type": "boolean", "example": false },
+              "tokenUsage": {
+                "type": "object",
+                "properties": {
+                  "input": { "type": "number", "example": 18 },
+                  "output": { "type": "number", "example": 14 }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    { "ApiKeyAuth": [] },
+    { "BearerAuth": [] }
+  ],
+  "paths": {
+    "/execute": {
+      "post": {
+        "summary": "Execute Workflow Plugin via AI Gateway",
+        "description": "Processes text through a declarative workflow with automatic rate limiting, semantic caching, and provider failover.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ExecuteRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful execution",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ExecuteResponse" }
+              }
+            }
+          },
+          "401": { "description": "Unauthorized — Invalid API Key or JWT" },
+          "403": { "description": "Forbidden — Insufficient RBAC permissions" },
+          "429": { "description": "Too Many Requests — Rate limit or token quota exceeded" }
+        }
+      }
+    },
+    "/plugins": {
+      "get": {
+        "summary": "Discover Installed Plugins",
+        "responses": {
+          "200": {
+            "description": "List of available plugins and capabilities"
+          }
+        }
+      }
+    }
+  }
+}
