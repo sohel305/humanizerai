@@ -1,6 +1,13 @@
-import pdfParseModule from 'pdf-parse';
-import mammothModule from 'mammoth';
-import pdfkitModule from 'pdfkit';
+if (typeof globalThis.DOMMatrix === 'undefined') {
+  (globalThis as any).DOMMatrix = class DOMMatrix {};
+}
+if (typeof globalThis.ImageData === 'undefined') {
+  (globalThis as any).ImageData = class ImageData {};
+}
+if (typeof globalThis.Path2D === 'undefined') {
+  (globalThis as any).Path2D = class Path2D {};
+}
+
 import { Document, Paragraph, TextRun, Packer } from 'docx';
 
 export class DocumentEngine {
@@ -8,10 +15,12 @@ export class DocumentEngine {
     let text = '';
 
     if (fileType === 'application/pdf') {
+      const pdfParseModule = await import('pdf-parse');
       const pdfParse: any = (pdfParseModule as any).default || pdfParseModule;
       const parsed = await pdfParse(buffer);
       text = parsed.text;
     } else if (fileType.includes('wordprocessingml') || fileType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+      const mammothModule = await import('mammoth');
       const mammoth: any = (mammothModule as any).default || mammothModule;
       const result = await mammoth.extractRawText({ buffer });
       text = result.value;
@@ -23,6 +32,7 @@ export class DocumentEngine {
   }
 
   async buildPdf(text: string): Promise<Buffer> {
+    const pdfkitModule = await import('pdfkit');
     const PDFDocument: any = (pdfkitModule as any).default || pdfkitModule;
 
     return await new Promise<Buffer>((resolve) => {

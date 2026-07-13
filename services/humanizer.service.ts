@@ -1,13 +1,13 @@
 import { AiOrchestrator } from '@/packages/orchestrator/orchestrator';
-import { DocumentEngine } from '@/packages/engines/document/document.engine';
 import { LlmResponseChunk } from '@/packages/core/contracts/provider.interface';
 
 export class HumanizerService {
   private orchestrator = new AiOrchestrator();
-  private _docEngine?: DocumentEngine;
+  private _docEngine?: any;
 
-  private get docEngine(): DocumentEngine {
+  private async getDocEngine(): Promise<any> {
     if (!this._docEngine) {
+      const { DocumentEngine } = await import('@/packages/engines/document/document.engine');
       this._docEngine = new DocumentEngine();
     }
     return this._docEngine;
@@ -52,12 +52,14 @@ export class HumanizerService {
     let outputMimeType: string;
     let outputFileName: string;
 
+    const docEngine = await this.getDocEngine();
+
     if (fileType === 'application/pdf') {
-      outputBuffer = await this.docEngine.buildPdf(humanizedText);
+      outputBuffer = await docEngine.buildPdf(humanizedText);
       outputMimeType = 'application/pdf';
       outputFileName = 'humanized_document.pdf';
     } else {
-      outputBuffer = await this.docEngine.buildDocx(humanizedText);
+      outputBuffer = await docEngine.buildDocx(humanizedText);
       outputMimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
       outputFileName = 'humanized_document.docx';
     }

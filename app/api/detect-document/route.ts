@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { DocumentEngine } from '@/packages/engines/document/document.engine';
 import { DetectionEngine } from '@/packages/engines/detection/detection.engine';
 import { createClient } from '@supabase/supabase-js';
 
-const docEngine = new DocumentEngine();
 const detectionEngine = new DetectionEngine();
 
 const supabase = createClient(
@@ -47,6 +45,8 @@ export async function POST(req: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
+    const { DocumentEngine } = await import('@/packages/engines/document/document.engine');
+    const docEngine = new DocumentEngine();
     const text = await docEngine.parse(buffer, file.type);
 
     if (text.length < 100) {
