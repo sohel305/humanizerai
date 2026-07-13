@@ -4,6 +4,7 @@ export interface LlmRequest {
   temperature?: number;
   maxTokens?: number;
   stream?: boolean;
+  model?: string;
 }
 
 export interface LlmResponseChunk {
