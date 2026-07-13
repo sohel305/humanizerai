@@ -36,11 +36,11 @@ export class EvaluationEngine {
     const grammar = 0.9;
     const toneMatch = targetIntent.tone ? 0.95 : 1.0;
 
-    const isValid = naturalness >= 0.50 && meaningPreserved >= 0.40;
+    const isValid = naturalness >= 0.97 && meaningPreserved >= 0.40;
 
     const feedback: string[] = [];
-    if (naturalness < 0.50) {
-      feedback.push('AI signature is still too strong. Try using more natural transitions and contractions.');
+    if (naturalness < 0.97) {
+      feedback.push('AI signature detected above 3% threshold. You MUST dramatically increase sentence length burstiness (mix 4-word punchy sentences with 30-word clauses), inject natural hedging, and eliminate all predictable phrasing to reach < 3% AI probability.');
     }
     if (meaningPreserved < 0.40) {
       feedback.push('Meaning might have drifted too far from the original.');
