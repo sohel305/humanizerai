@@ -4,7 +4,14 @@ import { LlmResponseChunk } from '@/packages/core/contracts/provider.interface';
 
 export class HumanizerService {
   private orchestrator = new AiOrchestrator();
-  private docEngine = new DocumentEngine();
+  private _docEngine?: DocumentEngine;
+
+  private get docEngine(): DocumentEngine {
+    if (!this._docEngine) {
+      this._docEngine = new DocumentEngine();
+    }
+    return this._docEngine;
+  }
 
   async *humanizeStream(text: string, mode = 'humanize', tone?: string, userId?: string): AsyncIterable<LlmResponseChunk> {
     const stream = this.orchestrator.executeStream(text, { mode, tone, userId });

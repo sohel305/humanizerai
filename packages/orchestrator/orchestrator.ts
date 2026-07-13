@@ -11,6 +11,7 @@ import { ResponseFormatter } from './response.formatter';
 import { AnalyticsEngine } from './analytics.engine';
 import { CostOptimizer } from './cost.optimizer';
 import { LlmResponseChunk } from '../core/contracts/provider.interface';
+import { PromptRegistry } from '@/packages/prompts/registry';
 
 export class AiOrchestrator {
   private intentEngine = new IntentEngine();
@@ -45,7 +46,6 @@ export class AiOrchestrator {
     const modelSpec = this.modelRouter.route(capability);
 
     const basePrompt = intent.mode === 'tone' && intent.tone ? `tone_${intent.tone}` : intent.mode;
-    const { PromptRegistry } = require('@/packages/prompts/registry');
     const promptTemplate = PromptRegistry.get(basePrompt);
     const systemPrompt = promptTemplate.template;
     
@@ -109,7 +109,6 @@ export class AiOrchestrator {
     const modelSpec = this.modelRouter.route(capability);
 
     const basePrompt = intent.mode === 'tone' && intent.tone ? `tone_${intent.tone}` : intent.mode;
-    const { PromptRegistry } = require('@/packages/prompts/registry');
     const promptTemplate = PromptRegistry.get(basePrompt);
     const systemPrompt = promptTemplate.template;
     
