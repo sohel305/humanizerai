@@ -17,10 +17,8 @@ export class AiEngine {
       }
       return;
     } catch (err: any) {
-      console.error(`Primary LLM provider (${active.type}) failed:`, err?.message);
-
-      // Try Fallback
       const fallback = ModelRouter.handleFallback(active.type);
+      console.warn(`AiEngine: Primary provider (${active.type}) unavailable (${err?.message}), switching to ${fallback.type}`);
       try {
         const fallbackStream = fallback.provider.generateStream({
           systemPrompt,
@@ -33,7 +31,7 @@ export class AiEngine {
         }
         return;
       } catch (fallbackErr: any) {
-        console.error(`Fallback LLM provider (${fallback.type}) failed. Using local humanizer engine:`, fallbackErr?.message);
+        console.warn(`AiEngine: Fallback provider (${fallback.type}) unavailable (${fallbackErr?.message}). Engaging local humanizer engine.`);
 
         // Final resort: Local engine
         const rawText = this.extractTextFromPrompt(userPrompt);
@@ -54,10 +52,8 @@ export class AiEngine {
         model: model || active.model,
       });
     } catch (err: any) {
-      console.error(`Primary LLM provider (${active.type}) failed:`, err?.message);
-
-      // Try Fallback
       const fallback = ModelRouter.handleFallback(active.type);
+      console.warn(`AiEngine: Primary provider (${active.type}) unavailable (${err?.message}), switching to ${fallback.type}`);
       try {
         return await fallback.provider.generate({
           systemPrompt,
@@ -65,10 +61,26 @@ export class AiEngine {
           model: model || fallback.model,
         });
       } catch (fallbackErr: any) {
-        console.error(`Fallback LLM provider failed, returning original sentence:`, fallbackErr?.message);
-        return this.extractTextFromPrompt(userPrompt);
+        console.warn(`AiEngine: Fallback provider (${fallback.type}) unavailable (${fallbackErr?.message}). Engaging local humanizer engine.`);
+        return await this.generateLocal(userPrompt, 'humanize');
       }
     }
+  }
+
+  async *generateLocalStream(userPrompt: string, mode = 'humanize'): AsyncIterable<LlmResponseChunk> {
+    const rawText = this.extractTextFromPrompt(userPrompt);
+    for await (const chunk of this.getLocalHumanizeStream(rawText, mode)) {
+      yield { content: chunk };
+    }
+  }
+
+  async generateLocal(userPrompt: string, mode = 'humanize'): Promise<string> {
+    const rawText = this.extractTextFromPrompt(userPrompt);
+    let result = '';
+    for await (const chunk of this.getLocalHumanizeStream(rawText, mode)) {
+      result += chunk;
+    }
+    return result;
   }
 
   private extractTextFromPrompt(userPrompt: string): string {

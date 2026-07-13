@@ -36,7 +36,7 @@ export class ModelRouter {
 
   static handleFallback(failedType: 'nvidia' | 'gemini'): { provider: ILlmProvider; type: 'nvidia' | 'gemini'; model?: string } {
     if (failedType === 'nvidia') {
-      console.log('Switching to Gemini due to NVIDIA failure.');
+      console.info('ModelRouter: Transitioning provider from NVIDIA to Gemini');
       this.currentProviderType = 'gemini';
       this.geminiRequestCount = 1;
       if (process.env.GEMINI_API_KEY) {
@@ -45,7 +45,7 @@ export class ModelRouter {
         return { provider: this.nvidiaProvider, type: 'nvidia', model: 'meta/llama-3.3-70b-instruct' };
       }
     } else {
-      console.log('Switching to NVIDIA due to Gemini failure.');
+      console.info('ModelRouter: Transitioning provider from Gemini to NVIDIA');
       this.currentProviderType = 'nvidia';
       this.geminiRequestCount = 0;
       return { provider: this.nvidiaProvider, type: 'nvidia', model: 'deepseek-ai/deepseek-v3' };

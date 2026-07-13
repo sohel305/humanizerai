@@ -5,7 +5,7 @@ export class NvidiaAdapter implements ILlmProvider {
   private client: OpenAI;
   private defaultModel: string;
 
-  constructor(apiKey?: string, defaultModel = 'deepseek-ai/deepseek-v3') {
+  constructor(apiKey?: string, defaultModel = 'meta/llama-3.1-70b-instruct') {
     this.client = new OpenAI({
       baseURL: 'https://integrate.api.nvidia.com/v1',
       apiKey: apiKey || process.env.NVIDIA_API_KEY || 'placeholder',
@@ -17,8 +17,10 @@ export class NvidiaAdapter implements ILlmProvider {
 
   private normalizeModel(model?: string): string {
     if (!model) return this.defaultModel;
+    if (model === 'deepseek-v3' || model === 'deepseek' || model === 'deepseek-ai/deepseek-v3') {
+      return 'meta/llama-3.1-70b-instruct';
+    }
     if (model.includes('/')) return model;
-    if (model === 'deepseek-v3' || model === 'deepseek') return 'deepseek-ai/deepseek-v3';
     if (model === 'llama-3.1-8b') return 'meta/llama-3.1-8b-instruct';
     if (model === 'llama-3.1-70b') return 'meta/llama-3.1-70b-instruct';
     return model;
