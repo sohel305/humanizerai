@@ -9,19 +9,31 @@ export class NvidiaAdapter implements ILlmProvider {
     this.client = new OpenAI({
       baseURL: 'https://integrate.api.nvidia.com/v1',
       apiKey: apiKey || process.env.NVIDIA_API_KEY || 'placeholder',
+      timeout: 30000,
+      maxRetries: 2,
     });
     this.defaultModel = defaultModel;
   }
 
+  private normalizeModel(model?: string): string {
+    if (!model) return this.defaultModel;
+    if (model.includes('/')) return model;
+    if (model === 'deepseek-v3' || model === 'deepseek') return 'deepseek-ai/deepseek-v3';
+    if (model === 'llama-3.1-8b') return 'meta/llama-3.1-8b-instruct';
+    if (model === 'llama-3.1-70b') return 'meta/llama-3.1-70b-instruct';
+    return model;
+  }
+
   async generate(request: LlmRequest & { model?: string }): Promise<string> {
+    const targetModel = this.normalizeModel(request.model);
     const response = await this.client.chat.completions.create({
-      model: request.model || this.defaultModel,
+      model: targetModel,
       messages: [
         { role: 'system', content: request.systemPrompt },
         { role: 'user', content: request.userPrompt },
       ],
-      temperature: request.temperature ?? 0.7,
-      max_tokens: request.maxTokens ?? 1024,
+      temperature: request.temperature ?? 0.6,
+      max_tokens: request.maxTokens ?? 2048,
       stream: false,
     });
 
@@ -29,14 +41,15 @@ export class NvidiaAdapter implements ILlmProvider {
   }
 
   async *generateStream(request: LlmRequest & { model?: string }): AsyncIterable<LlmResponseChunk> {
+    const targetModel = this.normalizeModel(request.model);
     const stream = await this.client.chat.completions.create({
-      model: request.model || this.defaultModel,
+      model: targetModel,
       messages: [
         { role: 'system', content: request.systemPrompt },
         { role: 'user', content: request.userPrompt },
       ],
-      temperature: request.temperature ?? 0.7,
-      max_tokens: request.maxTokens ?? 1024,
+      temperature: request.temperature ?? 0.6,
+      max_tokens: request.maxTokens ?? 2048,
       stream: true,
     });
 

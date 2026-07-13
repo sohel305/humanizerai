@@ -2,11 +2,13 @@ import { ModelRoutingSpec } from './types';
 import { NvidiaAdapter } from '@/packages/providers/llm/nvidia.adapter';
 import { GeminiAdapter } from '@/packages/providers/llm/gemini.adapter';
 import { ModelRouter } from './model.router';
+import { AiEngine } from '@/packages/engines/ai/ai.engine';
 
 export class ExecutionEngine {
   private nvidiaAdapter = new NvidiaAdapter();
   private geminiAdapter = new GeminiAdapter();
   private modelRouter = new ModelRouter();
+  private aiEngine = new AiEngine();
 
   async execute(spec: ModelRoutingSpec, systemPrompt: string, userPrompt: string): Promise<string> {
     const provider = spec.provider === 'nvidia' ? this.nvidiaAdapter : this.geminiAdapter;
@@ -30,8 +32,8 @@ export class ExecutionEngine {
           model: fallbackSpec.modelId,
         });
       } catch (fallbackErr: any) {
-        console.error('ExecutionEngine: Fallback failed:', fallbackErr?.message);
-        throw fallbackErr;
+        console.error('ExecutionEngine: Remote fallbacks failed, switching to local AiEngine transformation:', fallbackErr?.message);
+        return await this.aiEngine.generate(systemPrompt, userPrompt);
       }
     }
   }
@@ -69,8 +71,13 @@ export class ExecutionEngine {
           }
         }
       } catch (fallbackErr: any) {
-        console.error('ExecutionEngine: Streaming fallback failed:', fallbackErr?.message);
-        throw fallbackErr;
+        console.error('ExecutionEngine: Remote streaming fallbacks failed, switching to local AiEngine transformation:', fallbackErr?.message);
+        const stream = this.aiEngine.generateStream(systemPrompt, userPrompt);
+        for await (const chunk of stream) {
+          if (chunk.content) {
+            yield chunk.content;
+          }
+        }
       }
     }
   }

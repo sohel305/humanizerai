@@ -1612,21 +1612,27 @@
           const reader = response.body.getReader();
           const decoder = new TextDecoder();
           let output = '';
+          let lineBuffer = '';
 
           while (true) {
             const { done, value } = await reader.read();
             if (done) break;
 
-            const chunk = decoder.decode(value);
-            const lines = chunk.split('\n');
+            lineBuffer += decoder.decode(value, { stream: true });
+            const lines = lineBuffer.split('\n');
+            lineBuffer = lines.pop() || ''; // keep last incomplete line inside buffer
 
-            for (const line of lines) {
+            for (let line of lines) {
+              line = line.trim();
               if (line.startsWith('data: ')) {
                 try {
                   const data = JSON.parse(line.slice(6));
                   if (data.content) {
                     output += data.content;
                     document.getElementById('outputText').value = output;
+                  }
+                  if (data.error) {
+                    document.getElementById('outputText').value = `Notice: ${data.error}`;
                   }
                   if (data.done) {
                     completeSpiderAnimation(spiderAnimationInterval);
@@ -1646,6 +1652,16 @@
                 }
               }
             }
+          }
+
+          if (lineBuffer.trim().startsWith('data: ')) {
+            try {
+              const data = JSON.parse(lineBuffer.trim().slice(6));
+              if (data.content) {
+                output += data.content;
+                document.getElementById('outputText').value = output;
+              }
+            } catch (e) {}
           }
         } catch (error) {
           console.error('Error:', error);

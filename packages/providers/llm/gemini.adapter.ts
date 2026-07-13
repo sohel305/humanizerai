@@ -9,19 +9,30 @@ export class GeminiAdapter implements ILlmProvider {
     this.client = new OpenAI({
       baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
       apiKey: apiKey || process.env.GEMINI_API_KEY || 'placeholder',
+      timeout: 30000,
+      maxRetries: 2,
     });
     this.defaultModel = defaultModel;
   }
 
+  private normalizeModel(model?: string): string {
+    if (!model) return this.defaultModel;
+    if (model.includes('gemini-2.0-flash')) return 'gemini-2.0-flash';
+    if (model.includes('gemini-1.5-pro')) return 'gemini-1.5-pro';
+    if (model.includes('gemini-1.5-flash')) return 'gemini-1.5-flash';
+    return model.replace(/^models\//, '');
+  }
+
   async generate(request: LlmRequest & { model?: string }): Promise<string> {
+    const targetModel = this.normalizeModel(request.model);
     const response = await this.client.chat.completions.create({
-      model: request.model || this.defaultModel,
+      model: targetModel,
       messages: [
         { role: 'system', content: request.systemPrompt },
         { role: 'user', content: request.userPrompt },
       ],
       temperature: request.temperature ?? 0.7,
-      max_tokens: request.maxTokens ?? 1024,
+      max_tokens: request.maxTokens ?? 2048,
       stream: false,
     });
 
@@ -29,14 +40,15 @@ export class GeminiAdapter implements ILlmProvider {
   }
 
   async *generateStream(request: LlmRequest & { model?: string }): AsyncIterable<LlmResponseChunk> {
+    const targetModel = this.normalizeModel(request.model);
     const stream = await this.client.chat.completions.create({
-      model: request.model || this.defaultModel,
+      model: targetModel,
       messages: [
         { role: 'system', content: request.systemPrompt },
         { role: 'user', content: request.userPrompt },
       ],
       temperature: request.temperature ?? 0.7,
-      max_tokens: request.maxTokens ?? 1024,
+      max_tokens: request.maxTokens ?? 2048,
       stream: true,
     });
 
