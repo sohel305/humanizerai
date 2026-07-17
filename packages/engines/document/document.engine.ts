@@ -28,7 +28,14 @@ export class DocumentEngine {
       text = buffer.toString('utf-8');
     }
 
-    return text.replace(/\s+/g, ' ').trim();
+    return text
+      .replace(/\r\n/g, '\n')
+      .replace(/\r/g, '\n')
+      .split('\n')
+      .map(line => line.trim().replace(/[ \t]+/g, ' '))
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
   }
 
   async buildPdf(text: string): Promise<Buffer> {
@@ -43,7 +50,7 @@ export class DocumentEngine {
       doc.on('end', () => resolve(Buffer.concat(chunks)));
       
       doc.font('Helvetica').fontSize(12);
-      const paragraphs = text.split('\n').filter(Boolean);
+      const paragraphs = text.split(/\n\s*\n|\n/).filter(Boolean);
       
       paragraphs.forEach((para: string, i: number) => {
         doc.text(para, { align: 'justify' });
@@ -55,7 +62,7 @@ export class DocumentEngine {
   }
 
   async buildDocx(text: string): Promise<Buffer> {
-    const paragraphs = text.split('\n').filter(Boolean);
+    const paragraphs = text.split(/\n\s*\n|\n/).filter(Boolean);
     
     const doc = new Document({
       sections: [{

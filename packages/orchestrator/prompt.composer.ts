@@ -19,6 +19,11 @@ export class PromptComposer {
       }
     }
 
+    if (variables.text && typeof variables.text === 'string') {
+      const paraCount = variables.text.trim().split(/\r?\n\s*\r?\n+/).filter(Boolean).length;
+      prompt += `\n\n<structural_preservation_mandate>\nCRITICAL FORMATTING REQUIREMENT:\n- Paragraph Count Parity: The input text has exactly ${paraCount} paragraph(s) separated by blank lines. Your output MUST have exactly ${paraCount} paragraph(s) in the exact same order.\n- Line Break & Layout Fidelity: Do NOT merge paragraphs together. Do NOT split one paragraph into multiple paragraphs. Maintain all original line breaks (\\n and \\n\\n), markdown headings, bullet/numbered lists, and structural layout precisely.\n- Output strictly the transformed text without preambles or postscripts.\n</structural_preservation_mandate>`;
+    }
+
     if (context.formattingRules && context.formattingRules.length > 0) {
       prompt += `\n\nFORMATTING RULES TO PRESERVE:\n` + context.formattingRules.map(r => `- ${r}`).join('\n');
     }

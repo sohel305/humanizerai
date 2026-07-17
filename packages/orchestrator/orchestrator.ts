@@ -124,10 +124,11 @@ export class AiOrchestrator {
     let outputText = '';
     let retries = 0;
     let reportScore = 100;
+    let dynamicSystemPrompt = systemPrompt;
 
     while (retries <= workflow.retryLimit) {
       try {
-        outputText = await this.executionEngine.execute(modelSpec, systemPrompt, composedUserPrompt);
+        outputText = await this.executionEngine.execute(modelSpec, dynamicSystemPrompt, composedUserPrompt);
         
         const report = await this.evaluationEngine.evaluate(text, outputText, intent);
         reportScore = Math.round(report.scores.naturalness * 100);
@@ -137,6 +138,29 @@ export class AiOrchestrator {
         } else {
           retries++;
           console.warn(`Orchestrator: Evaluation failed (retrying ${retries}/${workflow.retryLimit}):`, report.feedback.join('; '));
+          
+          if (report.diagnosticPacket && retries <= workflow.retryLimit) {
+            // Append surgical retry instructions to the system prompt
+            let retryInstructions = `\n\n<surgical_retry_instructions>\nYOUR PREVIOUS ATTEMPT FAILED AI DETECTION.\n`;
+            const packet = report.diagnosticPacket;
+            if (packet.flaggedSentences.length > 0) {
+              retryInstructions += `\nREWRITE THESE EXACT SENTENCES. THEY SOUND TOO ROBOTIC:\n`;
+              packet.flaggedSentences.forEach(s => retryInstructions += `- "${s.sentence}"\n`);
+            }
+            if (packet.flaggedWords.length > 0) {
+              retryInstructions += `\nDO NOT USE THESE WORDS:\n`;
+              packet.flaggedWords.forEach(w => retryInstructions += `- ${w.word}\n`);
+            }
+            if (packet.structuralSignals.burstinessStdDev < 5) {
+              retryInstructions += `\nYOUR SENTENCE LENGTHS ARE TOO UNIFORM (StdDev: ${packet.structuralSignals.burstinessStdDev.toFixed(1)}). You MUST mix very short fragments (3-4 words) with long compound sentences (25+ words).\n`;
+            }
+            if (packet.structuralSignals.contractionRate < 0.15) {
+              retryInstructions += `\nUSE MORE CONTRACTIONS (e.g., can't, won't, didn't, it's).\n`;
+            }
+            retryInstructions += `</surgical_retry_instructions>`;
+            
+            dynamicSystemPrompt = systemPrompt + retryInstructions;
+          }
         }
       } catch (err: any) {
         console.error('Orchestrator run failed:', err?.message);
@@ -149,7 +173,7 @@ export class AiOrchestrator {
     const outputTokens = this.costOptimizer.estimateTokens(outputText);
     const costEstimate = this.costOptimizer.estimateCost(modelSpec.modelId, inputTokens, outputTokens);
 
-    const formatted = this.responseFormatter.format(outputText);
+    const formatted = this.responseFormatter.format(outputText, text);
 
     if (userId) {
       this.memoryEngine.learn(userId, text).catch(() => {});
