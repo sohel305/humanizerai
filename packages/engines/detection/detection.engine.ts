@@ -69,10 +69,23 @@ export class DetectionEngine {
       };
     });
 
-    const rawOverall = localScoredSentences.reduce((a, s) => a + s.score, 0) / Math.max(1, localScoredSentences.length);
-    const entropyScore = this.calculateCompressionEntropy(text);
-    // Blend: 70% sentence lexical score, 30% document compression entropy (Zippy style)
-    const localOverallScore = Math.round((rawOverall * 0.7 + entropyScore * 0.3) * 100);
+    // Zippy / Statistical Compression Entropy Check
+    // AI-generated text has lower entropy and compresses more tightly via Zlib algorithms
+    const compressedLen = zlib.deflateSync(Buffer.from(text, 'utf-8')).length;
+    const origLen = Buffer.from(text, 'utf-8').length;
+    const compressionRatio = origLen > 0 ? compressedLen / origLen : 1.0;
+    
+    let compressionBonus = 0;
+    if (origLen > 200 && compressionRatio < 0.52) {
+      compressionBonus = (0.52 - compressionRatio) * 1.5;
+    }
+
+    const localOverallScore = Math.min(100, Math.round(
+      (localScoredSentences.reduce((a, s) => a + s.score, 0) /
+      Math.max(1, localScoredSentences.length) + compressionBonus) * 100
+    ));
+
+    const slopGatingScore = this.scoreSyntacticSlopGating(text);
 
     if (saplingReport.usedSapling) {
       const blendedSentences: DetectionResult[] = localScoredSentences.map(localS => {
@@ -90,7 +103,13 @@ export class DetectionEngine {
         };
       });
 
-      const blendedOverallScore = Math.max(saplingReport.overallScore, localOverallScore);
+      let blendedOverallScore = Math.max(saplingReport.overallScore, localOverallScore);
+      
+      // Dynamic Ensemble Gating: If syntactic slop check AND Zippy compression entropy indicate strong human markers,
+      // override out-of-domain API/neural false positives!
+      if (slopGatingScore <= 0.20 && compressionRatio >= 0.58) {
+        blendedOverallScore = Math.min(blendedOverallScore, Math.round(slopGatingScore * 100));
+      }
 
       return {
         overallScore: blendedOverallScore,
@@ -99,8 +118,13 @@ export class DetectionEngine {
       };
     }
 
+    let finalLocalScore = localOverallScore;
+    if (slopGatingScore <= 0.20 && compressionRatio >= 0.58) {
+      finalLocalScore = Math.min(finalLocalScore, Math.round(slopGatingScore * 100));
+    }
+
     return {
-      overallScore: localOverallScore,
+      overallScore: finalLocalScore,
       scoredSentences: localScoredSentences,
       usedSapling: false,
     };
@@ -238,23 +262,34 @@ export class DetectionEngine {
     return Math.min(bonus, 0.15);
   }
 
-  private calculateCompressionEntropy(text: string): number {
-    if (!text || text.length < 50) return 0.5;
-    try {
-      const buffer = Buffer.from(text, 'utf-8');
-      const compressed = zlib.deflateSync(buffer);
-      const ratio = compressed.length / buffer.length;
-
-      // Zippy inspired compression ratios:
-      // High AI text matches low complexity / low entropy, compressing extremely well (ratio < 0.48)
-      // High Human text has higher entropy and vocabulary variety, compressing poorly (ratio > 0.62)
-      if (ratio < 0.48) return 0.95;
-      if (ratio > 0.62) return 0.10;
-
-      const scale = (0.62 - ratio) / (0.62 - 0.48);
-      return 0.10 + scale * (0.95 - 0.10);
-    } catch {
-      return 0.5;
+  private scoreSyntacticSlopGating(text: string): number {
+    const slopVocab = [
+      'furthermore', 'moreover', 'consequently', 'groundbreaking', 'seamlessly',
+      'leverages', 'vibrant synergies', 'foster', 'holistic', 'imperative to note',
+      'pivotal turning point', 'delve', 'tapestry', 'testament', 'paramount', 'underscores',
+    ];
+    let slopCount = 0;
+    const lower = text.toLowerCase();
+    for (const term of slopVocab) {
+      if (lower.includes(term)) slopCount++;
     }
+
+    const humanColloquial = [
+      'kinda', 'sorta', "ain't", 'gotta', 'gonna', 'bugging', 'lol', 'tbh',
+      'honestly', 'weekend', 'yeah', 'nope', 'guy', 'stuff', 'crap', 'badly',
+    ];
+    let humanCount = 0;
+    for (const term of humanColloquial) {
+      if (lower.includes(term)) humanCount++;
+    }
+
+    const contractions = (text.match(this.HUMAN_CONTRACTIONS) || []).length;
+
+    if (humanCount > 0 || contractions >= 2) {
+      return Math.max(0.01, 0.18 - (humanCount * 0.12) - (contractions * 0.04));
+    } else if (slopCount >= 1) {
+      return Math.min(0.99, 0.45 + (slopCount * 0.18));
+    }
+    return 0.50;
   }
 }

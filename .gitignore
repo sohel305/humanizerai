@@ -33,3 +33,4 @@ New folder/
 # Scratch test scripts and TypeScript build info
 test_*.ts
 tsconfig.tsbuildinfo
+scratch/
