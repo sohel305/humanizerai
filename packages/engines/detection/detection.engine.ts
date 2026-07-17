@@ -1,5 +1,6 @@
 import { DetectionReport, DetectionResult } from '@/packages/core/contracts/provider.interface';
 import { SaplingAdapter } from '@/packages/providers/detection/sapling.adapter';
+import * as zlib from 'zlib';
 
 export class DetectionEngine {
   private saplingAdapter = new SaplingAdapter();
@@ -54,14 +55,10 @@ export class DetectionEngine {
 
   async detect(text: string): Promise<DetectionReport> {
     const saplingReport = await this.saplingAdapter.detect(text);
-    if (saplingReport.usedSapling) {
-      return saplingReport;
-    }
-
     const rawSentences = text.match(/[^.!?]+[.!?]+/g) || [text];
     const docBonus = this.documentLevelBonus(text);
 
-    const scoredSentences: DetectionResult[] = rawSentences.slice(0, 150).map(s => {
+    const localScoredSentences: DetectionResult[] = rawSentences.slice(0, 150).map(s => {
       const base = this.scoreSentence(s);
       const adjusted = Math.min(base.score + docBonus, 1.0);
       return {
@@ -72,14 +69,39 @@ export class DetectionEngine {
       };
     });
 
-    const overallScore = Math.round(
-      scoredSentences.reduce((a, s) => a + s.score, 0) /
-      Math.max(1, scoredSentences.length) * 100
-    );
+    const rawOverall = localScoredSentences.reduce((a, s) => a + s.score, 0) / Math.max(1, localScoredSentences.length);
+    const entropyScore = this.calculateCompressionEntropy(text);
+    // Blend: 70% sentence lexical score, 30% document compression entropy (Zippy style)
+    const localOverallScore = Math.round((rawOverall * 0.7 + entropyScore * 0.3) * 100);
+
+    if (saplingReport.usedSapling) {
+      const blendedSentences: DetectionResult[] = localScoredSentences.map(localS => {
+        const saplingS = saplingReport.scoredSentences.find(
+          s => s.sentence.trim().toLowerCase().includes(localS.sentence.trim().toLowerCase()) ||
+               localS.sentence.trim().toLowerCase().includes(s.sentence.trim().toLowerCase())
+        );
+        const saplingScore = saplingS ? saplingS.score : 0.0;
+        const blendedScore = Math.max(localS.score, saplingScore);
+        return {
+          sentence: localS.sentence,
+          score: blendedScore,
+          label: blendedScore > 0.72 ? 'ai' : blendedScore > 0.48 ? 'mixed' : 'human',
+          triggers: localS.triggers || [],
+        };
+      });
+
+      const blendedOverallScore = Math.max(saplingReport.overallScore, localOverallScore);
+
+      return {
+        overallScore: blendedOverallScore,
+        scoredSentences: blendedSentences,
+        usedSapling: true,
+      };
+    }
 
     return {
-      overallScore,
-      scoredSentences,
+      overallScore: localOverallScore,
+      scoredSentences: localScoredSentences,
       usedSapling: false,
     };
   }
@@ -214,5 +236,25 @@ export class DetectionEngine {
     if (transitionPer100 > 2) bonus += 0.05;
 
     return Math.min(bonus, 0.15);
+  }
+
+  private calculateCompressionEntropy(text: string): number {
+    if (!text || text.length < 50) return 0.5;
+    try {
+      const buffer = Buffer.from(text, 'utf-8');
+      const compressed = zlib.deflateSync(buffer);
+      const ratio = compressed.length / buffer.length;
+
+      // Zippy inspired compression ratios:
+      // High AI text matches low complexity / low entropy, compressing extremely well (ratio < 0.48)
+      // High Human text has higher entropy and vocabulary variety, compressing poorly (ratio > 0.62)
+      if (ratio < 0.48) return 0.95;
+      if (ratio > 0.62) return 0.10;
+
+      const scale = (0.62 - ratio) / (0.62 - 0.48);
+      return 0.10 + scale * (0.95 - 0.10);
+    } catch {
+      return 0.5;
+    }
   }
 }
