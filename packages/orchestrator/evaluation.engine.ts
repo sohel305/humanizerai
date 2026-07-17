@@ -110,8 +110,8 @@ export class EvaluationEngine {
       structuralSignals,
     };
 
-    // Strict Gating Checks
-    const isNatural = naturalness >= 0.97;
+    // Strict Gating Checks: AI Detection score must be 3% or less
+    const isNatural = aiProb <= 3;
     let hasBurstiness = burstinessStdDev >= 5; // Reduced from 45 for realistic variance
     let hasContractions = contractionRate >= 0.15 || contractionRate === 1.0;
     const hasNoParticiples = participleClauseCount === 0;
