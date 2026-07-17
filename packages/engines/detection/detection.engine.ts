@@ -63,11 +63,12 @@ export class DetectionEngine {
 
     const scoredSentences: DetectionResult[] = rawSentences.slice(0, 150).map(s => {
       const base = this.scoreSentence(s);
-      const adjusted = Math.min(base + docBonus, 1.0);
+      const adjusted = Math.min(base.score + docBonus, 1.0);
       return {
         sentence: s,
         score: adjusted,
         label: adjusted > 0.72 ? 'ai' : adjusted > 0.48 ? 'mixed' : 'human',
+        triggers: base.triggers,
       };
     });
 
@@ -94,33 +95,42 @@ export class DetectionEngine {
     });
   }
 
-  private scoreSentence(sentence: string): number {
+  private scoreSentence(sentence: string): { score: number, triggers: string[] } {
     let score = 0.3;
     const lower = sentence.toLowerCase();
     const words = sentence.trim().split(/\s+/).filter(Boolean);
     const wordCount = words.length;
+    const triggers: string[] = [];
 
-    if (wordCount < 3) return 0.2;
+    if (wordCount < 3) return { score: 0.2, triggers };
 
     let heavyHits = 0;
     for (const term of this.AI_VOCAB_HEAVY) {
-      if (lower.includes(term)) heavyHits++;
+      if (lower.includes(term)) {
+        heavyHits++;
+        triggers.push(term);
+      }
     }
     score += Math.min(heavyHits * 0.12, 0.35);
 
     let mediumHits = 0;
     for (const term of this.AI_VOCAB_MEDIUM) {
-      if (lower.includes(term)) mediumHits++;
+      if (lower.includes(term)) {
+        mediumHits++;
+        triggers.push(term);
+      }
     }
     score += Math.min(mediumHits * 0.07, 0.2);
 
     if (this.SENTENCE_OPENER_PATTERN.test(sentence.trim())) {
       score += 0.12;
+      triggers.push('formal-opener');
     }
 
     for (const pattern of this.NEGATIVE_PARALLELISM_PATTERNS) {
       if (pattern.test(sentence)) {
         score += 0.1;
+        triggers.push('negative-parallelism');
         break;
       }
     }
@@ -128,6 +138,7 @@ export class DetectionEngine {
     for (const pattern of this.PROMOTIONAL_PATTERNS) {
       if (pattern.test(sentence)) {
         score += 0.1;
+        triggers.push('promotional-language');
         break;
       }
     }
@@ -140,7 +151,10 @@ export class DetectionEngine {
     else if (wordCount > 28) score += 0.05;
 
     const threeMatches = sentence.match(this.RULE_OF_THREE_PATTERN);
-    if (threeMatches && threeMatches.length >= 1) score += 0.05;
+    if (threeMatches && threeMatches.length >= 1) {
+      score += 0.05;
+      triggers.push('rule-of-three');
+    }
 
     const contractionCount = (sentence.match(this.HUMAN_CONTRACTIONS) || []).length;
     const firstPersonCount = (sentence.match(this.HUMAN_FIRST_PERSON) || []).length;
@@ -153,7 +167,7 @@ export class DetectionEngine {
     const emDashCount = (sentence.match(/—/g) || []).length;
     score += emDashCount * 0.08;
 
-    return Math.min(Math.max(score, 0.0), 1.0);
+    return { score: Math.min(Math.max(score, 0.0), 1.0), triggers };
   }
 
   private scoreSentenceLocally(sentence: string): number {

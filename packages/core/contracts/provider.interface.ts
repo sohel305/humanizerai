@@ -25,6 +25,7 @@ export interface DetectionResult {
   sentence: string;
   score: number;
   label: 'ai' | 'mixed' | 'human';
+  triggers?: string[];
 }
 
 export interface DetectionReport {

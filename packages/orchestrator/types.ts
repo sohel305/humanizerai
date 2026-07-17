@@ -32,6 +32,31 @@ export interface ModelRoutingSpec {
   latencyTier: 'fast' | 'medium' | 'slow';
 }
 
+export interface AiDiagnosticPacket {
+  flaggedSentences: {
+    sentence: string;
+    score: number;
+    label: 'ai' | 'mixed' | 'human';
+    triggers: string[];
+    position: number;
+  }[];
+  flaggedWords: {
+    word: string;
+    severity: 'heavy' | 'medium';
+    count: number;
+  }[];
+  structuralSignals: {
+    burstinessStdDev: number;
+    avgWordLength: number;
+    contractionRate: number;
+    firstPersonRate: number;
+    participleClauseCount: number;
+    formalTransitionRate: number;
+    lexicalDiversity: number;
+    sentenceOpenerDiversity: number;
+  };
+}
+
 export interface EvaluationReport {
   isValid: boolean;
   scores: {
@@ -42,6 +67,7 @@ export interface EvaluationReport {
     toneMatch: number;
   };
   feedback: string[];
+  diagnosticPacket?: AiDiagnosticPacket;
 }
 
 export interface UserPreferences {
