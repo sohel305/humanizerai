@@ -6,7 +6,9 @@ import { EvaluationEngine } from '@/packages/orchestrator/evaluation.engine';
 import { WorkflowExecutionError } from '../sdk/errors';
 
 export interface WorkflowStepDSL {
-  stepId: string;
+  id?: string;
+  stepId?: string;
+  action?: string;
   type: 'prompt' | 'condition' | 'parallel' | 'evaluate' | 'transform';
   promptId?: string;
   condition?: string;
@@ -45,6 +47,10 @@ export class WorkflowParser {
   private modelRouter = new ModelRouter();
   private evaluationEngine = new EvaluationEngine();
 
+  private getStepId(step: WorkflowStepDSL): string {
+    return step.stepId || step.id || step.action || 'step';
+  }
+
   async execute(
     workflow: WorkflowDefinitionDSL,
     initialText: string,
@@ -59,44 +65,46 @@ export class WorkflowParser {
     const globalTimeoutMs = workflow.globalTimeoutMs || 60000;
 
     for (const step of workflow.steps) {
+      const currentStepId = this.getStepId(step);
       if (Date.now() - startTime > globalTimeoutMs) {
-        throw new WorkflowExecutionError(workflow.id, step.stepId, `Workflow global timeout of ${globalTimeoutMs}ms exceeded.`);
+        throw new WorkflowExecutionError(workflow.id, currentStepId, `Workflow global timeout of ${globalTimeoutMs}ms exceeded.`);
       }
 
       const stepStart = Date.now();
       try {
         currentText = await this.executeStep(step, currentText, context, options, executionPath);
         telemetry.push({
-          stepId: step.stepId,
+          stepId: currentStepId,
           type: step.type,
           latencyMs: Date.now() - stepStart,
           success: true,
         });
       } catch (err: any) {
         if (step.fallbackStep) {
-          console.warn(`[WorkflowParser] Step '${step.stepId}' failed. Executing fallback step '${step.fallbackStep.stepId}'...`);
+          const fallbackId = this.getStepId(step.fallbackStep);
+          console.warn(`[WorkflowParser] Step '${currentStepId}' failed. Executing fallback step '${fallbackId}'...`);
           try {
             currentText = await this.executeStep(step.fallbackStep, currentText, context, options, executionPath);
             telemetry.push({
-              stepId: step.fallbackStep.stepId,
+              stepId: fallbackId,
               type: step.fallbackStep.type,
               latencyMs: Date.now() - stepStart,
               success: true,
             });
             continue;
           } catch (fallbackErr: any) {
-            throw new WorkflowExecutionError(workflow.id, step.fallbackStep.stepId, `Fallback failed: ${fallbackErr.message}`);
+            throw new WorkflowExecutionError(workflow.id, fallbackId, `Fallback failed: ${fallbackErr.message}`);
           }
         }
 
         telemetry.push({
-          stepId: step.stepId,
+          stepId: currentStepId,
           type: step.type,
           latencyMs: Date.now() - stepStart,
           success: false,
           error: err.message,
         });
-        throw new WorkflowExecutionError(workflow.id, step.stepId, err.message);
+        throw new WorkflowExecutionError(workflow.id, currentStepId, err.message);
       }
     }
 
@@ -114,8 +122,9 @@ export class WorkflowParser {
     options?: Record<string, any>,
     executionPath?: string[]
   ): Promise<string> {
+    const stepId = this.getStepId(step);
     if (executionPath) {
-      executionPath.push(step.stepId);
+      executionPath.push(stepId);
     }
 
     const runWithTimeout = async <T>(promise: Promise<T>, timeoutMs?: number): Promise<T> => {
@@ -124,7 +133,7 @@ export class WorkflowParser {
       }
       let timer: NodeJS.Timeout | undefined;
       const timeoutPromise = new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error(`Step '${step.stepId}' timed out after ${timeoutMs}ms`)), timeoutMs);
+        timer = setTimeout(() => reject(new Error(`Step '${stepId}' timed out after ${timeoutMs}ms`)), timeoutMs);
       });
 
       try {
@@ -138,7 +147,7 @@ export class WorkflowParser {
 
     switch (step.type) {
       case 'prompt': {
-        const promptId = step.promptId || step.stepId;
+        const promptId = step.promptId || step.action || stepId;
         const { PromptManager } = await import('../prompts/prompt.manager');
         const promptSpec = await PromptManager.getActivePrompt(promptId);
         if (!promptSpec) {
@@ -169,11 +178,11 @@ export class WorkflowParser {
             lastError = err;
             retries++;
             if (retries <= limit) {
-              console.warn(`[WorkflowParser] Retrying step '${step.stepId}' (${retries}/${limit})...`);
+              console.warn(`[WorkflowParser] Retrying step '${stepId}' (${retries}/${limit})...`);
             }
           }
         }
-        throw lastError || new Error(`Step '${step.stepId}' failed.`);
+        throw lastError || new Error(`Step '${stepId}' failed.`);
       }
 
       case 'condition': {

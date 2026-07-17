@@ -21,7 +21,7 @@ export class WorkflowEngine {
         continue;
       }
 
-      let templateId = step;
+      let templateId: string = step;
       if (step === 'tone' && options?.tone) {
         templateId = `tone_${options.tone}`;
       } else if (step === 'humanize' && options?.mode === 'humanize' && context.documentId) {
